@@ -160,14 +160,14 @@ export function NaturalSearchSplit({
             y: { duration: 0.56, ease: EASE_EDITORIAL },
             width: SPRING_LIQUID,
           }}
-          className="w-full lg:shrink-0 flex flex-col rounded-[30px] bg-white darkroom:bg-[#170E0F] border border-black/[0.07] darkroom:border-red-500/20 p-6 sm:p-8 specular-edge overflow-hidden transition-colors duration-500 will-change-[width]"
+          className="w-full lg:shrink-0 flex flex-col rounded-[24px] sm:rounded-[30px] bg-white darkroom:bg-[#170E0F] border border-black/[0.07] darkroom:border-red-500/20 p-4 sm:p-8 specular-edge overflow-hidden transition-colors duration-500 will-change-[width]"
         >
           {/* Mode Switcher */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
             <div
               role="tablist"
               aria-label="Visual discovery modes"
-              className="inline-flex items-center gap-1 rounded-full bg-[#F4F4F0] darkroom:bg-[#241315] p-1"
+              className="inline-flex flex-wrap sm:flex-nowrap items-center gap-1 rounded-2xl sm:rounded-full bg-[#F4F4F0] darkroom:bg-[#241315] p-1 max-w-full"
             >
               {LENS_MODES.map((item) => {
                 const active = mode === item.id;
@@ -178,7 +178,7 @@ export function NaturalSearchSplit({
                     aria-selected={active}
                     type="button"
                     onClick={() => setMode(item.id)}
-                    className={`relative rounded-full px-3 sm:px-3.5 py-1.5 text-[12px] sm:text-[12.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`relative rounded-full px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[11.5px] sm:text-[12.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       active
                         ? 'text-white'
                         : 'text-[#525252] darkroom:text-red-200/75 hover:text-[#141414] darkroom:hover:text-white'
@@ -205,7 +205,7 @@ export function NaturalSearchSplit({
           </div>
 
           {/* Animated Stage Canvas — Consistent size and position across all 3 modes */}
-          <div className="mt-5 min-h-[450px] flex flex-col">
+          <div className="mt-4 sm:mt-5 min-h-[340px] sm:min-h-[450px] flex flex-col">
             <AnimatePresence mode="wait" initial={false}>
             {mode === 'language' && (
               <motion.div
@@ -378,13 +378,14 @@ export function NaturalSearchSplit({
                   </span>
                 </div>
 
-                {/* 3D Spring-Fanned Editorial Card Stack — Tuned cleanly for the focused 50% width */}
-                <div className="relative my-5 flex-1 flex items-center justify-center min-h-[245px]">
+                {/* 3D Spring-Fanned Editorial Card Stack — Responsive offsets for mobile & desktop */}
+                <div className="relative my-4 sm:my-5 flex-1 flex items-center justify-center min-h-[210px] sm:min-h-[245px] overflow-hidden">
                   {colorMatches.map(({ asset }, idx) => {
+                    const offset = isDesktop ? 102 : 58;
                     const configs = [
                       { x: 0, y: -6, rotate: 0, scale: 1, zIndex: 30 },
-                      { x: -102, y: 12, rotate: -7, scale: 0.86, zIndex: 20 },
-                      { x: 102, y: 14, rotate: 7, scale: 0.86, zIndex: 10 },
+                      { x: -offset, y: 12, rotate: -7, scale: 0.86, zIndex: 20 },
+                      { x: offset, y: 14, rotate: 7, scale: 0.86, zIndex: 10 },
                     ];
                     const pose = configs[idx] ?? configs[0];
                     return (
@@ -405,7 +406,7 @@ export function NaturalSearchSplit({
                           zIndex: pose.zIndex,
                         }}
                         transition={SPRING_TACTILE}
-                        className="absolute w-[216px] sm:w-[238px] rounded-[18px] bg-white darkroom:bg-[#221315] p-2 text-left shadow-[0_18px_46px_rgba(17,17,17,0.14)] ring-1 ring-black/[0.08] darkroom:ring-red-500/25 cursor-pointer"
+                        className="absolute w-[172px] sm:w-[238px] rounded-[16px] sm:rounded-[18px] bg-white darkroom:bg-[#221315] p-1.5 sm:p-2 text-left shadow-[0_18px_46px_rgba(17,17,17,0.14)] ring-1 ring-black/[0.08] darkroom:ring-red-500/25 cursor-pointer"
                       >
                         <div className="aspect-[4/3] overflow-hidden rounded-[12px] bg-[#ECECE6] darkroom:bg-[#190E10]">
                           <img loading="lazy" decoding="async"

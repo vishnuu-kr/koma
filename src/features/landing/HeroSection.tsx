@@ -417,9 +417,9 @@ export function HeroSection({
                 </div>
 
                 {/* Live Sorter Stage */}
-                <div className="p-4 sm:p-5">
+                <div className="p-3 sm:p-5 flex-1 flex flex-col">
                   {/* Floating Sorter Status Bar + Tactile Sort-By Lens Switcher */}
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 rounded-2xl bg-white/95 backdrop-blur-md border border-black/[0.06] px-4 py-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.04)]">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3 rounded-2xl bg-white/95 backdrop-blur-md border border-black/[0.06] px-3 sm:px-4 py-2 sm:py-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.04)]">
                     <div className="flex items-center gap-2.5 min-w-0 flex-1">
                       <span
                         aria-hidden="true"
@@ -468,7 +468,7 @@ export function HeroSection({
                               aria-selected={isActive}
                               type="button"
                               onClick={() => handlePickMode(mode.id)}
-                              className={`relative rounded-full px-3 py-1 text-[11.5px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                              className={`relative rounded-full px-2.5 sm:px-3 py-1 text-[11px] sm:text-[11.5px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                                 isActive ? 'text-white' : 'text-[#525252] hover:text-[#141414]'
                               }`}
                             >
@@ -502,7 +502,7 @@ export function HeroSection({
                   </div>
 
                   {/* 8-Frame Live Physics-Sorted Contact Grid */}
-                  <div className="mt-3 flex-1 content-center grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="mt-3 flex-1 content-center grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
                     {orderedAssets.map((asset, idx) => {
                       const isPromoted = lockedAsset
                         ? asset.id === lockedAsset.id

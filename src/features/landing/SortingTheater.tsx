@@ -381,9 +381,9 @@ export function SortingTheater({
           className="mt-6 rounded-[26px] bg-white/95 darkroom:bg-[#140A0B] backdrop-blur-md p-4 sm:p-6 shadow-[0_18px_48px_rgba(20,46,84,0.09)] darkroom:shadow-[0_18px_48px_rgba(0,0,0,0.5)] ring-1 ring-white/95 darkroom:ring-red-500/20 overflow-hidden transition-colors duration-500"
         >
           {/* Top Interactive Playback & Phase Control Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-black/[0.06] darkroom:border-red-500/15">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pb-4 border-b border-black/[0.06] darkroom:border-red-500/15">
             <div
-              className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#EFF3F8] darkroom:bg-[#231214] p-1"
+              className="inline-flex flex-wrap items-center gap-1 rounded-2xl sm:rounded-full bg-[#EFF3F8] darkroom:bg-[#231214] p-1"
               role="group"
               aria-label="Sorting animation stage"
             >
@@ -401,7 +401,7 @@ export function SortingTheater({
                     type="button"
                     aria-pressed={active}
                     onClick={() => handleStageClick(phase.id)}
-                    className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold cursor-pointer whitespace-nowrap transition-colors duration-200 ${
+                    className={`relative inline-flex items-center gap-1 sm:gap-1.5 rounded-full px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[11px] sm:text-[12px] font-semibold cursor-pointer whitespace-nowrap transition-colors duration-200 ${
                       active
                         ? 'bg-[#141414] darkroom:bg-red-500 text-white shadow-xs'
                         : 'text-[#525252] darkroom:text-red-200/75 hover:text-[#141414] darkroom:hover:text-white'
@@ -432,9 +432,9 @@ export function SortingTheater({
           </div>
 
           {/* Stage Body: Messy / Scanning Pile vs Perfectly Sorted Destinations */}
-          <div className="relative mt-4 min-h-[410px] flex flex-col justify-center">
+          <div className="relative mt-4 min-h-[300px] sm:min-h-[410px] flex flex-col justify-center">
             {stage !== 'sorted' ? (
-              <div className="relative flex flex-col items-center justify-center py-3 min-h-[400px]">
+              <div className="relative flex flex-col items-center justify-center py-3 min-h-[290px] sm:min-h-[400px]">
                 {/* Context Caption above pile */}
                 <div className="text-center mb-4">
                   <p className="text-[14.5px] font-bold text-[#141414] darkroom:text-[#F8EAE8]">
