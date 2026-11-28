@@ -3,18 +3,33 @@ export interface SubmissionResult {
   mode: 'remote' | 'local';
 }
 
-async function postJson(endpoint: string | undefined, payload: Record<string, unknown>): Promise<SubmissionResult> {
+async function postJson(
+  endpoint: string | undefined,
+  payload: Record<string, unknown>,
+): Promise<SubmissionResult> {
   if (!endpoint || !endpoint.trim()) {
     return { delivered: true, mode: 'local' };
   }
 
+  const isAppsScript = endpoint.includes('script.google.com');
+
   try {
     const res = await fetch(endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      mode: isAppsScript ? 'no-cors' : 'cors',
+      headers: {
+        // text/plain avoids CORS preflight OPTIONS requests that Google Apps Script rejects,
+        // while still delivering the raw JSON string to e.postData.contents.
+        'Content-Type': isAppsScript ? 'text/plain;charset=utf-8' : 'application/json',
+        Accept: 'application/json',
+      },
       body: JSON.stringify(payload),
     });
-    return { delivered: res.ok, mode: 'remote' };
+
+    return {
+      delivered: res.ok || res.type === 'opaque',
+      mode: 'remote',
+    };
   } catch {
     return { delivered: false, mode: 'remote' };
   }
