@@ -359,7 +359,7 @@ export function HeroSection({
           onPointerMove={handleMacPointerMove}
           onPointerLeave={handleMacPointerLeave}
           style={{ perspective: '1400px' }}
-          className="relative z-10 mx-auto mt-4 sm:mt-6 max-w-[1100px]"
+          className="relative z-10 mx-auto mt-5 sm:mt-7 max-w-[1040px]"
         >
           {/* Outer wrapper: one-time entrance reveal */}
           <motion.div
@@ -376,10 +376,10 @@ export function HeroSection({
                 y: macY,
                 transformOrigin: '50% 40%',
               }}
-              className="relative will-change-transform md:aspect-[3626/2720]"
+              className="relative will-change-transform md:aspect-[1318/797]"
             >
               {/* Live Interactive Koma App Canvas positioned inside Device.webp screen cutout */}
-              <div className="relative z-10 md:absolute md:left-[12.1%] md:right-[12.1%] md:top-[15.7%] md:bottom-[18.9%] overflow-hidden rounded-[16px] md:rounded-[8px] border border-black/10 md:border-0 bg-gradient-to-br from-[#F7EFE8] via-[#F6F6F8] to-[#E6ECFA] shadow-xl md:shadow-none flex flex-col">
+              <div className="relative z-10 md:absolute md:left-[9.8%] md:right-[9.8%] md:top-[2.8%] md:bottom-[11.0%] overflow-hidden rounded-[16px] md:rounded-[10px] border border-black/10 md:border-0 bg-gradient-to-br from-[#F7EFE8] via-[#F6F6F8] to-[#E6ECFA] shadow-xl md:shadow-none flex flex-col">
                 {/* Pointer-responsive subtle display glass sheen */}
                 <motion.div
                   aria-hidden="true"
@@ -511,7 +511,7 @@ export function HeroSection({
                   </div>
 
                   {/* 8-Frame Live Physics-Sorted Contact Grid */}
-                  <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="mt-3 md:mt-auto md:my-auto grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {orderedAssets.map((asset, idx) => {
                       const isPromoted = lockedAsset
                         ? asset.id === lockedAsset.id
