@@ -353,29 +353,19 @@ export function HeroSection({
           </motion.p>
         </motion.div>
 
-        {/* Single Centered Command Centerpiece: Space Black MacBook Pro 16" with scroll-linked zoom & pointer-responsive 3D hardware tilt */}
+        {/* Single Centered Command Centerpiece: Real Hardware Device Frame with scroll-linked zoom & pointer-responsive 3D hardware tilt */}
         <div
           ref={macStageRef}
           onPointerMove={handleMacPointerMove}
           onPointerLeave={handleMacPointerLeave}
           style={{ perspective: '1400px' }}
-          className="relative z-10 mx-auto mt-6 sm:mt-8 max-w-[1040px]"
+          className="relative z-10 mx-auto mt-4 sm:mt-6 max-w-[1100px]"
         >
-          {/* Soft reactive photo-palette underglow beneath the MacBook */}
-          <motion.div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-8 left-1/2 -translate-x-1/2 h-24 w-[82%] rounded-full blur-3xl transition-colors duration-700"
-            style={{
-              backgroundColor: darkroomMode ? '#DC2626' : activeAccentHex,
-              opacity: macGlowOpacity,
-            }}
-          />
-
-          {/* Outer wrapper: one-time entrance reveal (no scale conflict) */}
+          {/* Outer wrapper: one-time entrance reveal */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.64, delay: 0.58, ease: EASE_EDITORIAL }}
+            transition={{ duration: 0.64, delay: 0.25, ease: EASE_EDITORIAL }}
           >
             {/* Inner wrapper: continuous scroll-linked zoom-in + pointer-responsive 3D tilt */}
             <motion.div
@@ -384,37 +374,20 @@ export function HeroSection({
                 rotateX: macRotateX,
                 rotateY: macRotateY,
                 y: macY,
-                transformOrigin: '50% 35%',
+                transformOrigin: '50% 40%',
               }}
-              className="will-change-transform"
+              className="relative will-change-transform md:aspect-[3626/2720]"
             >
-            {/* Display Lid with Precision Camera Notch, Machined Bevel Glint & Concentric Inner Radius */}
-            <div className="relative overflow-hidden rounded-t-[26px] rounded-b-[10px] bg-[#121213] p-2.5 pb-2.5 shadow-[0_36px_96px_rgba(14,34,56,0.34)] ring-1 ring-white/20">
-              {/* Pointer-responsive subtle display glass sheen */}
-              <motion.div
-                aria-hidden="true"
-                style={{ background: macGlassSheen }}
-                className="pointer-events-none absolute inset-0 z-20"
-              />
-              {/* Scroll-linked anodized lid specular glint */}
-              <motion.div
-                aria-hidden="true"
-                style={{ x: macLidGlintX }}
-                className="pointer-events-none absolute top-0 left-0 z-20 h-[1.5px] w-48 bg-gradient-to-r from-transparent via-white/55 to-transparent"
-              />
-
-              {/* Hardware Camera Notch centered cleanly in top bezel */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none hidden sm:flex absolute top-2.5 left-1/2 -translate-x-1/2 z-30 h-[15px] w-[108px] items-center justify-center rounded-b-[9px] bg-[#121213]"
-              >
-                <span className="h-[5px] w-[5px] rounded-full bg-[#1F2937] ring-1 ring-white/10" />
-              </div>
-
-              {/* Inner macOS Display Canvas — Concentric 16px corner radius */}
-              <div className="isolate overflow-hidden rounded-[16px] bg-gradient-to-br from-[#F7EFE8] via-[#F6F6F8] to-[#E6ECFA]">
+              {/* Live Interactive Koma App Canvas positioned inside Device.webp screen cutout */}
+              <div className="relative z-10 md:absolute md:left-[12.1%] md:right-[12.1%] md:top-[15.7%] md:bottom-[18.9%] overflow-hidden rounded-[16px] md:rounded-[8px] border border-black/10 md:border-0 bg-gradient-to-br from-[#F7EFE8] via-[#F6F6F8] to-[#E6ECFA] shadow-xl md:shadow-none flex flex-col">
+                {/* Pointer-responsive subtle display glass sheen */}
+                <motion.div
+                  aria-hidden="true"
+                  style={{ background: macGlassSheen }}
+                  className="pointer-events-none absolute inset-0 z-20"
+                />
                 {/* Solid Crisp macOS Menu Bar with 280ms native progress sweep on sort change */}
-                <div className="relative flex items-center justify-between px-4 py-2.5 bg-[#FAF9F7] border-b border-black/[0.06] text-[11.5px] font-medium text-[#303030]">
+                <div className="relative flex items-center justify-between px-4 py-2.5 md:pt-4 md:pb-2 bg-[#FAF9F7] border-b border-black/[0.06] text-[11.5px] font-medium text-[#303030]">
                   <div className="flex items-center gap-3">
                     <div className="flex items-center gap-1.5" aria-hidden="true">
                       <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]" />
@@ -697,15 +670,16 @@ export function HeroSection({
                   </div>
                 </div>
               </div>
-            </div>
 
-            {/* Space Black MacBook Pro Anodized Aluminum Deck Lip + Thumb Indent */}
-            <div
-              aria-hidden="true"
-              className="relative mx-auto w-[103%] -ml-[1.5%] h-[14px] rounded-b-[14px] bg-gradient-to-b from-[#2B2C2E] via-[#1C1D1F] to-[#111213] shadow-[0_14px_30px_rgba(0,0,0,0.28)] border-t border-white/15 flex justify-center"
-            >
-              <span className="h-[5px] w-28 rounded-b-full bg-[#0A0A0B] border-x border-b border-white/10" />
-            </div>
+              {/* Real Hardware Device Frame Overlay */}
+              <img
+                src="/device.webp"
+                alt=""
+                aria-hidden="true"
+                decoding="async"
+                fetchPriority="high"
+                className="pointer-events-none hidden md:block absolute inset-0 z-20 h-full w-full select-none object-contain drop-shadow-[0_32px_64px_rgba(14,24,38,0.22)]"
+              />
             </motion.div>
           </motion.div>
 
