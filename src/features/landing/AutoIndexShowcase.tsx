@@ -152,7 +152,7 @@ export function AutoIndexShowcase({
               >
                 {/* LAYER 1 (Right / Before Koma): Authentic blurred/near-miss raw camera-roll state */}
                 <img loading="lazy" decoding="async"
-                  src={selectedAsset.burstNearMissSrc ?? selectedAsset.src}
+                  src={selectedAsset.src}
                   alt=""
                   aria-hidden="true"
                   draggable={false}
