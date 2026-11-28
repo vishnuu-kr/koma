@@ -1,13 +1,13 @@
 import { motion } from 'motion/react';
 import { ArrowRight, ScanEye } from 'lucide-react';
-import { AppLink } from '../components/AppLink';
-import { PageHeaderStage } from '../components/PageHeaderStage';
+import { AppLink } from '@/components/layout/AppLink';
+import { PageHeaderStage } from '@/components/layout/PageHeaderStage';
 import {
   MagneticWrap,
   MotionReveal,
   SPRING_TACTILE,
-} from '../components/MotionPrimitives';
-import type { VisualAsset } from '../data/assets';
+} from '@/components/effects/MotionPrimitives';
+import type { VisualAsset } from '@/features/showcase/assets';
 
 interface AboutPageProps {
   assets: VisualAsset[];

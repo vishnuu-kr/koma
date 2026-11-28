@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { AppLink } from '../components/AppLink';
-import { PageHeaderStage } from '../components/PageHeaderStage';
-import { MagneticWrap } from '../components/MotionPrimitives';
+import { AppLink } from '@/components/layout/AppLink';
+import { PageHeaderStage } from '@/components/layout/PageHeaderStage';
+import { MagneticWrap } from '@/components/effects/MotionPrimitives';
 
 interface NotFoundPageProps {
   requestedPath: string;

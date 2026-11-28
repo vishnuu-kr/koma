@@ -1,19 +1,20 @@
 import { useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, RotateCcw } from 'lucide-react';
-import { AppLink } from '../components/AppLink';
-import { PageHeaderStage } from '../components/PageHeaderStage';
+import { AppLink } from '@/components/layout/AppLink';
+import { PageHeaderStage } from '@/components/layout/PageHeaderStage';
 import {
   EASE_EDITORIAL,
   MagneticWrap,
   MotionReveal,
-} from '../components/MotionPrimitives';
+} from '@/components/effects/MotionPrimitives';
 import {
   generateSupportTicketId,
   hasValidationErrors,
   validateContactForm,
   type ContactValidationErrors,
-} from '../utils/validation';
+} from '@/lib/validation';
+import { submitContactInquiry } from '@/lib/submissions';
 
 interface ContactPageProps {
   onNavigate: (to: string) => void;
@@ -46,11 +47,19 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
     setErrors(nextErrors);
     if (hasValidationErrors(nextErrors)) return;
 
+    const ticketId = generateSupportTicketId(email, topic);
     setSubmittedTicket({
-      ticketId: generateSupportTicketId(email, topic),
+      ticketId,
       name: name.trim(),
       email: email.trim(),
       topic,
+    });
+    void submitContactInquiry({
+      ticketId,
+      name: name.trim(),
+      email: email.trim(),
+      topic,
+      message: message.trim(),
     });
   };
 

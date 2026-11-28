@@ -1,22 +1,22 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, ChevronDown, Search, X } from 'lucide-react';
-import { AppLink } from '../components/AppLink';
-import { PageHeaderStage } from '../components/PageHeaderStage';
+import { AppLink } from '@/components/layout/AppLink';
+import { PageHeaderStage } from '@/components/layout/PageHeaderStage';
 import {
   EASE_EDITORIAL,
   MotionReveal,
   SPRING_LIQUID,
   SPRING_TACTILE,
-} from '../components/MotionPrimitives';
+} from '@/components/effects/MotionPrimitives';
 import {
   GETTING_STARTED_STEPS,
   HELP_ARTICLES,
   HELP_CATEGORIES,
   TROUBLESHOOTING_CHECKS,
   type HelpCategory,
-} from '../data/helpData';
-import { filterHelpArticles } from '../utils/helpSearch';
+} from '@/features/help/helpData';
+import { filterHelpArticles } from '@/features/help/helpSearch';
 
 interface HelpPageProps {
   onNavigate: (to: string) => void;

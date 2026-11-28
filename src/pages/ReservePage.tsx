@@ -1,25 +1,25 @@
 import { useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, Check, RotateCcw } from 'lucide-react';
-import { AppLink } from '../components/AppLink';
-import { BrandMark } from '../components/BrandMark';
-import { PageHeaderStage } from '../components/PageHeaderStage';
+import { AppLink } from '@/components/layout/AppLink';
+import { BrandMark } from '@/components/layout/BrandMark';
+import { PageHeaderStage } from '@/components/layout/PageHeaderStage';
 import {
   EASE_EDITORIAL,
   MagneticWrap,
   MotionReveal,
   SPRING_TACTILE,
-} from '../components/MotionPrimitives';
+} from '@/components/effects/MotionPrimitives';
 import {
   SCENARIO_META,
   type ScenarioId,
   type VisualAsset,
-} from '../data/assets';
+} from '@/features/showcase/assets';
 import {
   validateEmail,
   type PlatformEdition,
   type ReservationRecord,
-} from '../utils/validation';
+} from '@/lib/validation';
 
 export type { ReservationRecord };
 
@@ -45,13 +45,13 @@ const EDITIONS: Array<{
     id: 'mac-ios',
     title: 'macOS + iOS Bundle',
     subtitle: 'Mac desktop app + iPhone & iPad companion',
-    detail: '14-day free local trial · Optional one-time v1 license',
+    detail: '14-day free local trial · Optional $69 one-time v1 bundle',
   },
   {
     id: 'mac-only',
     title: 'macOS Only',
     subtitle: 'Native desktop app for Apple Silicon Macs',
-    detail: '14-day free local trial · Optional one-time v1 license',
+    detail: '14-day free local trial · Optional $49 one-time Founding Edition',
   },
 ];
 

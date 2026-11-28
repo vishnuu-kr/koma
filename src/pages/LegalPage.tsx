@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
-import { AppLink } from '../components/AppLink';
-import { PageHeaderStage } from '../components/PageHeaderStage';
-import { MotionReveal, SPRING_TACTILE } from '../components/MotionPrimitives';
+import { AppLink } from '@/components/layout/AppLink';
+import { PageHeaderStage } from '@/components/layout/PageHeaderStage';
+import { MotionReveal, SPRING_TACTILE } from '@/components/effects/MotionPrimitives';
 
 export type LegalDocType = 'privacy' | 'terms' | 'refunds';
 

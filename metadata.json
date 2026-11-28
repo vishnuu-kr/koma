@@ -1,6 +1,0 @@
-{
-  "name": "Koma — AI Visual Asset Manager & Image Sorter",
-  "description": "An AI-powered visual asset management platform that automatically understands, categorizes, organizes, and indexes images. Search by natural language, visual reference, color palette, objects, and attributes.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
