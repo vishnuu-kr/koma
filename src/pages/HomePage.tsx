@@ -3,7 +3,6 @@ import { IntelligenceSection } from '@/features/landing/IntelligenceSection';
 import { AutoIndexShowcase } from '@/features/landing/AutoIndexShowcase';
 import { NaturalSearchSplit } from '@/features/landing/NaturalSearchSplit';
 import { FaqAndFooter } from '@/features/landing/FaqAndFooter';
-import { SectionScrollRail } from '@/features/landing/SectionScrollRail';
 import type { ScenarioId, VisualAsset } from '@/features/showcase/assets';
 import type { PlatformEdition, ReservationRecord } from '@/lib/validation';
 
@@ -82,11 +81,6 @@ export function HomePage({
         darkroomMode={darkroomMode}
         onReserve={onReserve}
         onNavigate={onNavigate}
-      />
-
-      <SectionScrollRail
-        accentHex={selectedAsset.colors[0].hex}
-        darkroomMode={darkroomMode}
       />
     </>
   );
