@@ -579,7 +579,7 @@ export function HeroSection({
                             aria-label={`Select ${asset.title}. Double-click for EXIF loupe.`}
                             className="block h-full w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] focus-visible:ring-inset"
                           >
-                            <img
+                            <img decoding="async" fetchPriority="high"
                               src={frameSrc}
                               alt={asset.title}
                               referrerPolicy="no-referrer"

@@ -182,7 +182,7 @@ export function ProductPage({
                             : 'opacity-75 hover:opacity-100 ring-1 ring-black/[0.08]'
                         }`}
                       >
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={item.src}
                           alt={item.title}
                           className="h-full w-full object-cover"

@@ -151,7 +151,7 @@ export function AutoIndexShowcase({
                 className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] bg-[#1B1918] shadow-[0_22px_54px_rgba(92,42,16,0.2)] darkroom:shadow-[0_22px_54px_rgba(0,0,0,0.5)] ring-1 ring-black/15 darkroom:ring-red-400/25 select-none touch-none cursor-ew-resize"
               >
                 {/* LAYER 1 (Right / Before Koma): Authentic blurred/near-miss raw camera-roll state */}
-                <img
+                <img loading="lazy" decoding="async"
                   src={selectedAsset.burstNearMissSrc ?? selectedAsset.src}
                   alt=""
                   aria-hidden="true"
@@ -179,7 +179,7 @@ export function AutoIndexShowcase({
                   style={{ clipPath: clipRightInset }}
                   className="absolute inset-0 pointer-events-none will-change-[clip-path]"
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={selectedAsset.src}
                     alt={`${selectedAsset.title} scored and sorted by Koma`}
                     draggable={false}
@@ -428,7 +428,7 @@ export function AutoIndexShowcase({
                               }`}
                             >
                               <div className="aspect-[4/3] overflow-hidden rounded-[8px] bg-[#ECECE6]">
-                                <img
+                                <img loading="lazy" decoding="async"
                                   src={frame.src}
                                   alt={frame.tag}
                                   referrerPolicy="no-referrer"
@@ -490,7 +490,7 @@ export function AutoIndexShowcase({
                   }`}
                 >
                   <div className="h-9 w-11 overflow-hidden rounded-[10px] bg-[#ECECE6] shrink-0">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={asset.src}
                       alt=""
                       referrerPolicy="no-referrer"

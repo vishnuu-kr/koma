@@ -350,7 +350,7 @@ export function SortingTheater({
                     )}
                     {thumb && (
                       <span className="relative z-10 h-8 w-10 overflow-hidden rounded-[10px] bg-[#ECECE6] darkroom:bg-[#221214] ring-1 ring-black/10 shrink-0">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={thumb.src}
                           alt=""
                           referrerPolicy="no-referrer"
@@ -493,7 +493,7 @@ export function SortingTheater({
                         }`}
                       >
                         <div className="relative aspect-[4/3] overflow-hidden rounded-[9px] bg-[#ECECE6] darkroom:bg-[#190D0E]">
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={asset.src}
                             alt={asset.title}
                             referrerPolicy="no-referrer"
@@ -541,7 +541,7 @@ export function SortingTheater({
                       }`}
                     >
                       <div className="aspect-[4/3] overflow-hidden rounded-[8px] bg-[#ECECE6] darkroom:bg-[#190D0E]">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={asset.src}
                           alt={asset.title}
                           referrerPolicy="no-referrer"
@@ -666,7 +666,7 @@ export function SortingTheater({
                               transition={SORT_SPRING}
                               className="relative overflow-hidden rounded-[16px] bg-[#ECECE6] darkroom:bg-[#1A0D0E] aspect-[4/5] shadow-[0_12px_28px_rgba(17,17,17,0.11)] ring-1 ring-black/[0.07] darkroom:ring-red-500/20 group-hover:ring-black/25 darkroom:group-hover:ring-red-400/50 transition-shadow"
                             >
-                              <img
+                              <img loading="lazy" decoding="async"
                                 src={asset.src}
                                 alt={asset.title}
                                 draggable={false}
@@ -717,7 +717,7 @@ export function SortingTheater({
                           ) : (
                             <div className="flex items-center gap-3">
                               <div className="h-14 w-16 shrink-0 overflow-hidden rounded-[10px] bg-[#ECECE6] darkroom:bg-[#1A0D0E]">
-                                <img
+                                <img loading="lazy" decoding="async"
                                   src={asset.src}
                                   alt={asset.title}
                                   draggable={false}
@@ -852,7 +852,7 @@ export function SortingTheater({
                                   transition={SORT_SPRING}
                                   className="group relative overflow-hidden rounded-[10px] aspect-[16/9] bg-[#ECECE6] darkroom:bg-[#1A0D0E] ring-1 ring-black/[0.06] darkroom:ring-red-500/20 hover:ring-[#141414] darkroom:hover:ring-red-400 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] darkroom:focus-visible:ring-red-400"
                                 >
-                                  <img
+                                  <img loading="lazy" decoding="async"
                                     src={asset.src}
                                     alt={asset.title}
                                     referrerPolicy="no-referrer"

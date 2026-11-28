@@ -12,10 +12,7 @@ import {
 } from '@/lib/validation';
 import { Navbar } from '@/components/layout/Navbar';
 import { SiteFooter } from '@/components/layout/SiteFooter';
-import { AmbientAura } from '@/components/effects/AmbientAura';
-import { OpticalCursor } from '@/components/effects/OpticalCursor';
 import { ExifLoupeModal } from '@/components/modals/ExifLoupeModal';
-import { StudioIntro } from '@/components/effects/StudioIntro';
 import { EASE_EDITORIAL } from '@/components/effects/MotionPrimitives';
 import { HomePage } from '@/pages/HomePage';
 
@@ -289,22 +286,6 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen flex flex-col bg-[#FAFAF7] darkroom:bg-[#0D0909] text-[#141414] darkroom:text-[#F6E9E7] transition-colors duration-500">
-        {/* Crisp Studio Opening Reveal Curtain */}
-        <StudioIntro />
-
-        {/* Global Color-Reactive Studio Background Aura */}
-        <AmbientAura
-          primaryHex={selectedAsset.colors[0].hex}
-          secondaryHex={selectedAsset.colors[1]?.hex ?? selectedAsset.colors[0].hex}
-          darkroomMode={darkroomMode}
-        />
-
-        {/* Minimal Precision Dot Cursor */}
-        <OpticalCursor
-          accentHex={selectedAsset.colors[0].hex}
-          darkroomMode={darkroomMode}
-        />
-
         <Navbar
           currentRoute={currentRoute.id}
           accentHex={selectedAsset.colors[0].hex}

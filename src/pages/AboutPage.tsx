@@ -86,7 +86,7 @@ export function AboutPage({
           <div className="lg:col-span-6">
             <div className="rounded-[22px] bg-white darkroom:bg-[#170F10] border border-black/[0.08] darkroom:border-red-500/25 p-4 shadow-[0_18px_48px_rgba(17,17,17,0.06)]">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-[#ECECE6]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={featuredAsset.src}
                   alt={featuredAsset.title}
                   onClick={() => onOpenLoupe(featuredAsset.id)}
@@ -121,7 +121,7 @@ export function AboutPage({
                           : 'opacity-70 hover:opacity-100'
                       }`}
                     >
-                      <img src={item.src} alt={item.title} className="h-full w-full object-cover" />
+                      <img loading="lazy" decoding="async" src={item.src} alt={item.title} className="h-full w-full object-cover" />
                     </motion.button>
                   );
                 })}

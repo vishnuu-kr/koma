@@ -10,21 +10,21 @@ import {
 } from './assetEngine.ts';
 
 test('hexToRgb parses valid hex colors and rejects malformed values', () => {
-  assert.deepEqual(hexToRgb('#B56B45'), { r: 181, g: 107, b: 69 });
-  assert.deepEqual(hexToRgb('2B4A50'), { r: 43, g: 74, b: 80 });
+  assert.deepEqual(hexToRgb('#B30E1F'), { r: 179, g: 14, b: 31 });
+  assert.deepEqual(hexToRgb('394446'), { r: 57, g: 68, b: 70 });
   assert.equal(hexToRgb('not-a-hex'), null);
 });
 
 test('colorDistance returns 0 for identical colors and higher values for opposite hues', () => {
-  assert.equal(colorDistance('#B56B45', '#B56B45'), 0);
-  const warmClose = colorDistance('#B56B45', '#D98A46');
-  const warmVsTeal = colorDistance('#B56B45', '#2B4A50');
-  assert.ok(warmClose < warmVsTeal, 'Terracotta should be closer to ochre than deep teal');
+  assert.equal(colorDistance('#B30E1F', '#B30E1F'), 0);
+  const warmClose = colorDistance('#B30E1F', '#A87E65');
+  const warmVsBlue = colorDistance('#B30E1F', '#6D8BA7');
+  assert.ok(warmClose < warmVsBlue, 'Crimson should be closer to terracotta than dusk blue');
 });
 
-test('natural language query ranks terracotta architecture first for sunlit arches', () => {
+test('natural language query ranks crimson dahlia blooms first', () => {
   const results = filterAndSortAssets(INITIAL_ASSETS, {
-    query: 'warm sunlit terracotta arches',
+    query: 'crimson dahlia blooms',
     category: 'All',
     colorHex: null,
     lighting: 'All',
@@ -36,61 +36,60 @@ test('natural language query ranks terracotta architecture first for sunlit arch
   assert.ok(results[0].matchReasons.length > 0);
 });
 
-test('natural language query finds ceramic vessel and rainy Tokyo lanterns accurately', () => {
-  const ceramic = filterAndSortAssets(INITIAL_ASSETS, {
-    query: 'minimal ceramic vase',
+test('natural language query finds yellow neon street tunnel and red steel truss accurately', () => {
+  const neon = filterAndSortAssets(INITIAL_ASSETS, {
+    query: 'yellow neon street tunnel',
     category: 'All',
     colorHex: null,
     lighting: 'All',
     referenceAssetId: null,
     sortBy: 'relevance',
   });
-  assert.equal(ceramic[0].asset.id, 'koma-02');
+  assert.equal(neon[0].asset.id, 'koma-05');
 
-  const tokyo = filterAndSortAssets(INITIAL_ASSETS, {
-    query: 'rainy tokyo lanterns',
+  const truss = filterAndSortAssets(INITIAL_ASSETS, {
+    query: 'red steel truss tower',
     category: 'All',
     colorHex: null,
     lighting: 'All',
     referenceAssetId: null,
     sortBy: 'relevance',
   });
-  assert.equal(tokyo[0].asset.id, 'koma-05');
+  assert.equal(truss[0].asset.id, 'koma-13');
 });
 
 test('color swatch filter filters and sorts by closest perceptual palette match', () => {
   const greens = filterAndSortAssets(INITIAL_ASSETS, {
     query: '',
     category: 'All',
-    colorHex: '#4E7D34',
+    colorHex: '#6A7E40',
     lighting: 'All',
     referenceAssetId: null,
     sortBy: 'color',
   });
-  assert.ok(greens.length >= 2);
-  const topIds = greens.slice(0, 2).map((r) => r.asset.id);
-  assert.ok(topIds.includes('koma-04') && topIds.includes('koma-06'));
+  assert.ok(greens.length >= 1);
+  assert.equal(greens[0].asset.id, 'koma-04');
 });
 
-test('visual similarity ranks reference asset at 100% and warm dunes near warm arches', () => {
-  const arch = INITIAL_ASSETS.find((a) => a.id === 'koma-01')!;
-  const dunes = INITIAL_ASSETS.find((a) => a.id === 'koma-08')!;
-  const cliffs = INITIAL_ASSETS.find((a) => a.id === 'koma-03')!;
+test('visual similarity ranks reference asset at 100% and warm brick near warm brick', () => {
+  const brickPortrait = INITIAL_ASSETS.find((a) => a.id === 'koma-10')!;
+  const brickMural = INITIAL_ASSETS.find((a) => a.id === 'koma-14')!;
+  const duskLamp = INITIAL_ASSETS.find((a) => a.id === 'koma-03')!;
 
-  const selfSim = computeVisualSimilarity(arch, arch);
+  const selfSim = computeVisualSimilarity(brickPortrait, brickPortrait);
   assert.equal(selfSim.percent, 100);
 
-  const warmPair = computeVisualSimilarity(arch, dunes);
-  const coolPair = computeVisualSimilarity(arch, cliffs);
+  const warmPair = computeVisualSimilarity(brickPortrait, brickMural);
+  const coolPair = computeVisualSimilarity(brickPortrait, duskLamp);
   assert.ok(
     warmPair.percent > coolPair.percent,
-    `Expected warm dunes (${warmPair.percent}%) to score higher than cool cliffs (${coolPair.percent}%) against terracotta arches`
+    `Expected warm brick mural (${warmPair.percent}%) to score higher than dusk lamp (${coolPair.percent}%) against brick portrait`,
   );
 });
 
 test('unmatched natural language query returns empty array cleanly', () => {
   const results = filterAndSortAssets(INITIAL_ASSETS, {
-    query: 'submarine underwater volcano',
+    query: 'astronaut spaceship moonwalk',
     category: 'All',
     colorHex: null,
     lighting: 'All',
@@ -101,6 +100,6 @@ test('unmatched natural language query returns empty array cleanly', () => {
 });
 
 test('hex code typed directly into search bar matches close palette assets', () => {
-  const res = scoreAssetForQuery(INITIAL_ASSETS[0], '#B56B45');
+  const res = scoreAssetForQuery(INITIAL_ASSETS[0], '#B30E1F');
   assert.ok(res.score >= 90);
 });

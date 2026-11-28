@@ -272,7 +272,7 @@ export function ReservePage({
                                 : 'opacity-70 hover:opacity-100'
                             }`}
                           >
-                            <img
+                            <img loading="lazy" decoding="async"
                               src={asset.src}
                               alt={asset.title}
                               className="h-full w-full object-cover"
