@@ -157,20 +157,13 @@ export function LegalPage({ docType, onNavigate }: LegalPageProps) {
                   to={link.to}
                   onNavigate={onNavigate}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative rounded-full px-4 py-1.5 text-[13px] font-semibold transition-colors ${
+                  className={`relative rounded-full px-4 py-1.5 text-[13px] font-semibold transition-colors duration-200 ${
                     active
-                      ? 'text-white'
+                      ? 'bg-[#141414] darkroom:bg-[#EF4444] text-white'
                       : 'text-[#525252] darkroom:text-[#D5B2AE] hover:text-[#141414] darkroom:hover:text-white'
                   }`}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="legal-doc-pill"
-                      transition={SPRING_TACTILE}
-                      className="absolute inset-0 rounded-full bg-[#141414] darkroom:bg-[#EF4444]"
-                    />
-                  )}
-                  <span className="relative z-10">{link.label}</span>
+                  <span>{link.label}</span>
                 </AppLink>
               );
             })}
