@@ -2,8 +2,8 @@
 @custom-variant darkroom (&:where([data-darkroom="true"], [data-darkroom="true"] *));
 
 @theme {
-  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "DM Sans", "Segoe UI", sans-serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "DM Sans", "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-ink: #141414;
@@ -43,16 +43,16 @@
   font-family: var(--font-display);
   font-size: clamp(2.15rem, 4.1vw, 3.45rem);
   font-weight: 800;
-  letter-spacing: -0.038em;
-  line-height: 1.05;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
 }
 
 .type-section {
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 3.1vw, 2.55rem);
   font-weight: 800;
-  letter-spacing: -0.034em;
-  line-height: 1.09;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
 }
 
 .type-subsection {

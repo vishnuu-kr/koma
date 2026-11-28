@@ -282,9 +282,9 @@ export function HeroSection({
             as="h1"
             immediate
             staggerMs={80}
-            initialDelay={0.35}
-            lines={['Drop 1,000 messy photos.', 'Keep the story.']}
-            className={`text-[clamp(2.15rem,4.25vw,4.15rem)] font-extrabold tracking-[-0.042em] leading-[1.04] sm:whitespace-nowrap transition-colors duration-500 ${
+            initialDelay={0.25}
+            lines={['Stop digging in folders.', 'Koma finds any frame.']}
+            className={`font-[var(--font-display)] text-[clamp(2.2rem,4.35vw,4.15rem)] font-extrabold tracking-[-0.045em] leading-[1.02] sm:whitespace-nowrap transition-colors duration-500 ${
               darkroomMode ? 'text-[#F8EAE8]' : 'text-[#0E1318]'
             }`}
           />
@@ -292,18 +292,18 @@ export function HeroSection({
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, delay: 0.48, ease: EASE_EDITORIAL }}
+            transition={{ duration: 0.48, delay: 0.4, ease: EASE_EDITORIAL }}
             className={`mx-auto mt-3.5 max-w-[560px] text-[15.5px] sm:text-[17px] leading-[1.54] font-normal transition-colors duration-500 ${
               darkroomMode ? 'text-[#E3C6C3]/85' : 'text-[#10283D]/88'
             }`}
           >
-            Drop a Kyoto trip, wedding weekend, or RAW card into Koma—blurry bursts fold away, matching moments form albums, and your sharpest keepers rise first.
+            Back from a trip, shoot, or weekend roll? Touch any frame below—Koma reads light, color, and story on your Mac, turning thousands of raw shots into moments worth keeping.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.54, delay: 0.56, ease: EASE_EDITORIAL }}
+            transition={{ duration: 0.54, delay: 0.48, ease: EASE_EDITORIAL }}
             className="mt-5 flex flex-wrap items-center justify-center gap-3"
           >
             <MagneticWrap strength={0.14}>
@@ -324,7 +324,7 @@ export function HeroSection({
                 >
                   <path d="M13.53 10.58c-.02-2.1 1.72-3.12 1.8-3.17-1-1.45-2.54-1.64-3.08-1.66-1.3-.14-2.56.77-3.22.77-.67 0-1.69-.75-2.79-.73-1.43.02-2.75.84-3.49 2.12-1.5 2.6-.38 6.44 1.07 8.54.71 1.03 1.56 2.18 2.67 2.14 1.08-.04 1.49-.69 2.79-.69 1.3 0 1.67.69 2.8.67 1.16-.02 1.89-1.04 2.59-2.08.82-1.19 1.16-2.35 1.18-2.41-.03-.01-2.29-.88-2.32-3.5ZM11.4 4.35c.59-.72.99-1.71.88-2.71-.85.04-1.89.57-2.5 1.28-.54.63-1.02 1.65-.89 2.62.95.07 1.92-.48 2.51-1.19Z" />
                 </svg>
-                <span>Download for Mac</span>
+                <span>Join Early Access</span>
               </button>
             </MagneticWrap>
             <MagneticWrap strength={0.1}>
@@ -344,12 +344,12 @@ export function HeroSection({
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.42, delay: 0.66, ease: EASE_EDITORIAL }}
+            transition={{ duration: 0.42, delay: 0.56, ease: EASE_EDITORIAL }}
             className={`mt-3 text-[12.5px] font-medium transition-colors duration-500 ${
               darkroomMode ? 'text-[#C9A4A0]/80' : 'text-[#122F48]/78'
             }`}
           >
-            Free 14-day trial · macOS Apple Silicon · 100% offline on your Mac
+            In active production · macOS Apple Silicon · 100% offline on your Mac
           </motion.p>
         </motion.div>
 

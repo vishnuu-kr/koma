@@ -211,7 +211,7 @@ export function FaqAndFooter({
         </div>
       </section>
 
-      {/* 04. Download for Mac — Personalized Album Cover Card & Trial Launchpad */}
+      {/* 04. Own Koma — Founding Studio Pass & Early Access Waitlist */}
       <section
         id="waitlist"
         ref={downloadStageRef}
@@ -221,18 +221,18 @@ export function FaqAndFooter({
           className={`relative mx-auto max-w-[1380px] overflow-hidden rounded-[28px] sm:rounded-[36px] border p-6 sm:p-10 lg:p-12 transition-colors duration-500 ${
             darkroomMode
               ? 'bg-gradient-to-br from-[#230E10] via-[#170A0B] to-[#110809] border-red-500/25 shadow-[0_28px_80px_rgba(0,0,0,0.6)]'
-              : 'bg-gradient-to-br from-[#EEF4FA] via-[#F5F4F0] to-[#F8EFE7] border-black/[0.08] shadow-[0_28px_72px_rgba(20,32,48,0.08)]'
+              : 'bg-gradient-to-br from-[#191614] via-[#141210] to-[#110F0D] border-white/[0.08] shadow-[0_28px_80px_rgba(17,15,13,0.28)]'
           }`}
         >
-          {/* Ambient color-synced glow */}
+          {/* Subtle warm accent glow */}
           <div
             aria-hidden="true"
             style={{ backgroundColor: darkroomMode ? '#DC2626' : accentHex }}
-            className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full opacity-20 blur-3xl transition-colors duration-700"
+            className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full opacity-15 blur-3xl transition-colors duration-700"
           />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left: Interactive 3D Tilting Album Cover Card Synced with Visitor's Chosen Frame */}
+            {/* Left: Interactive 3D Tilting Founding Studio Pass Card */}
             <div
               style={{ perspective: '1200px' }}
               className="lg:col-span-5"
@@ -246,15 +246,15 @@ export function FaqAndFooter({
                   rotateX: cardRotateX,
                   rotateY: cardRotateY,
                 }}
-                className="rounded-[22px] bg-white darkroom:bg-[#1A1011] border border-black/[0.08] darkroom:border-red-500/25 p-4 sm:p-5 shadow-[0_24px_60px_rgba(17,17,17,0.12)] will-change-transform"
+                className="rounded-[22px] bg-white border border-black/[0.08] p-4 sm:p-5 shadow-[0_24px_60px_rgba(0,0,0,0.35)] will-change-transform"
               >
                 <div className="flex items-center justify-between gap-2 pb-3">
-                  <span className="inline-flex items-center gap-2 text-[13px] font-bold text-[#141414] darkroom:text-[#F8EAE8]">
+                  <span className="inline-flex items-center gap-2 text-[11.5px] font-mono font-semibold uppercase tracking-[0.06em] text-[#141414]">
                     <BrandMark size="xs" />
-                    <span>Koma for macOS</span>
+                    <span>Founding Studio Pass</span>
                   </span>
-                  <span className="font-mono text-[11px] font-medium text-[#666666] darkroom:text-[#C99E9A]">
-                    v1.0 · Apple Silicon
+                  <span className="font-mono text-[11px] font-medium text-[#666666]">
+                    Batch 01 · v1.0
                   </span>
                 </div>
 
@@ -264,6 +264,8 @@ export function FaqAndFooter({
                       key={selectedAsset.id}
                       src={selectedAsset.src}
                       alt={`Selected album cover: ${selectedAsset.title}`}
+                      loading="lazy"
+                      decoding="async"
                       initial={{ opacity: 0.4, scale: 1.03 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0.4, scale: 0.99 }}
@@ -273,76 +275,62 @@ export function FaqAndFooter({
                   </AnimatePresence>
                   <div className="pointer-events-none absolute top-2.5 left-2.5">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-black/72 backdrop-blur-md px-2.5 py-1 font-mono text-[10.5px] font-semibold text-white">
-                      <span
-                        className="h-2 w-2 rounded-full"
-                        style={{ backgroundColor: accentHex }}
-                      />
                       <span>{journeyNote}</span>
                     </span>
                   </div>
                 </div>
 
-                <div className="mt-3.5 flex items-center justify-between gap-2">
-                  <p className="text-[14px] font-bold text-[#141414] darkroom:text-[#F8EAE8] truncate">
+                {/* 4-color extracted palette strip */}
+                <div className="mt-3 flex h-1.5 w-full overflow-hidden rounded-full">
+                  {selectedAsset.colors.slice(0, 4).map((c) => (
+                    <span
+                      key={c.hex}
+                      className="flex-1"
+                      style={{ backgroundColor: c.hex }}
+                    />
+                  ))}
+                </div>
+
+                <div className="mt-3 flex items-center justify-between gap-2">
+                  <p className="text-[14px] font-bold text-[#141414] truncate">
                     {selectedAsset.title}
                   </p>
-                  <span className="font-mono text-[11.5px] font-semibold text-[#525252] darkroom:text-[#D5B2AE]">
+                  <span className="font-mono text-[11.5px] font-semibold text-[#525252]">
                     {accentHex}
                   </span>
                 </div>
-                <p className="mt-1 text-[12px] text-[#666666] darkroom:text-[#C99E9A]">
+                <p className="mt-0.5 text-[12px] text-[#666666]">
                   {scenarioInfo.reclaimedLine}
                 </p>
               </motion.div>
             </div>
 
-            {/* Right: Calm Trial Timeline & Download Form */}
+            {/* Right: Founding Ownership & Early Access Waitlist */}
             <div className="lg:col-span-7 space-y-5">
-              <p className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#525252] darkroom:text-[#D5B2AE]">
-                04. Download for Mac
+              <p className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#A3A09A]">
+                04 · Own Koma
               </p>
 
               <KineticHeadline
                 as="h2"
-                lines={['Your camera roll,', 'finally calm.']}
-                className="text-[clamp(2.1rem,3.9vw,3.35rem)] font-extrabold tracking-[-0.042em] leading-[1.03] text-[#141414] darkroom:text-[#F8EAE8]"
+                lines={['Keep the moments.', 'Own the tool forever.']}
+                className="font-[var(--font-display)] text-[clamp(2.15rem,3.9vw,3.45rem)] font-extrabold tracking-[-0.045em] leading-[1.02] text-white"
               />
 
-              <p className="text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#404040] darkroom:text-[#DFBEBA] max-w-[56ch]">
-                Drop in your last trip or shoot and watch Koma turn thousands of raw frames into clean albums and ready-to-share keepers—completely offline on Apple Silicon.
+              <p className="text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#B8B4AE] max-w-[54ch]">
+                Your photo archive belongs on your drive, not behind a monthly subscription. Reserve Batch 01 today with zero upfront charge and own Koma v1 for macOS &amp; iOS forever upon launch.
               </p>
 
-              {/* 3-Step Frictionless Local Trial Timeline */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                <div className="rounded-2xl bg-white/85 darkroom:bg-[#191011]/90 border border-black/[0.07] darkroom:border-red-500/20 p-3.5">
-                  <div className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#141414] darkroom:text-[#F8EAE8]">
-                    <Sparkles className="h-3.5 w-3.5 text-[#4DA6EB]" aria-hidden="true" />
-                    <span>Today</span>
-                  </div>
-                  <p className="mt-1 text-[12.5px] leading-[1.48] text-[#525252] darkroom:text-[#D5B2AE]">
-                    Drop any folder or SD card. Sort 7× faster locally for 14 days free.
-                  </p>
-                </div>
-
-                <div className="rounded-2xl bg-white/85 darkroom:bg-[#191011]/90 border border-black/[0.07] darkroom:border-red-500/20 p-3.5">
-                  <div className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#141414] darkroom:text-[#F8EAE8]">
-                    <HardDrive className="h-3.5 w-3.5 text-[#4DA6EB]" aria-hidden="true" />
-                    <span>Always offline</span>
-                  </div>
-                  <p className="mt-1 text-[12.5px] leading-[1.48] text-[#525252] darkroom:text-[#D5B2AE]">
-                    Runs natively on Apple Silicon. Originals stay untouched on your drive.
-                  </p>
-                </div>
-
-                <div className="rounded-2xl bg-white/85 darkroom:bg-[#191011]/90 border border-black/[0.07] darkroom:border-red-500/20 p-3.5">
-                  <div className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#141414] darkroom:text-[#F8EAE8]">
-                    <Lock className="h-3.5 w-3.5 text-[#4DA6EB]" aria-hidden="true" />
-                    <span>Zero subscriptions</span>
-                  </div>
-                  <p className="mt-1 text-[12.5px] leading-[1.48] text-[#525252] darkroom:text-[#D5B2AE]">
-                    No account required to start. Pay once later only if it earns its place.
-                  </p>
-                </div>
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-1 pb-2 border-b border-white/[0.08]">
+                <span className="font-[var(--font-display)] text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-white">
+                  $49
+                </span>
+                <span className="text-[13px] font-medium text-[#D6D2CC]">
+                  one-time at launch · $0 today
+                </span>
+                <span className="text-[12.5px] text-[#9E9A94]">
+                  macOS Apple Silicon &amp; iOS · Local-first · Free v1 updates
+                </span>
               </div>
 
               {reservation ? (
@@ -350,27 +338,27 @@ export function FaqAndFooter({
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.26, ease: EASE_EDITORIAL }}
-                  className="rounded-2xl bg-white darkroom:bg-[#191011] border border-black/[0.09] darkroom:border-red-500/30 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm"
+                  className="rounded-2xl bg-white/[0.07] border border-white/[0.14] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="flex items-start gap-3">
-                    <span className="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#141414] darkroom:bg-red-500 text-white shrink-0">
+                    <span className="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#141414] shrink-0">
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="text-[14px] font-bold text-[#141414] darkroom:text-[#F8EAE8]">
-                        Mac download ready for {reservation.email}
+                      <p className="text-[14px] font-bold text-white">
+                        Founding spot reserved for {reservation.email}
                       </p>
-                      <p className="font-mono text-[11.5px] text-[#666666] darkroom:text-[#C99E9A]">
-                        Trial pass {reservation.passCode} · Apple Silicon DMG
+                      <p className="font-mono text-[11.5px] text-[#B8B4AE]">
+                        Pass {reservation.passCode} · Batch 01 Early Access
                       </p>
                     </div>
                   </div>
                   <AppLink
                     to="/reserve"
                     onNavigate={onNavigate}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#141414] darkroom:bg-red-500 px-4 py-2 text-[13px] font-semibold text-white hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-[#141414] hover:bg-white/90 transition-opacity whitespace-nowrap shrink-0"
                   >
-                    <span>Open installer</span>
+                    <span>View pass</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </AppLink>
                 </motion.div>
@@ -379,10 +367,10 @@ export function FaqAndFooter({
                   <form
                     onSubmit={handleSubmit}
                     noValidate
-                    className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 max-w-[540px]"
+                    className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 max-w-[540px] rounded-full sm:bg-white/[0.08] sm:border sm:border-white/[0.12] sm:p-1.5"
                   >
                     <label htmlFor="waitlist-email" className="sr-only">
-                      Email address for Koma for Mac download
+                      Email address for Koma Founding Edition waitlist
                     </label>
                     <input
                       id="waitlist-email"
@@ -395,15 +383,15 @@ export function FaqAndFooter({
                       placeholder="you@studio.co"
                       autoComplete="email"
                       aria-invalid={Boolean(error)}
-                      className="flex-1 rounded-full bg-white darkroom:bg-[#191011] border border-black/[0.12] darkroom:border-red-500/30 px-5 py-3 text-[14.5px] text-[#141414] darkroom:text-[#F8EAE8] placeholder:text-[#767676] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#141414] darkroom:focus:ring-red-400"
+                      className="flex-1 rounded-full bg-white/[0.08] sm:bg-transparent border border-white/[0.14] sm:border-0 px-5 py-2.5 text-[14.5px] text-white placeholder:text-[#8E8A84] focus:outline-none"
                     />
                     <MagneticWrap strength={0.12}>
                       <button
                         type="submit"
-                        className="inline-flex items-center justify-center gap-2 rounded-full bg-[#141414] darkroom:bg-[#EF4444] px-6 py-3 text-[14.5px] font-semibold text-white shadow-[0_12px_28px_rgba(20,20,20,0.2)] hover:bg-[#262626] darkroom:hover:bg-[#DC2626] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-2.5 text-[14px] font-semibold text-[#141414] shadow-[0_8px_24px_rgba(0,0,0,0.28)] hover:bg-[#F3F2EE] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
                       >
-                        <span>Download for Mac</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        <span>Reserve Founding Edition</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
                     </MagneticWrap>
                   </form>
@@ -411,20 +399,23 @@ export function FaqAndFooter({
                   {error && (
                     <p
                       role="alert"
-                      className="mt-2 pl-4 text-[12.5px] font-semibold text-[#C93B2B] darkroom:text-red-300"
+                      className="mt-2 pl-4 text-[12.5px] font-semibold text-red-400"
                     >
                       {error}
                     </p>
                   )}
 
-                  <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12px] text-[#666666] darkroom:text-[#C99E9A]">
-                    <span className="font-mono">macOS 14+ · Apple Silicon M1–M4</span>
+                  <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12px] text-[#9E9A94]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Lock className="h-3 w-3" aria-hidden="true" />
+                      <span>No charge today · 30-day studio guarantee</span>
+                    </span>
                     <AppLink
                       to="/reserve"
                       onNavigate={onNavigate}
-                      className="font-semibold text-[#141414] darkroom:text-[#F8EAE8] underline underline-offset-4 hover:opacity-75"
+                      className="font-medium text-white/85 underline underline-offset-4 hover:text-white"
                     >
-                      See system requirements & platforms
+                      Compare bundles &amp; timeline
                     </AppLink>
                   </div>
                 </div>

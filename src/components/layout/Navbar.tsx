@@ -165,7 +165,7 @@ export function Navbar({
                 }`}
               >
                 {hasReservation && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
-                <span>{hasReservation ? 'Download Ready' : 'Get Koma'}</span>
+                <span>{hasReservation ? 'Spot Reserved' : 'Join Waitlist'}</span>
               </AppLink>
               <button
                 type="button"
