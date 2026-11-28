@@ -2,7 +2,6 @@ import { HeroSection } from '@/features/landing/HeroSection';
 import { IntelligenceSection } from '@/features/landing/IntelligenceSection';
 import { AutoIndexShowcase } from '@/features/landing/AutoIndexShowcase';
 import { NaturalSearchSplit } from '@/features/landing/NaturalSearchSplit';
-import { PricingAndBenchmarks } from '@/features/landing/PricingAndBenchmarks';
 import { FaqAndFooter } from '@/features/landing/FaqAndFooter';
 import { SectionScrollRail } from '@/features/landing/SectionScrollRail';
 import type { ScenarioId, VisualAsset } from '@/features/showcase/assets';
@@ -74,8 +73,6 @@ export function HomePage({
         onSelectFrame={(id, note) => onSelectFrame(id, note)}
         onOpenLoupe={onOpenLoupe}
       />
-
-      <PricingAndBenchmarks onNavigate={onNavigate} />
 
       <FaqAndFooter
         selectedAsset={selectedAsset}
