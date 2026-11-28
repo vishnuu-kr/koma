@@ -556,17 +556,17 @@ export function NaturalSearchSplit({
         >
           <StaggerItem y={14}>
             <p className="text-[13px] font-medium tracking-[-0.01em] text-[#666660] darkroom:text-red-300/80">
-              03. Effortless Recall
+              03. Visual Search
             </p>
           </StaggerItem>
           <KineticHeadline
             as="h2"
-            lines={['Remember the feeling.', 'Pull the frame in 0.03 s.']}
-            className="mt-2.5 text-[clamp(2.1rem,3.6vw,3.2rem)] font-extrabold tracking-[-0.042em] leading-[1.05] text-balance text-[#141414] darkroom:text-[#FCECEB]"
+            lines={['Describe the shot.', 'Find it in 30 ms.']}
+            className="mt-2.5 text-[clamp(2.1rem,3.6vw,3.2rem)] font-extrabold tracking-[-0.045em] leading-[1.03] text-balance text-[#141414] darkroom:text-[#FCECEB]"
           />
           <StaggerItem y={18}>
             <p className="mt-4 text-[15.5px] sm:text-[16px] leading-[1.58] text-[#525252] darkroom:text-[#E5B8B4]/80">
-              Because Koma indexes light, tone, and subject locally, finding rainy Kyoto lanterns, champagne coupes, or warm stucco arches takes a single thought or swatch tap.
+              Because Koma indexes subject, light, and color locally, finding crimson dahlias, night neon tunnels, or red steel towers takes a few words or a swatch tap.
             </p>
           </StaggerItem>
 
@@ -576,8 +576,8 @@ export function NaturalSearchSplit({
                 {
                   id: 'language' as const,
                   icon: Search,
-                  title: 'Describe a memory',
-                  desc: 'Type “iced matcha” or “rainy lanterns” and watch the exact keeper surface—no folder digging.',
+                  title: 'Search in plain words',
+                  desc: 'Type “crimson dahlia” or “yellow neon” and pull up the exact photo without digging through folders.',
                 },
                 {
                   id: 'color' as const,

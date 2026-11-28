@@ -313,12 +313,12 @@ export function FaqAndFooter({
 
               <KineticHeadline
                 as="h2"
-                lines={['Keep the moments.', 'Own the tool forever.']}
+                lines={['Pay once.', 'Keep your archive local.']}
                 className="font-[var(--font-display)] text-[clamp(2.15rem,3.9vw,3.45rem)] font-extrabold tracking-[-0.045em] leading-[1.02] text-white"
               />
 
               <p className="text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#B8B4AE] max-w-[54ch]">
-                Your photo archive belongs on your drive, not behind a monthly subscription. Reserve Batch 01 today with zero upfront charge and own Koma v1 for macOS &amp; iOS forever upon launch.
+                No cloud lock-in and no monthly storage fees. Join Batch 01 today for $0 and own Koma v1 for macOS &amp; iOS when it ships.
               </p>
 
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-1 pb-2 border-b border-white/[0.08]">

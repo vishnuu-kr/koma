@@ -120,15 +120,15 @@ export function AutoIndexShowcase({
               </p>
               <KineticHeadline
                 as="h2"
-                lines={['Slide across the frame.', 'Feel what Koma sees.']}
-                className="mt-2.5 text-[clamp(2.1rem,3.8vw,3.3rem)] font-extrabold tracking-[-0.042em] leading-[1.05] text-balance text-[#141414] darkroom:text-[#F8EAE8]"
+                lines={['Sharpness and color,', 'scored locally.']}
+                className="mt-2.5 text-[clamp(2.1rem,3.8vw,3.3rem)] font-extrabold tracking-[-0.045em] leading-[1.03] text-balance text-[#141414] darkroom:text-[#F8EAE8]"
               />
             </StaggerItem>
 
             <StaggerItem y={18} className="lg:col-span-6 min-w-0">
               <p className="text-[15.5px] sm:text-[16px] leading-[1.58] text-[#4A2E20] darkroom:text-[#D9B6B3]">
-                Sweep the hairline across{' '}
-                <strong className="font-semibold text-[#141414] darkroom:text-white">{selectedAsset.title}</strong>. Koma reads eye-level sharpness, light direction, and palette harmony—surfacing the keeper while folding near-misses safely beneath.
+                Drag the divider across{' '}
+                <strong className="font-semibold text-[#141414] darkroom:text-white">{selectedAsset.title}</strong>. Koma checks focus, exposure, and color balance to promote the keeper while stacking near-duplicates underneath.
               </p>
               <p className="mt-2.5 font-mono text-[12px] text-[#6B412D] darkroom:text-red-300/75 tabular-nums">
                 Drag on the photo · {revealedPercent}% scored locally in {selectedAsset.indexedMs} ms

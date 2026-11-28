@@ -297,7 +297,7 @@ export function HeroSection({
               darkroomMode ? 'text-[#E3C6C3]/85' : 'text-[#10283D]/88'
             }`}
           >
-            Back from a trip, shoot, or weekend roll? Touch any frame below—Koma reads light, color, and story on your Mac, turning thousands of raw shots into moments worth keeping.
+            Point Koma at any folder or SD card. It stacks burst duplicates, promotes your sharpest frames, and indexes every shot locally on your Mac.
           </motion.p>
 
           <motion.div
