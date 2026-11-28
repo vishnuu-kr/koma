@@ -293,11 +293,11 @@ export function HeroSection({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.4, ease: EASE_EDITORIAL }}
-            className={`mx-auto mt-3.5 max-w-[560px] text-[15.5px] sm:text-[17px] leading-[1.54] font-normal transition-colors duration-500 ${
+            className={`mx-auto mt-3.5 max-w-[600px] text-[15.5px] sm:text-[17px] leading-[1.54] font-normal transition-colors duration-500 ${
               darkroomMode ? 'text-[#E3C6C3]/85' : 'text-[#10283D]/88'
             }`}
           >
-            Point Koma at any folder or SD card. It stacks burst duplicates, promotes your sharpest frames, and indexes every shot locally on your Mac.
+            Point Koma at any folder or SD card. It stacks burst duplicates, promotes your sharpest shots, and indexes everything locally.
           </motion.p>
 
           <motion.div
@@ -502,7 +502,7 @@ export function HeroSection({
                   </div>
 
                   {/* 8-Frame Live Physics-Sorted Contact Grid */}
-                  <div className="mt-3 md:mt-auto md:my-auto grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="mt-3 flex-1 content-center grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {orderedAssets.map((asset, idx) => {
                       const isPromoted = lockedAsset
                         ? asset.id === lockedAsset.id

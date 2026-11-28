@@ -327,7 +327,7 @@ export function AutoIndexShowcase({
             </div>
 
             {/* Right 5 Cols: Calm Editorial Sorting Decision Card + Integrated Non-Destructive Burst Stack */}
-            <div className="lg:col-span-5 min-w-0 overflow-hidden rounded-[24px] bg-white darkroom:bg-[#140A0B] border border-transparent darkroom:border-red-500/20 p-5 sm:p-6 xl:p-7 shadow-[0_16px_42px_rgba(120,58,24,0.1)] darkroom:shadow-[0_16px_42px_rgba(0,0,0,0.45)] flex flex-col justify-between transition-colors duration-500">
+            <div className="lg:col-span-5 self-start min-w-0 overflow-hidden rounded-[24px] bg-white darkroom:bg-[#140A0B] border border-transparent darkroom:border-red-500/20 p-5 sm:p-6 xl:p-7 shadow-[0_16px_42px_rgba(120,58,24,0.1)] darkroom:shadow-[0_16px_42px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-6 transition-colors duration-500">
               <motion.div
                 key={selectedAsset.id}
                 initial={{ opacity: 0, y: 8 }}
@@ -383,6 +383,18 @@ export function AutoIndexShowcase({
                     <dt className="text-[#8A7D76] darkroom:text-red-200/55 font-medium">Camera</dt>
                     <dd className="font-mono text-[12px] xl:text-[12.5px] text-[#404040] darkroom:text-red-200/80 break-words">
                       {selectedAsset.camera}
+                    </dd>
+                  </div>
+                  <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-3">
+                    <dt className="text-[#8A7D76] darkroom:text-red-200/55 font-medium">Optics</dt>
+                    <dd className="font-mono text-[12px] xl:text-[12.5px] text-[#404040] darkroom:text-red-200/80 tabular-nums">
+                      {selectedAsset.focalLength} · {selectedAsset.aperture} · {selectedAsset.shutterSpeed} · ISO {selectedAsset.iso}
+                    </dd>
+                  </div>
+                  <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-3">
+                    <dt className="text-[#8A7D76] darkroom:text-red-200/55 font-medium">Sharpness</dt>
+                    <dd className="font-mono text-[12px] xl:text-[12.5px] font-semibold text-[#141414] darkroom:text-[#F8EAE8] tabular-nums">
+                      {selectedAsset.sharpnessScore}% · {selectedAsset.dimensions}
                     </dd>
                   </div>
                 </dl>

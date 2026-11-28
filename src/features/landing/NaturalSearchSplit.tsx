@@ -204,8 +204,8 @@ export function NaturalSearchSplit({
             </span>
           </div>
 
-          {/* Animated Stage Canvas — Consistent vertical height while container width adapts smoothly per mode */}
-          <div className="mt-5 shrink-0 h-[440px] sm:h-[515px] lg:h-[516px] flex flex-col">
+          {/* Animated Stage Canvas — Adapts cleanly to content without dead vertical gaps */}
+          <div className="mt-5 min-h-[360px] flex flex-col">
             <AnimatePresence mode="wait" initial={false}>
             {mode === 'language' && (
               <motion.div

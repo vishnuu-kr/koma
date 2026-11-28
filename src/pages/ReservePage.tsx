@@ -140,7 +140,7 @@ export function ReservePage({
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[#666666] darkroom:text-[#C99E9A]">Trial code</dt>
+                      <dt className="text-[#666666] darkroom:text-[#C99E9A]">Pass code</dt>
                       <dd className="mt-0.5 font-mono font-semibold text-[#141414] darkroom:text-[#F8EAE8]">
                         {reservation.passCode}
                       </dd>
@@ -195,7 +195,7 @@ export function ReservePage({
                       Email address
                     </label>
                     <p className="mt-0.5 text-[13px] text-[#666666] darkroom:text-[#C99E9A]">
-                      We’ll send your Apple Silicon DMG download link and 14-day trial code.
+                      We’ll notify you as soon as Batch 01 opens for Apple Silicon macOS.
                     </p>
                     <input
                       id="reserve-email"
