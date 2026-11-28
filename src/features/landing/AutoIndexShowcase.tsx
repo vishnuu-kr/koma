@@ -157,7 +157,7 @@ export function AutoIndexShowcase({
                   aria-hidden="true"
                   draggable={false}
                   referrerPolicy="no-referrer"
-                  className="absolute inset-0 h-full w-full object-cover grayscale-[82%] contrast-[0.9] brightness-[0.74] blur-[2px] scale-[1.02] pointer-events-none"
+                  className="absolute inset-0 h-full w-full object-cover saturate-[0.45] contrast-[0.92] brightness-[0.88] blur-[1px] scale-[1.01] pointer-events-none"
                 />
 
                 {/* Raw Roll Corner Readout (Right Side — Before) */}

@@ -284,7 +284,7 @@ export function HeroSection({
             staggerMs={80}
             initialDelay={0.25}
             lines={['Stop digging in folders.', 'Koma finds any frame.']}
-            className={`font-[var(--font-display)] text-[clamp(2.2rem,4.35vw,4.15rem)] font-extrabold tracking-[-0.045em] leading-[1.02] sm:whitespace-nowrap transition-colors duration-500 ${
+            className={`font-[var(--font-display)] text-[clamp(2.2rem,4.35vw,4.15rem)] font-extrabold tracking-[-0.03em] leading-[1.08] sm:whitespace-nowrap transition-colors duration-500 ${
               darkroomMode ? 'text-[#F8EAE8]' : 'text-[#0E1318]'
             }`}
           />
@@ -367,17 +367,8 @@ export function HeroSection({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.64, delay: 0.25, ease: EASE_EDITORIAL }}
           >
-            {/* Inner wrapper: continuous scroll-linked zoom-in + pointer-responsive 3D tilt */}
-            <motion.div
-              style={{
-                scale: macScale,
-                rotateX: macRotateX,
-                rotateY: macRotateY,
-                y: macY,
-                transformOrigin: '50% 40%',
-              }}
-              className="relative will-change-transform md:aspect-[1318/797]"
-            >
+            {/* Inner wrapper: rock-solid hardware presentation without cheap scroll-zoom */}
+            <div className="relative md:aspect-[1318/797]">
               {/* Live Interactive Koma App Canvas positioned inside Device.webp screen cutout */}
               <div className="relative z-10 md:absolute md:left-[9.8%] md:right-[9.8%] md:top-[2.8%] md:bottom-[11.0%] overflow-hidden rounded-[16px] md:rounded-[10px] border border-black/10 md:border-0 bg-gradient-to-br from-[#F7EFE8] via-[#F6F6F8] to-[#E6ECFA] shadow-xl md:shadow-none flex flex-col">
                 {/* Pointer-responsive subtle display glass sheen */}
@@ -680,7 +671,7 @@ export function HeroSection({
                 fetchPriority="high"
                 className="pointer-events-none hidden md:block absolute inset-0 z-20 h-full w-full select-none object-contain drop-shadow-[0_32px_64px_rgba(14,24,38,0.22)]"
               />
-            </motion.div>
+            </div>
           </motion.div>
 
           {/* Quiet Native Format Readiness Strip — Replaces noisy scrolling marquee */}

@@ -51,8 +51,8 @@ export interface VisualAsset {
 }
 
 export const BURST_NEAR_MISS_ASSETS = {
-  kyoto: '/gallery/koma_burst_01.webp',
-  wedding: '/gallery/koma_burst_02.webp',
+  kyoto: '/gallery/koma_16.webp',
+  wedding: '/gallery/koma_17.webp',
 } as const;
 
 export const SCENARIO_META: Record<
