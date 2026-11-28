@@ -49,10 +49,10 @@ const LENS_MODES: {
 ];
 
 const SUGGESTED_MEMORIES = [
-  'warm sunlit terracotta arches',
-  'iced matcha and croissant',
-  'rainy tokyo lanterns',
-  'emerald leaves with dew',
+  'crimson dahlia blooms',
+  'yellow neon tunnel',
+  'red steel truss',
+  'bay horse grazing',
 ] as const;
 
 export function NaturalSearchSplit({
@@ -62,7 +62,7 @@ export function NaturalSearchSplit({
   onOpenLoupe,
 }: NaturalSearchSplitProps) {
   const [mode, setMode] = useState<LensMode>('language');
-  const [query, setQuery] = useState<string>('warm sunlit terracotta arches');
+  const [query, setQuery] = useState<string>('crimson dahlia blooms');
   const [activeHue, setActiveHue] = useState<string>(COLOR_SWATCHES[0].hex);
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true,
@@ -204,8 +204,8 @@ export function NaturalSearchSplit({
             </span>
           </div>
 
-          {/* Animated Stage Canvas — Adapts cleanly to content without dead vertical gaps */}
-          <div className="mt-5 min-h-[360px] flex flex-col">
+          {/* Animated Stage Canvas — Consistent size and position across all 3 modes */}
+          <div className="mt-5 min-h-[450px] flex flex-col">
             <AnimatePresence mode="wait" initial={false}>
             {mode === 'language' && (
               <motion.div
