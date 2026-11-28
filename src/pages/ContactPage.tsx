@@ -1,0 +1,289 @@
+import { useState, type FormEvent } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { Check, RotateCcw } from 'lucide-react';
+import { AppLink } from '../components/AppLink';
+import { PageHeaderStage } from '../components/PageHeaderStage';
+import {
+  EASE_EDITORIAL,
+  MagneticWrap,
+  MotionReveal,
+} from '../components/MotionPrimitives';
+import {
+  generateSupportTicketId,
+  hasValidationErrors,
+  validateContactForm,
+  type ContactValidationErrors,
+} from '../utils/validation';
+
+interface ContactPageProps {
+  onNavigate: (to: string) => void;
+}
+
+const TOPICS = [
+  'Camera RAW or format question',
+  'macOS / iOS compatibility',
+  'Trial or license support',
+  'Bug report or feedback',
+  'Press or general inquiry',
+] as const;
+
+export function ContactPage({ onNavigate }: ContactPageProps) {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [topic, setTopic] = useState<string>(TOPICS[0]);
+  const [message, setMessage] = useState('');
+  const [errors, setErrors] = useState<ContactValidationErrors>({});
+  const [submittedTicket, setSubmittedTicket] = useState<{
+    ticketId: string;
+    name: string;
+    email: string;
+    topic: string;
+  } | null>(null);
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const nextErrors = validateContactForm({ name, email, topic, message });
+    setErrors(nextErrors);
+    if (hasValidationErrors(nextErrors)) return;
+
+    setSubmittedTicket({
+      ticketId: generateSupportTicketId(email, topic),
+      name: name.trim(),
+      email: email.trim(),
+      topic,
+    });
+  };
+
+  return (
+    <div className="pb-20">
+      <PageHeaderStage>
+        <div className="max-w-[700px]">
+          <p className="type-eyebrow text-[#525252] darkroom:text-[#D5B2AE]">
+            Contact Support
+          </p>
+          <h1 className="mt-2.5 type-page-title text-[#141414] darkroom:text-[#F8EAE8]">
+            Write to the team directly.
+          </h1>
+          <p className="mt-4 type-lead text-[#404040] darkroom:text-[#DFBEBA]">
+            Questions about a camera RAW format, external SSD indexing, or licensing? Send a note
+            and a human engineer will reply within one business day.
+          </p>
+        </div>
+      </PageHeaderStage>
+
+      <section className="mx-auto max-w-[1160px] px-5 sm:px-8 pt-12 sm:pt-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <MotionReveal className="lg:col-span-7">
+            <AnimatePresence mode="wait">
+              {submittedTicket ? (
+                <motion.div
+                  key="ticket-confirmed"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
+                  className="rounded-[24px] bg-white darkroom:bg-[#170F10] border border-black/[0.08] darkroom:border-red-500/25 p-6 sm:p-8 space-y-5 shadow-[0_18px_48px_rgba(17,17,17,0.05)]"
+                >
+                  <div className="flex items-start gap-3">
+                    <span className="mt-0.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#141414] darkroom:bg-red-500 text-white shrink-0">
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h2 className="type-subsection text-[#141414] darkroom:text-[#F8EAE8]">
+                        Message received
+                      </h2>
+                      <p className="mt-1 type-body-sm text-[#525252] darkroom:text-[#D5B2AE]">
+                        Thanks, {submittedTicket.name}. We’ll reply to{' '}
+                        <span className="font-semibold text-[#141414] darkroom:text-[#F8EAE8]">
+                          {submittedTicket.email}
+                        </span>{' '}
+                        soon.
+                      </p>
+                    </div>
+                  </div>
+
+                  <dl className="grid grid-cols-2 gap-4 rounded-[16px] bg-[#FAF9F6] darkroom:bg-[#211214] border border-black/[0.07] darkroom:border-red-500/20 p-4 text-[13.5px]">
+                    <div>
+                      <dt className="text-[#666666] darkroom:text-[#C99E9A]">Reference</dt>
+                      <dd className="mt-0.5 font-mono font-semibold text-[#141414] darkroom:text-[#F8EAE8]">
+                        {submittedTicket.ticketId}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-[#666666] darkroom:text-[#C99E9A]">Topic</dt>
+                      <dd className="mt-0.5 font-semibold text-[#141414] darkroom:text-[#F8EAE8]">
+                        {submittedTicket.topic}
+                      </dd>
+                    </div>
+                  </dl>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmittedTicket(null);
+                      setMessage('');
+                    }}
+                    className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#525252] darkroom:text-[#D5B2AE] hover:text-[#141414] cursor-pointer"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Send another message</span>
+                  </button>
+                </motion.div>
+              ) : (
+                <motion.form
+                  key="ticket-form"
+                  onSubmit={handleSubmit}
+                  noValidate
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
+                  className="rounded-[24px] bg-white darkroom:bg-[#170F10] border border-black/[0.08] darkroom:border-red-500/25 p-6 sm:p-8 space-y-5 shadow-[0_18px_48px_rgba(17,17,17,0.05)]"
+                >
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="contact-name"
+                        className="block text-[13.5px] font-bold text-[#141414] darkroom:text-[#F8EAE8]"
+                      >
+                        Your name
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        value={name}
+                        onChange={(e) => {
+                          setName(e.target.value);
+                          if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                        }}
+                        placeholder="Alex Rivera"
+                        aria-invalid={Boolean(errors.name)}
+                        className="mt-1.5 w-full rounded-xl bg-[#FAF9F6] darkroom:bg-[#211214] border border-black/[0.12] darkroom:border-red-500/30 px-3.5 py-2.5 text-[14.5px] text-[#141414] darkroom:text-[#F8EAE8] placeholder:text-[#767676] focus:outline-none focus:ring-2 focus:ring-[#141414] darkroom:focus:ring-red-400"
+                      />
+                      {errors.name && (
+                        <p role="alert" className="mt-1.5 text-[12.5px] font-semibold text-[#C93B2B]">
+                          {errors.name}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-email"
+                        className="block text-[13.5px] font-bold text-[#141414] darkroom:text-[#F8EAE8]"
+                      >
+                        Email address
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        value={email}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                        }}
+                        placeholder="alex@studio.com"
+                        aria-invalid={Boolean(errors.email)}
+                        className="mt-1.5 w-full rounded-xl bg-[#FAF9F6] darkroom:bg-[#211214] border border-black/[0.12] darkroom:border-red-500/30 px-3.5 py-2.5 text-[14.5px] text-[#141414] darkroom:text-[#F8EAE8] placeholder:text-[#767676] focus:outline-none focus:ring-2 focus:ring-[#141414] darkroom:focus:ring-red-400"
+                      />
+                      {errors.email && (
+                        <p role="alert" className="mt-1.5 text-[12.5px] font-semibold text-[#C93B2B]">
+                          {errors.email}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-topic"
+                      className="block text-[13.5px] font-bold text-[#141414] darkroom:text-[#F8EAE8]"
+                    >
+                      Topic
+                    </label>
+                    <select
+                      id="contact-topic"
+                      value={topic}
+                      onChange={(e) => setTopic(e.target.value)}
+                      className="mt-1.5 w-full rounded-xl bg-[#FAF9F6] darkroom:bg-[#211214] border border-black/[0.12] darkroom:border-red-500/30 px-3.5 py-2.5 text-[14.5px] text-[#141414] darkroom:text-[#F8EAE8] focus:outline-none focus:ring-2 focus:ring-[#141414] darkroom:focus:ring-red-400"
+                    >
+                      {TOPICS.map((item) => (
+                        <option key={item} value={item}>
+                          {item}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      className="block text-[13.5px] font-bold text-[#141414] darkroom:text-[#F8EAE8]"
+                    >
+                      Message
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows={5}
+                      value={message}
+                      onChange={(e) => {
+                        setMessage(e.target.value);
+                        if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
+                      }}
+                      placeholder="Share your camera model, macOS version, or question…"
+                      aria-invalid={Boolean(errors.message)}
+                      className="mt-1.5 w-full rounded-xl bg-[#FAF9F6] darkroom:bg-[#211214] border border-black/[0.12] darkroom:border-red-500/30 px-3.5 py-2.5 text-[14.5px] text-[#141414] darkroom:text-[#F8EAE8] placeholder:text-[#767676] focus:outline-none focus:ring-2 focus:ring-[#141414] darkroom:focus:ring-red-400"
+                    />
+                    {errors.message && (
+                      <p role="alert" className="mt-1.5 text-[12.5px] font-semibold text-[#C93B2B]">
+                        {errors.message}
+                      </p>
+                    )}
+                  </div>
+
+                  <MagneticWrap strength={0.12}>
+                    <button
+                      type="submit"
+                      className="rounded-full bg-[#141414] darkroom:bg-[#EF4444] px-7 py-3 text-[14.5px] font-semibold text-white shadow-[0_12px_28px_rgba(20,20,20,0.2)] hover:bg-[#272A30] active:scale-[0.98] transition-all cursor-pointer"
+                    >
+                      Send message
+                    </button>
+                  </MagneticWrap>
+                </motion.form>
+              )}
+            </AnimatePresence>
+          </MotionReveal>
+
+          <MotionReveal delay={0.08} className="lg:col-span-5 space-y-5">
+            <div className="rounded-[20px] bg-white darkroom:bg-[#170F10] border border-black/[0.08] darkroom:border-red-500/20 p-5">
+              <h2 className="type-card-title text-[#141414] darkroom:text-[#F8EAE8]">
+                Before you write
+              </h2>
+              <p className="mt-2 type-body-sm text-[#525252] darkroom:text-[#D5B2AE]">
+                Many questions about external SSDs, camera RAW support, and local privacy are
+                answered in the{' '}
+                <AppLink
+                  to="/help"
+                  onNavigate={onNavigate}
+                  className="font-semibold text-[#141414] darkroom:text-[#F8EAE8] underline underline-offset-4"
+                >
+                  Help Center
+                </AppLink>
+                .
+              </p>
+            </div>
+
+            <div className="rounded-[20px] bg-white darkroom:bg-[#170F10] border border-black/[0.08] darkroom:border-red-500/20 p-5">
+              <h2 className="type-card-title text-[#141414] darkroom:text-[#F8EAE8]">
+                Response time
+              </h2>
+              <p className="mt-2 type-body-sm text-[#525252] darkroom:text-[#D5B2AE]">
+                We answer support emails Monday through Friday, usually within one business day.
+              </p>
+            </div>
+          </MotionReveal>
+        </div>
+      </section>
+    </div>
+  );
+}
