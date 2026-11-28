@@ -48,16 +48,16 @@ const SCENARIOS: SortScenario[] = [
     label: 'Trip → Instagram',
     shortCount: '842 raw',
     previewIds: ['koma-09', 'koma-13'],
-    dumpLabel: 'Kyoto & Arashiyama Roll · 842 raw photos',
-    dumpSubtext: 'Shaky walking bursts, dark shots, and unorganized travel frames mixed together',
+    dumpLabel: 'Field & Street Roll · 842 raw photos',
+    dumpSubtext: 'Shaky walking bursts, dark shots, and unorganized camera-roll frames mixed together',
     igHandle: '@koma.journal',
-    igCaption: 'Kyoto machiya, bamboo grove & lantern dusk · 4 slides',
+    igCaption: 'Street portraits, steel geometry & meadow light · 4 slides',
     rollIds: ['koma-09', 'koma-13', 'koma-14', 'koma-04', 'koma-05', 'koma-03', 'koma-01', 'koma-08'],
     carouselIds: ['koma-09', 'koma-13', 'koma-14', 'koma-04'],
     albumGroups: [
       {
-        name: 'Night & Coastal Rain',
-        detail: 'Blue hour · Shinjuku & cliffs',
+        name: 'Night & Dusk',
+        detail: 'Blue hour · Neon & streetlamps',
         count: '118 frames',
         assetIds: ['koma-05', 'koma-03'],
       },
@@ -401,19 +401,12 @@ export function SortingTheater({
                     type="button"
                     aria-pressed={active}
                     onClick={() => handleStageClick(phase.id)}
-                    className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold cursor-pointer whitespace-nowrap transition-colors ${
+                    className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold cursor-pointer whitespace-nowrap transition-colors duration-200 ${
                       active
-                        ? 'text-white'
+                        ? 'bg-[#141414] darkroom:bg-red-500 text-white shadow-xs'
                         : 'text-[#525252] darkroom:text-red-200/75 hover:text-[#141414] darkroom:hover:text-white'
                     }`}
                   >
-                    {active && (
-                      <motion.span
-                        layoutId="sort-phase-pill"
-                        transition={SPRING_TACTILE}
-                        className="absolute inset-0 rounded-full bg-[#141414] darkroom:bg-red-500"
-                      />
-                    )}
                     <span className="relative z-10 font-mono text-[10.5px] opacity-75">
                       {phase.step}
                     </span>
@@ -477,7 +470,6 @@ export function SortingTheater({
                     return (
                       <motion.div
                         key={`${scenarioId}-${asset.id}`}
-                        layoutId={`theater-photo-${scenarioId}-${asset.id}`}
                         transition={SORT_SPRING}
                         animate={{
                           x: isScanning ? pose.x * 1.06 : pose.x,
@@ -531,7 +523,6 @@ export function SortingTheater({
                   {rollAssets.map((asset, idx) => (
                     <motion.div
                       key={`${scenarioId}-m-${asset.id}`}
-                      layoutId={`theater-photo-mobile-${scenarioId}-${asset.id}`}
                       transition={SORT_SPRING}
                       animate={{ rotate: stage === 'scanning' ? 0 : idx % 2 === 0 ? -2 : 2 }}
                       className={`rounded-[12px] bg-white darkroom:bg-[#221214] p-1.5 shadow-sm ${
@@ -662,8 +653,9 @@ export function SortingTheater({
                         >
                           {isHorizontalAxis ? (
                             <motion.div
-                              layoutId={`theater-photo-${scenarioId}-${asset.id}`}
-                              transition={SORT_SPRING}
+                              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+                              animate={{ opacity: 1, scale: 1, y: 0 }}
+                              transition={{ duration: 0.28, delay: idx * 0.04, ease: EASE_EDITORIAL }}
                               className="relative overflow-hidden rounded-[16px] bg-[#ECECE6] darkroom:bg-[#1A0D0E] aspect-[4/5] shadow-[0_12px_28px_rgba(17,17,17,0.11)] ring-1 ring-black/[0.07] darkroom:ring-red-500/20 group-hover:ring-black/25 darkroom:group-hover:ring-red-400/50 transition-shadow"
                             >
                               <img loading="lazy" decoding="async"
@@ -848,8 +840,9 @@ export function SortingTheater({
                                   type="button"
                                   onClick={() => onSelectCover(asset.id, false)}
                                   aria-label={`Inspect ${asset.title} from ${group.name}`}
-                                  layoutId={`theater-photo-${scenarioId}-${asset.id}`}
-                                  transition={SORT_SPRING}
+                                  initial={{ opacity: 0, scale: 0.96 }}
+                                  animate={{ opacity: 1, scale: 1 }}
+                                  transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
                                   className="group relative overflow-hidden rounded-[10px] aspect-[16/9] bg-[#ECECE6] darkroom:bg-[#1A0D0E] ring-1 ring-black/[0.06] darkroom:ring-red-500/20 hover:ring-[#141414] darkroom:hover:ring-red-400 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] darkroom:focus-visible:ring-red-400"
                                 >
                                   <img loading="lazy" decoding="async"
