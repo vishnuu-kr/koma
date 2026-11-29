@@ -1,15 +1,19 @@
 import { useEffect, useRef, useState, type ImgHTMLAttributes } from 'react';
 import { getLqipForSrc } from '@/features/showcase/lqip';
 
-type ProgressiveImageProps = ImgHTMLAttributes<HTMLImageElement>;
+interface ProgressiveImageProps extends ImgHTMLAttributes<HTMLImageElement> {
+  /** Use full-resolution `/gallery/` asset instead of `/gallery-sm/` thumbnail. */
+  highRes?: boolean;
+}
 
 /**
  * Renders an instant 0ms inline WebP LQIP placeholder on initial paint,
- * then loads the full-resolution image (respecting `loading="lazy"` via
+ * then loads the appropriately sized WebP (respecting `loading="lazy"` via
  * IntersectionObserver) and swaps it in seamlessly once downloaded.
  */
 export function ProgressiveImage({
   src,
+  highRes = false,
   loading,
   className = '',
   style,
@@ -17,11 +21,15 @@ export function ProgressiveImage({
   ...rest
 }: ProgressiveImageProps) {
   const lqip = getLqipForSrc(src);
+  const resolvedSrc =
+    !highRes && src && src.startsWith('/gallery/')
+      ? src.replace('/gallery/', '/gallery-sm/')
+      : src;
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
   const [inView, setInView] = useState<boolean>(() => loading !== 'lazy');
 
-  const isHighResReady = !lqip || loadedSrc === src;
+  const isHighResReady = !lqip || loadedSrc === resolvedSrc;
 
   useEffect(() => {
     if (loading !== 'lazy') {
@@ -47,22 +55,22 @@ export function ProgressiveImage({
   }, [loading]);
 
   useEffect(() => {
-    if (!src || !lqip || !inView) return;
-    if (loadedSrc === src) return;
+    if (!resolvedSrc || !lqip || !inView) return;
+    if (loadedSrc === resolvedSrc) return;
 
     let cancelled = false;
     const preloader = new window.Image();
     preloader.decoding = 'async';
-    preloader.src = src;
+    preloader.src = resolvedSrc;
 
     if (preloader.complete && preloader.naturalWidth > 0) {
-      setLoadedSrc(src);
+      setLoadedSrc(resolvedSrc);
       return;
     }
 
     preloader.onload = () => {
       if (!cancelled) {
-        setLoadedSrc(src);
+        setLoadedSrc(resolvedSrc);
       }
     };
 
@@ -70,9 +78,9 @@ export function ProgressiveImage({
       cancelled = true;
       preloader.onload = null;
     };
-  }, [src, lqip, inView, loadedSrc]);
+  }, [resolvedSrc, lqip, inView, loadedSrc]);
 
-  const activeSrc = isHighResReady ? src : lqip;
+  const activeSrc = isHighResReady ? resolvedSrc : lqip;
 
   return (
     <img

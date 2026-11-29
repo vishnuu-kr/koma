@@ -19,7 +19,6 @@ import {
 import type { VisualAsset } from '@/features/showcase/assets';
 import {
   EASE_EDITORIAL,
-  KineticHeadline,
   MagneticWrap,
   SPRING_LIQUID,
   SPRING_TACTILE,
@@ -229,27 +228,22 @@ export function HeroSection({
           style={{ y: heroCopyY, opacity: heroCopyOpacity }}
           className="relative z-10 mx-auto max-w-[980px] text-center will-change-transform"
         >
-          <KineticHeadline
-            as="h1"
-            immediate
-            staggerMs={80}
-            initialDelay={0.25}
-            lines={['Stop digging in folders.', 'Koma finds any frame.']}
+          <h1
             className={`font-[var(--font-display)] text-[clamp(1.75rem,4.35vw,4.15rem)] font-extrabold tracking-[-0.03em] leading-[1.08] sm:whitespace-nowrap transition-colors duration-500 ${
               darkroomMode ? 'text-[#F8EAE8]' : 'text-[#0E1318]'
             }`}
-          />
+          >
+            <span className="block">Stop digging in folders.</span>
+            <span className="block">Koma finds any frame.</span>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, delay: 0.4, ease: EASE_EDITORIAL }}
+          <p
             className={`mx-auto mt-3 sm:mt-3.5 max-w-[600px] text-[14.5px] sm:text-[17px] leading-[1.52] font-normal transition-colors duration-500 ${
               darkroomMode ? 'text-[#E3C6C3]/85' : 'text-[#10283D]/88'
             }`}
           >
             Point Koma at any folder or SD card. It stacks burst duplicates, promotes your sharpest shots, and indexes everything locally.
-          </motion.p>
+          </p>
 
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -569,7 +563,7 @@ export function HeroSection({
                               onOpenLoupe(asset.id);
                             }}
                             aria-label={`Inspect EXIF metadata for ${asset.title}`}
-                            className="absolute top-2 right-2 z-20 inline-flex h-6 w-6 items-center justify-center rounded-md bg-black/58 text-white backdrop-blur-sm opacity-85 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-black/85 transition-opacity cursor-pointer"
+                            className="absolute top-1.5 right-1.5 z-20 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-black/58 text-white backdrop-blur-sm opacity-85 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-black/85 transition-opacity cursor-pointer"
                           >
                             <ScanEye className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>

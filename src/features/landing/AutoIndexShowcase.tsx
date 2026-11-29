@@ -152,7 +152,7 @@ export function AutoIndexShowcase({
                 className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] bg-[#1B1918] shadow-[0_22px_54px_rgba(92,42,16,0.2)] darkroom:shadow-[0_22px_54px_rgba(0,0,0,0.5)] ring-1 ring-black/15 darkroom:ring-red-400/25 select-none touch-none cursor-ew-resize"
               >
                 {/* LAYER 1 (Right / Before Koma): Authentic blurred/near-miss raw camera-roll state */}
-                <ProgressiveImage loading="lazy" decoding="async"
+                <ProgressiveImage highRes loading="lazy" decoding="async"
                   src={selectedAsset.src}
                   alt=""
                   aria-hidden="true"
@@ -180,7 +180,7 @@ export function AutoIndexShowcase({
                   style={{ clipPath: clipRightInset }}
                   className="absolute inset-0 pointer-events-none will-change-[clip-path]"
                 >
-                  <ProgressiveImage loading="lazy" decoding="async"
+                  <ProgressiveImage highRes loading="lazy" decoding="async"
                     src={selectedAsset.src}
                     alt={`${selectedAsset.title} scored and sorted by Koma`}
                     draggable={false}
