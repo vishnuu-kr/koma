@@ -120,9 +120,9 @@ export function FaqAndFooter({
       {/* Editorial FAQ Accordion with Smooth Height Transitions */}
       <section
         id="faq"
-        className="mx-auto max-w-[1380px] px-4 sm:px-6 pt-24 sm:pt-32 pb-16 scroll-mt-24"
+        className="mx-auto max-w-[1380px] px-4 sm:px-6 pt-14 sm:pt-32 pb-10 sm:pb-16 scroll-mt-24"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
           <MotionReveal className="lg:col-span-5 space-y-4">
             <p className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#666666] darkroom:text-[#C49692]">
               Common questions
@@ -130,7 +130,7 @@ export function FaqAndFooter({
             <KineticHeadline
               as="h2"
               lines={['Everything clear.', 'Nothing hidden.']}
-              className="text-[clamp(2rem,3.6vw,3.1rem)] font-extrabold tracking-[-0.04em] leading-[1.04] text-[#141414] darkroom:text-[#F8EAE8]"
+              className="text-[clamp(1.75rem,3.6vw,3.1rem)] font-extrabold tracking-[-0.04em] leading-[1.04] text-[#141414] darkroom:text-[#F8EAE8]"
             />
             <p className="text-[15.5px] leading-[1.6] text-[#525252] darkroom:text-[#D5B2AE] max-w-[44ch]">
               Local-first on your drive, native camera RAW from day one, and completely non-destructive.
@@ -174,7 +174,7 @@ export function FaqAndFooter({
                     type="button"
                     onClick={() => setOpenIndex(isOpen ? null : index)}
                     aria-expanded={isOpen}
-                    className="w-full px-5 sm:px-6 py-4.5 flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none"
+                    className="w-full px-4 sm:px-6 py-4 sm:py-4.5 flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none"
                   >
                     <span className="text-[15.5px] sm:text-[16.5px] font-bold tracking-[-0.015em] text-[#141414] darkroom:text-[#F8EAE8]">
                       {item.question}
@@ -215,10 +215,10 @@ export function FaqAndFooter({
       <section
         id="waitlist"
         ref={downloadStageRef}
-        className="px-3 sm:px-5 pt-10 pb-20 sm:pb-28 scroll-mt-20"
+        className="px-3 sm:px-5 pt-6 sm:pt-10 pb-14 sm:pb-28 scroll-mt-20"
       >
         <div
-          className={`relative mx-auto max-w-[1380px] overflow-hidden rounded-[28px] sm:rounded-[36px] border p-6 sm:p-10 lg:p-12 transition-colors duration-500 ${
+          className={`relative mx-auto max-w-[1380px] overflow-hidden rounded-[26px] sm:rounded-[36px] border p-5 sm:p-10 lg:p-12 transition-colors duration-500 ${
             darkroomMode
               ? 'bg-gradient-to-br from-[#230E10] via-[#170A0B] to-[#110809] border-red-500/25 shadow-[0_28px_80px_rgba(0,0,0,0.6)]'
               : 'bg-gradient-to-br from-[#191614] via-[#141210] to-[#110F0D] border-white/[0.08] shadow-[0_28px_80px_rgba(17,15,13,0.28)]'
@@ -314,7 +314,7 @@ export function FaqAndFooter({
               <KineticHeadline
                 as="h2"
                 lines={['Pay once.', 'Keep your archive local.']}
-                className="font-[var(--font-display)] text-[clamp(2.15rem,3.9vw,3.45rem)] font-extrabold tracking-[-0.045em] leading-[1.02] text-white"
+                className="font-[var(--font-display)] text-[clamp(1.75rem,3.9vw,3.45rem)] font-extrabold tracking-[-0.045em] leading-[1.04] text-white"
               />
 
               <p className="text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#B8B4AE] max-w-[54ch]">
@@ -385,10 +385,10 @@ export function FaqAndFooter({
                       aria-invalid={Boolean(error)}
                       className="flex-1 rounded-full bg-white/[0.08] sm:bg-transparent border border-white/[0.14] sm:border-0 px-5 py-2.5 text-[14.5px] text-white placeholder:text-[#8E8A84] focus:outline-none"
                     />
-                    <MagneticWrap strength={0.12}>
+                    <MagneticWrap strength={0.12} className="w-full sm:w-auto">
                       <button
                         type="submit"
-                        className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-2.5 text-[14px] font-semibold text-[#141414] shadow-[0_8px_24px_rgba(0,0,0,0.28)] hover:bg-[#F3F2EE] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-2.5 text-[14px] font-semibold text-[#141414] shadow-[0_8px_24px_rgba(0,0,0,0.28)] hover:bg-[#F3F2EE] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
                       >
                         <span>Reserve Founding Edition</span>
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

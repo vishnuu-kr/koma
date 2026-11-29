@@ -99,9 +99,9 @@ export function AutoIndexShowcase({
   const filmstripAssets = assets.slice(0, 6);
 
   return (
-    <section id="indexing" className="scroll-mt-24 mx-auto max-w-[1380px] px-3 sm:px-5 py-8 sm:py-14">
+    <section id="indexing" className="scroll-mt-24 mx-auto max-w-[1380px] px-3 sm:px-5 py-6 sm:py-14">
       <MotionReveal y={24}>
-        <div className="relative overflow-hidden rounded-[32px] sm:rounded-[36px] bg-gradient-to-br from-[#FFD6BE] via-[#FFDEC9] to-[#FFD2B8] darkroom:from-[#221112] darkroom:via-[#1B0E0F] darkroom:to-[#150B0C] ring-1 ring-inset ring-white/60 darkroom:ring-red-400/20 shadow-[0_20px_60px_rgba(140,70,30,0.09)] darkroom:shadow-[0_24px_70px_rgba(0,0,0,0.5)] px-5 py-10 sm:px-9 lg:px-11 sm:py-13 transition-colors duration-500">
+        <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px] bg-gradient-to-br from-[#FFD6BE] via-[#FFDEC9] to-[#FFD2B8] darkroom:from-[#221112] darkroom:via-[#1B0E0F] darkroom:to-[#150B0C] ring-1 ring-inset ring-white/60 darkroom:ring-red-400/20 shadow-[0_20px_60px_rgba(140,70,30,0.09)] darkroom:shadow-[0_24px_70px_rgba(0,0,0,0.5)] px-4 py-7 sm:px-9 lg:px-11 sm:py-13 transition-colors duration-500">
           {/* Soft corner halftone accent */}
           <div
             aria-hidden="true"
@@ -121,7 +121,7 @@ export function AutoIndexShowcase({
               <KineticHeadline
                 as="h2"
                 lines={['Sharpness and color,', 'scored locally.']}
-                className="mt-2.5 text-[clamp(2.1rem,3.8vw,3.3rem)] font-extrabold tracking-[-0.045em] leading-[1.03] text-balance text-[#141414] darkroom:text-[#F8EAE8]"
+                className="mt-2.5 text-[clamp(1.75rem,3.8vw,3.3rem)] font-extrabold tracking-[-0.045em] leading-[1.04] text-balance text-[#141414] darkroom:text-[#F8EAE8]"
               />
             </StaggerItem>
 
@@ -163,14 +163,14 @@ export function AutoIndexShowcase({
                 {/* Raw Roll Corner Readout (Right Side — Before) */}
                 <div
                   style={{ opacity: veilPos < 78 ? 1 : 0 }}
-                  className="pointer-events-none absolute top-4 right-4 z-10 text-right transition-opacity duration-200"
+                  className="pointer-events-none absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-10 text-right transition-opacity duration-200"
                 >
-                  <div className="rounded-xl bg-black/68 backdrop-blur-md px-3 py-2 text-white border border-white/15">
-                    <p className="font-mono text-[10px] text-white/70">Before · Raw roll</p>
-                    <p className="mt-0.5 font-mono text-[12px] font-semibold">
+                  <div className="rounded-lg sm:rounded-xl bg-black/68 backdrop-blur-md px-2 py-1 sm:px-3 sm:py-2 text-white border border-white/15">
+                    <p className="font-mono text-[9px] sm:text-[10px] text-white/70">Before · Raw roll</p>
+                    <p className="mt-0.5 font-mono text-[10.5px] sm:text-[12px] font-semibold">
                       {selectedAsset.originalFilename}
                     </p>
-                    <p className="text-[11px] text-white/75">14 unsorted frames</p>
+                    <p className="hidden sm:block text-[11px] text-white/75">14 unsorted frames</p>
                   </div>
                 </div>
 
@@ -190,11 +190,11 @@ export function AutoIndexShowcase({
                   {/* Sorted Keeper Corner Readout (Left Side — After) */}
                   <div
                     style={{ opacity: veilPos > 22 ? 1 : 0 }}
-                    className="absolute top-4 left-4 transition-opacity duration-200"
+                    className="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 transition-opacity duration-200"
                   >
-                    <div className="rounded-xl bg-white/94 backdrop-blur-md px-3 py-1.5 text-[#141414] shadow-[0_8px_22px_rgba(0,0,0,0.16)] ring-1 ring-white/90">
-                      <p className="font-mono text-[10px] text-[#6D3F2A]">After · Koma</p>
-                      <p className="text-[12px] font-bold leading-tight">
+                    <div className="rounded-lg sm:rounded-xl bg-white/94 backdrop-blur-md px-2 py-1 sm:px-3 sm:py-1.5 text-[#141414] shadow-[0_8px_22px_rgba(0,0,0,0.16)] ring-1 ring-white/90">
+                      <p className="font-mono text-[9px] sm:text-[10px] text-[#6D3F2A]">After · Koma</p>
+                      <p className="text-[10.5px] sm:text-[12px] font-bold leading-tight">
                         Keep · {selectedAsset.collection}
                       </p>
                     </div>
@@ -224,8 +224,8 @@ export function AutoIndexShowcase({
                         }`}
                       >
                         <div
-                          className={`flex items-center gap-2 rounded-full bg-[#141414]/88 backdrop-blur-md py-1.5 text-white shadow-[0_10px_24px_rgba(0,0,0,0.28)] ring-1 ring-white/25 whitespace-nowrap ${
-                            anchorRight ? 'flex-row-reverse pl-3 pr-2 text-right' : 'pl-2 pr-3 text-left'
+                          className={`flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#141414]/88 backdrop-blur-md py-1 sm:py-1.5 text-white shadow-[0_10px_24px_rgba(0,0,0,0.28)] ring-1 ring-white/25 whitespace-nowrap scale-90 sm:scale-100 ${
+                            anchorRight ? 'origin-right flex-row-reverse pl-2.5 sm:pl-3 pr-1.5 sm:pr-2 text-right' : 'origin-left pl-1.5 sm:pl-2 pr-2.5 sm:pr-3 text-left'
                           }`}
                         >
                           <span
@@ -327,7 +327,7 @@ export function AutoIndexShowcase({
             </div>
 
             {/* Right 5 Cols: Calm Editorial Sorting Decision Card + Integrated Non-Destructive Burst Stack */}
-            <div className="lg:col-span-5 self-start min-w-0 overflow-hidden rounded-[24px] bg-white darkroom:bg-[#140A0B] border border-transparent darkroom:border-red-500/20 p-5 sm:p-6 xl:p-7 shadow-[0_16px_42px_rgba(120,58,24,0.1)] darkroom:shadow-[0_16px_42px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-6 transition-colors duration-500">
+            <div className="lg:col-span-5 self-start min-w-0 overflow-hidden rounded-[22px] sm:rounded-[24px] bg-white darkroom:bg-[#140A0B] border border-transparent darkroom:border-red-500/20 p-4 sm:p-6 xl:p-7 shadow-[0_16px_42px_rgba(120,58,24,0.1)] darkroom:shadow-[0_16px_42px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-5 sm:gap-6 transition-colors duration-500">
               <motion.div
                 key={selectedAsset.id}
                 initial={{ opacity: 0, y: 8 }}

@@ -144,9 +144,9 @@ export function NaturalSearchSplit({
   }, [assets, visualAnchor]);
 
   return (
-    <section id="recall" className="scroll-mt-24 mx-auto max-w-[1320px] px-4 sm:px-6 py-14 sm:py-20">
+    <section id="recall" className="scroll-mt-24 mx-auto max-w-[1320px] px-4 sm:px-6 py-10 sm:py-20">
       {/* Fluid Adaptive Split: Feature container dynamically resizes width by active mode on desktop */}
-      <div className="flex flex-col lg:flex-row gap-10 lg:gap-12 items-center">
+      <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center">
         {/* Left: Dynamically Resizing Interactive AI Intelligence Stage */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -160,14 +160,14 @@ export function NaturalSearchSplit({
             y: { duration: 0.56, ease: EASE_EDITORIAL },
             width: SPRING_LIQUID,
           }}
-          className="w-full lg:shrink-0 flex flex-col rounded-[24px] sm:rounded-[30px] bg-white darkroom:bg-[#170E0F] border border-black/[0.07] darkroom:border-red-500/20 p-4 sm:p-8 specular-edge overflow-hidden transition-colors duration-500 will-change-[width]"
+          className="order-2 lg:order-1 w-full lg:shrink-0 flex flex-col rounded-[24px] sm:rounded-[30px] bg-white darkroom:bg-[#170E0F] border border-black/[0.07] darkroom:border-red-500/20 p-4 sm:p-8 specular-edge overflow-hidden transition-colors duration-500 will-change-[width]"
         >
           {/* Mode Switcher */}
-          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
             <div
               role="tablist"
               aria-label="Visual discovery modes"
-              className="inline-flex flex-wrap sm:flex-nowrap items-center gap-1 rounded-2xl sm:rounded-full bg-[#F4F4F0] darkroom:bg-[#241315] p-1 max-w-full"
+              className="flex sm:inline-flex items-center gap-0.5 sm:gap-1 overflow-x-auto no-scrollbar rounded-full bg-[#F4F4F0] darkroom:bg-[#241315] p-1 max-w-full"
             >
               {LENS_MODES.map((item) => {
                 const active = mode === item.id;
@@ -178,7 +178,7 @@ export function NaturalSearchSplit({
                     aria-selected={active}
                     type="button"
                     onClick={() => setMode(item.id)}
-                    className={`relative rounded-full px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[11.5px] sm:text-[12.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`relative rounded-full px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-[12.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       active
                         ? 'text-white'
                         : 'text-[#525252] darkroom:text-red-200/75 hover:text-[#141414] darkroom:hover:text-white'
@@ -205,7 +205,7 @@ export function NaturalSearchSplit({
           </div>
 
           {/* Animated Stage Canvas — Consistent size and position across all 3 modes */}
-          <div className="mt-4 sm:mt-5 min-h-[340px] sm:min-h-[450px] flex flex-col">
+          <div className="mt-4 sm:mt-5 min-h-[300px] sm:min-h-[450px] flex flex-col">
             <AnimatePresence mode="wait" initial={false}>
             {mode === 'language' && (
               <motion.div
@@ -243,7 +243,7 @@ export function NaturalSearchSplit({
                 </div>
 
                 {/* Live Ranked 4-Frame Contact Sheet */}
-                <div className="relative my-auto py-2 grid grid-cols-2 gap-3.5">
+                <div className="relative my-auto py-2 grid grid-cols-2 gap-2.5 sm:gap-3.5">
                   {languageMatches.items.map(({ asset, score, matchReasons }, idx) => {
                     const isWinner =
                       query.trim().length > 0
@@ -351,8 +351,8 @@ export function NaturalSearchSplit({
                 className="flex flex-col justify-between h-full"
               >
                 {/* Tactile Hue Picker Ribbon */}
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#F6F6F2] darkroom:bg-[#241416] border border-black/[0.06] darkroom:border-red-500/20 px-4 py-3">
-                  <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 rounded-2xl bg-[#F6F6F2] darkroom:bg-[#241416] border border-black/[0.06] darkroom:border-red-500/20 px-3.5 sm:px-4 py-2.5 sm:py-3">
+                  <div className="flex items-center gap-2 sm:gap-2.5">
                     {COLOR_SWATCHES.map((swatch) => {
                       const active = activeHue === swatch.hex;
                       return (
@@ -363,7 +363,7 @@ export function NaturalSearchSplit({
                           whileTap={{ scale: 0.94 }}
                           aria-label={`Preview ${swatch.label} spectrum`}
                           onClick={() => setActiveHue(swatch.hex)}
-                          className={`h-7 w-7 rounded-full border cursor-pointer transition-shadow ${
+                          className={`h-6 w-6 sm:h-7 sm:w-7 rounded-full border cursor-pointer transition-shadow ${
                             active
                               ? 'ring-2 ring-[#141414] darkroom:ring-red-400 ring-offset-2 darkroom:ring-offset-[#241416] border-black/20 shadow-sm'
                               : 'border-black/15 darkroom:border-white/15'
@@ -553,7 +553,7 @@ export function NaturalSearchSplit({
         <StaggerContainer
           stagger={0.09}
           delayChildren={0.08}
-          className="w-full lg:flex-1 min-w-0 flex flex-col justify-center"
+          className="order-1 lg:order-2 w-full lg:flex-1 min-w-0 flex flex-col justify-center"
         >
           <StaggerItem y={14}>
             <p className="text-[13px] font-medium tracking-[-0.01em] text-[#666660] darkroom:text-red-300/80">
@@ -563,7 +563,7 @@ export function NaturalSearchSplit({
           <KineticHeadline
             as="h2"
             lines={['Describe the shot.', 'Find it in 30 ms.']}
-            className="mt-2.5 text-[clamp(2.1rem,3.6vw,3.2rem)] font-extrabold tracking-[-0.045em] leading-[1.03] text-balance text-[#141414] darkroom:text-[#FCECEB]"
+            className="mt-2.5 text-[clamp(1.75rem,3.6vw,3.2rem)] font-extrabold tracking-[-0.045em] leading-[1.04] text-balance text-[#141414] darkroom:text-[#FCECEB]"
           />
           <StaggerItem y={18}>
             <p className="mt-4 text-[15.5px] sm:text-[16px] leading-[1.58] text-[#525252] darkroom:text-[#E5B8B4]/80">
@@ -602,7 +602,7 @@ export function NaturalSearchSplit({
                     type="button"
                     onClick={() => setMode(item.id)}
                     aria-pressed={isActive}
-                    className={`w-full flex items-start gap-4 rounded-2xl p-3 -mx-3 text-left transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] ${
+                    className={`w-full flex items-start gap-3.5 sm:gap-4 rounded-2xl p-3 mx-0 sm:-mx-3 text-left transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] ${
                       isActive
                         ? 'bg-white darkroom:bg-[#1B1011] shadow-[0_8px_24px_rgba(20,20,20,0.06)] ring-1 ring-black/[0.08] darkroom:ring-red-500/30'
                         : 'hover:bg-black/[0.025] darkroom:hover:bg-white/[0.04]'

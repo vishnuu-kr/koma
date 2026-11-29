@@ -229,7 +229,7 @@ export function HeroSection({
     <section id="top" className="px-3 sm:px-5 pt-3 sm:pt-4">
       <div
         ref={heroStageRef}
-        className={`relative mx-auto max-w-[1440px] overflow-hidden rounded-[28px] sm:rounded-[36px] ring-1 ring-inset pt-20 sm:pt-24 px-5 sm:px-10 pb-9 sm:pb-12 transition-colors duration-500 ${
+        className={`relative mx-auto max-w-[1440px] overflow-hidden rounded-[26px] sm:rounded-[36px] ring-1 ring-inset pt-18 sm:pt-24 px-4 sm:px-10 pb-7 sm:pb-12 transition-colors duration-500 ${
           darkroomMode
             ? 'bg-gradient-to-b from-[#2B1012] via-[#1C0C0D] to-[#120A0A] ring-red-400/20 shadow-[0_24px_80px_rgba(0,0,0,0.55)]'
             : 'bg-[linear-gradient(180deg,#58AEF0_0%,#7EC1F6_38%,#AED8FA_74%,#D8EDFE_100%)] ring-white/60 shadow-[0_24px_72px_rgba(32,96,156,0.14)]'
@@ -284,7 +284,7 @@ export function HeroSection({
             staggerMs={80}
             initialDelay={0.25}
             lines={['Stop digging in folders.', 'Koma finds any frame.']}
-            className={`font-[var(--font-display)] text-[clamp(2.2rem,4.35vw,4.15rem)] font-extrabold tracking-[-0.03em] leading-[1.08] sm:whitespace-nowrap transition-colors duration-500 ${
+            className={`font-[var(--font-display)] text-[clamp(1.75rem,4.35vw,4.15rem)] font-extrabold tracking-[-0.03em] leading-[1.08] sm:whitespace-nowrap transition-colors duration-500 ${
               darkroomMode ? 'text-[#F8EAE8]' : 'text-[#0E1318]'
             }`}
           />
@@ -293,7 +293,7 @@ export function HeroSection({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.4, ease: EASE_EDITORIAL }}
-            className={`mx-auto mt-3.5 max-w-[600px] text-[15.5px] sm:text-[17px] leading-[1.54] font-normal transition-colors duration-500 ${
+            className={`mx-auto mt-3 sm:mt-3.5 max-w-[600px] text-[14.5px] sm:text-[17px] leading-[1.52] font-normal transition-colors duration-500 ${
               darkroomMode ? 'text-[#E3C6C3]/85' : 'text-[#10283D]/88'
             }`}
           >
@@ -304,13 +304,13 @@ export function HeroSection({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.54, delay: 0.48, ease: EASE_EDITORIAL }}
-            className="mt-5 flex flex-wrap items-center justify-center gap-3"
+            className="mt-5 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3"
           >
             <MagneticWrap strength={0.14}>
               <button
                 type="button"
                 onClick={onOpenReserve}
-                className={`group inline-flex items-center gap-2.5 rounded-full px-7 py-3 text-[14.5px] font-semibold active:scale-[0.98] transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full px-6 sm:px-7 py-2.5 sm:py-3 text-[14px] sm:text-[14.5px] font-semibold active:scale-[0.98] transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
                   darkroomMode
                     ? 'bg-[#EF4444] text-white shadow-[0_14px_34px_rgba(220,38,38,0.36)] hover:bg-[#DC2626]'
                     : 'bg-[#111315] text-white shadow-[0_14px_34px_rgba(17,19,21,0.24),inset_0_1px_0_rgba(255,255,255,0.18)] hover:bg-[#1E2124] hover:shadow-[0_18px_40px_rgba(17,19,21,0.3)]'
@@ -330,7 +330,7 @@ export function HeroSection({
             <MagneticWrap strength={0.1}>
               <a
                 href="#intelligence"
-                className={`inline-flex items-center gap-2 rounded-full backdrop-blur-md px-6 py-3 text-[14.5px] font-semibold active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 ${
+                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full backdrop-blur-md px-5.5 sm:px-6 py-2.5 sm:py-3 text-[14px] sm:text-[14.5px] font-semibold active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 ${
                   darkroomMode
                     ? 'bg-white/10 text-[#F8EAE8] border border-red-400/25 hover:bg-white/15'
                     : 'bg-white/95 text-[#111315] border border-white shadow-[0_8px_22px_rgba(17,17,17,0.08)] hover:bg-white hover:shadow-[0_12px_28px_rgba(17,17,17,0.12)]'
@@ -393,7 +393,7 @@ export function HeroSection({
                       {lockedAsset ? `Selected · ${lockedAsset.title}` : 'Smart Photo Sorter'}
                     </span>
                   </div>
-                  <span className="font-mono text-[11px] tabular-nums text-[#525252]">
+                  <span className="font-mono text-[10.5px] sm:text-[11px] tabular-nums text-[#525252] truncate max-w-[165px] sm:max-w-none">
                     {lockedAsset
                       ? `${lockedAsset.collection} · ${lockedAsset.colors[0].hex}`
                       : activeMode.metricText}
@@ -453,11 +453,11 @@ export function HeroSection({
                     </div>
 
                     {/* Tactile Sort Mode Selector + Dedicated Raw Roll Compare Toggle */}
-                    <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+                    <div className="flex items-center justify-between sm:justify-start gap-1.5 sm:gap-2 shrink-0 overflow-x-auto no-scrollbar">
                       <div
                         role="tablist"
                         aria-label="Live photo sorting modes"
-                        className="flex flex-wrap sm:flex-nowrap items-center gap-1 rounded-full bg-[#F3F3EF] p-1"
+                        className="flex items-center gap-0.5 sm:gap-1 rounded-full bg-[#F3F3EF] p-0.5 sm:p-1 shrink-0"
                       >
                         {SORT_MODES.filter((m) => m.id !== 'raw').map((mode) => {
                           const isActive = mode.id === sortModeId;
@@ -468,7 +468,7 @@ export function HeroSection({
                               aria-selected={isActive}
                               type="button"
                               onClick={() => handlePickMode(mode.id)}
-                              className={`relative rounded-full px-2.5 sm:px-3 py-1 text-[11px] sm:text-[11.5px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                              className={`relative rounded-full px-2 sm:px-3 py-1 text-[10.5px] sm:text-[11.5px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                                 isActive ? 'text-white' : 'text-[#525252] hover:text-[#141414]'
                               }`}
                             >
@@ -543,7 +543,9 @@ export function HeroSection({
                             aria-label={`Select ${asset.title}. Double-click for EXIF loupe.`}
                             className="block h-full w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] focus-visible:ring-inset"
                           >
-                            <img decoding="async" fetchPriority="high"
+                            <img
+                              decoding="async"
+                              fetchPriority={idx < 4 ? 'high' : 'auto'}
                               src={frameSrc}
                               alt={asset.title}
                               referrerPolicy="no-referrer"
@@ -621,7 +623,7 @@ export function HeroSection({
                               onOpenLoupe(asset.id);
                             }}
                             aria-label={`Inspect EXIF metadata for ${asset.title}`}
-                            className="absolute top-2 right-2 z-20 inline-flex h-6 w-6 items-center justify-center rounded-md bg-black/58 text-white backdrop-blur-sm opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-black/85 transition-opacity cursor-pointer"
+                            className="absolute top-2 right-2 z-20 inline-flex h-6 w-6 items-center justify-center rounded-md bg-black/58 text-white backdrop-blur-sm opacity-85 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-black/85 transition-opacity cursor-pointer"
                           >
                             <ScanEye className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
@@ -662,15 +664,17 @@ export function HeroSection({
                 </div>
               </div>
 
-              {/* Real Hardware Device Frame Overlay */}
-              <img
-                src="/device.webp"
-                alt=""
-                aria-hidden="true"
-                decoding="async"
-                fetchPriority="high"
-                className="pointer-events-none hidden md:block absolute inset-0 z-20 h-full w-full select-none object-contain drop-shadow-[0_32px_64px_rgba(14,24,38,0.22)]"
-              />
+              {/* Real Hardware Device Frame Overlay (desktop/tablet only) */}
+              {isWideViewport && (
+                <img
+                  src="/device.webp"
+                  alt=""
+                  aria-hidden="true"
+                  decoding="async"
+                  fetchPriority="high"
+                  className="pointer-events-none hidden md:block absolute inset-0 z-20 h-full w-full select-none object-contain drop-shadow-[0_32px_64px_rgba(14,24,38,0.22)]"
+                />
+              )}
             </div>
           </motion.div>
 

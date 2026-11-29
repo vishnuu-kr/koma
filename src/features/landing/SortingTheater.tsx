@@ -166,7 +166,7 @@ export function SortingTheater({
 }: SortingTheaterProps) {
   // Attach inView directly to the Choreography Canvas so animation begins ONLY once the visitor truly enters this frame
   const stageCanvasRef = useRef<HTMLDivElement | null>(null);
-  const stageInView = useInView(stageCanvasRef, { once: true, amount: 0.6 });
+  const stageInView = useInView(stageCanvasRef, { once: true, amount: 0.25 });
 
   const [stage, setStage] = useState<SortStage>('messy');
   const [cycleKey, setCycleKey] = useState(0);
@@ -289,7 +289,7 @@ export function SortingTheater({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT_REVEAL}
       transition={{ duration: 0.62, ease: EASE_EDITORIAL }}
-      className="scroll-mt-24 relative mt-6 overflow-hidden rounded-[32px] sm:rounded-[36px] bg-gradient-to-br from-[#E6F0FA] via-[#EFF5FC] to-[#E2ECF8] darkroom:from-[#211012] darkroom:via-[#180C0D] darkroom:to-[#130A0B] ring-1 ring-inset ring-white/75 darkroom:ring-red-400/20 shadow-[0_24px_70px_rgba(24,54,96,0.09)] darkroom:shadow-[0_24px_70px_rgba(0,0,0,0.5)] p-5 sm:p-8 transition-colors duration-500"
+      className="scroll-mt-24 relative mt-6 overflow-hidden rounded-[28px] sm:rounded-[36px] bg-gradient-to-br from-[#E6F0FA] via-[#EFF5FC] to-[#E2ECF8] darkroom:from-[#211012] darkroom:via-[#180C0D] darkroom:to-[#130A0B] ring-1 ring-inset ring-white/75 darkroom:ring-red-400/20 shadow-[0_24px_70px_rgba(24,54,96,0.09)] darkroom:shadow-[0_24px_70px_rgba(0,0,0,0.5)] p-4 sm:p-8 transition-colors duration-500"
     >
       {/* Halftone dot edge */}
       <div
@@ -319,11 +319,11 @@ export function SortingTheater({
           </div>
 
           {/* Upgraded Tactile Visual Scenario Switcher */}
-          <StaggerItem y={18} className="shrink-0">
+          <StaggerItem y={18} className="w-full xl:w-auto shrink-0 min-w-0">
             <div
               role="tablist"
               aria-label="Sorting use-case scenarios"
-              className="inline-flex flex-wrap items-center gap-1.5 rounded-[22px] bg-white/88 darkroom:bg-[#1A0D0E]/90 backdrop-blur-md p-1.5 shadow-[0_12px_30px_rgba(24,54,96,0.09)] darkroom:shadow-[0_12px_30px_rgba(0,0,0,0.45)] ring-1 ring-white/90 darkroom:ring-red-500/20"
+              className="flex sm:inline-flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap rounded-[22px] bg-white/88 darkroom:bg-[#1A0D0E]/90 backdrop-blur-md p-1.5 shadow-[0_12px_30px_rgba(24,54,96,0.09)] darkroom:shadow-[0_12px_30px_rgba(0,0,0,0.45)] ring-1 ring-white/90 darkroom:ring-red-500/20 max-w-full"
             >
               {SCENARIOS.map((item) => {
                 const active = item.id === scenarioId;
@@ -335,7 +335,7 @@ export function SortingTheater({
                     aria-selected={active}
                     type="button"
                     onClick={() => handleSelectScenario(item.id)}
-                    className={`relative flex items-center gap-2.5 rounded-[16px] pl-1.5 pr-3.5 py-1.5 transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] darkroom:focus-visible:ring-red-400 ${
+                    className={`relative flex items-center gap-2 sm:gap-2.5 rounded-[16px] pl-1.5 pr-3 sm:pr-3.5 py-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] darkroom:focus-visible:ring-red-400 ${
                       active
                         ? 'text-white'
                         : 'text-[#3B5472] darkroom:text-red-200/75 hover:text-[#141414] darkroom:hover:text-white'
@@ -381,9 +381,9 @@ export function SortingTheater({
           className="mt-6 rounded-[26px] bg-white/95 darkroom:bg-[#140A0B] backdrop-blur-md p-4 sm:p-6 shadow-[0_18px_48px_rgba(20,46,84,0.09)] darkroom:shadow-[0_18px_48px_rgba(0,0,0,0.5)] ring-1 ring-white/95 darkroom:ring-red-500/20 overflow-hidden transition-colors duration-500"
         >
           {/* Top Interactive Playback & Phase Control Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pb-4 border-b border-black/[0.06] darkroom:border-red-500/15">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-3 pb-4 border-b border-black/[0.06] darkroom:border-red-500/15">
             <div
-              className="inline-flex flex-wrap items-center gap-1 rounded-2xl sm:rounded-full bg-[#EFF3F8] darkroom:bg-[#231214] p-1"
+              className="flex sm:inline-flex items-center gap-1 overflow-x-auto no-scrollbar rounded-full bg-[#EFF3F8] darkroom:bg-[#231214] p-1 max-w-full"
               role="group"
               aria-label="Sorting animation stage"
             >
@@ -401,7 +401,7 @@ export function SortingTheater({
                     type="button"
                     aria-pressed={active}
                     onClick={() => handleStageClick(phase.id)}
-                    className={`relative inline-flex items-center gap-1 sm:gap-1.5 rounded-full px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[11px] sm:text-[12px] font-semibold cursor-pointer whitespace-nowrap transition-colors duration-200 ${
+                    className={`relative inline-flex items-center gap-1 sm:gap-1.5 rounded-full px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-[12px] font-semibold cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-200 ${
                       active
                         ? 'bg-[#141414] darkroom:bg-red-500 text-white shadow-xs'
                         : 'text-[#525252] darkroom:text-red-200/75 hover:text-[#141414] darkroom:hover:text-white'
@@ -416,8 +416,8 @@ export function SortingTheater({
               })}
             </div>
 
-            <div className="flex items-center gap-3">
-              <span className="hidden sm:inline font-mono text-[12px] font-medium text-[#3B5472] darkroom:text-red-300/80 tabular-nums">
+            <div className="flex items-center justify-between sm:justify-end gap-3">
+              <span className="font-mono text-[11px] sm:text-[12px] font-medium text-[#3B5472] darkroom:text-red-300/80 tabular-nums">
                 {scenario.timeSaved}
               </span>
               <button

@@ -76,14 +76,14 @@ export function Navbar({
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
-        className={`fixed inset-x-0 z-40 px-4 pointer-events-none transition-[top] duration-300 ${
-          scrolled ? 'top-3.5 sm:top-4' : 'top-6 sm:top-7'
+        className={`fixed inset-x-0 z-40 px-3 sm:px-4 pointer-events-none transition-[top] duration-300 ${
+          scrolled ? 'top-3 sm:top-4' : 'top-3.5 sm:top-7'
         }`}
       >
         <div className="relative mx-auto max-w-[860px] pointer-events-auto">
           <nav
             aria-label="Primary"
-            className={`relative overflow-hidden flex items-center justify-between gap-6 sm:gap-8 rounded-full backdrop-blur-xl px-3.5 py-2 transition-all duration-300 ${
+            className={`relative overflow-hidden flex items-center justify-between gap-3 sm:gap-6 md:gap-8 rounded-full backdrop-blur-xl px-3 sm:px-3.5 py-1.5 sm:py-2 transition-all duration-300 ${
               darkroomMode
                 ? 'bg-[#1A0D0E]/92 border border-red-500/25 shadow-[0_14px_40px_rgba(0,0,0,0.45)]'
                 : scrolled
@@ -158,7 +158,7 @@ export function Navbar({
                 to="/reserve"
                 onNavigate={onNavigate}
                 aria-current={currentRoute === 'reserve' ? 'page' : undefined}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4.5 py-2 text-[13px] font-semibold active:scale-[0.97] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 sm:px-4.5 py-2 text-[12.5px] sm:text-[13px] font-semibold active:scale-[0.97] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
                   darkroomMode
                     ? 'bg-[#EF4444] text-white shadow-[0_4px_16px_rgba(220,38,38,0.35)] hover:bg-[#DC2626] focus-visible:ring-red-400'
                     : 'bg-[#141414] text-white shadow-[0_4px_14px_rgba(20,20,20,0.2),inset_0_1px_0_rgba(255,255,255,0.16)] hover:bg-[#262626] hover:shadow-[0_8px_20px_rgba(20,20,20,0.26)] focus-visible:ring-[#141414]'

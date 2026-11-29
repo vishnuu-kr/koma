@@ -17,8 +17,11 @@ export function BrandMark({ size = 'md', className = '' }: BrandMarkProps) {
       className={`inline-flex items-center justify-center overflow-hidden bg-[#0A0A0A] shrink-0 select-none ${SIZE_CLASSES[size]} ${className}`}
     >
       <img
-        src="/brand-mark.png"
+        src="/brand-mark.webp"
         alt=""
+        width={96}
+        height={96}
+        decoding="async"
         draggable={false}
         className="h-full w-full object-cover scale-[1.18]"
       />

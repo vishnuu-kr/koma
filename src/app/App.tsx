@@ -12,9 +12,12 @@ import {
 } from '@/lib/validation';
 import { Navbar } from '@/components/layout/Navbar';
 import { SiteFooter } from '@/components/layout/SiteFooter';
-import { ExifLoupeModal } from '@/components/modals/ExifLoupeModal';
 import { EASE_EDITORIAL } from '@/components/effects/MotionPrimitives';
 import { HomePage } from '@/pages/HomePage';
+
+const ExifLoupeModal = lazy(() =>
+  import('@/components/modals/ExifLoupeModal').then((m) => ({ default: m.ExifLoupeModal })),
+);
 
 const ProductPage = lazy(() =>
   import('@/pages/ProductPage').then((m) => ({ default: m.ProductPage })),
@@ -391,19 +394,23 @@ export default function App() {
         <SiteFooter currentRoute={currentRoute.id} onNavigate={navigate} />
 
         {/* Interactive Optical EXIF Loupe Lightbox (Double-click any photo or press I) */}
-        <ExifLoupeModal
-          assets={INITIAL_ASSETS}
-          activeAssetId={loupeAssetId}
-          shutterSoundOn={shutterSoundOn}
-          darkroomMode={darkroomMode}
-          onToggleSound={() => setShutterSoundOn((prev) => !prev)}
-          onStepAsset={(nextId) => {
-            setLoupeAssetId(nextId);
-            if (shutterSoundOn) playShutterClick('shutter');
-          }}
-          onSetCover={(id) => handleSelectFrame(id, 'Inspected in 2× EXIF Loupe')}
-          onClose={() => setLoupeAssetId(null)}
-        />
+        {loupeAssetId && (
+          <Suspense fallback={null}>
+            <ExifLoupeModal
+              assets={INITIAL_ASSETS}
+              activeAssetId={loupeAssetId}
+              shutterSoundOn={shutterSoundOn}
+              darkroomMode={darkroomMode}
+              onToggleSound={() => setShutterSoundOn((prev) => !prev)}
+              onStepAsset={(nextId) => {
+                setLoupeAssetId(nextId);
+                if (shutterSoundOn) playShutterClick('shutter');
+              }}
+              onSetCover={(id) => handleSelectFrame(id, 'Inspected in 2× EXIF Loupe')}
+              onClose={() => setLoupeAssetId(null)}
+            />
+          </Suspense>
+        )}
 
         {/* Quiet Floating Safelight Darkroom Indicator Pill (Only visible when secret darkroom is active) */}
         <AnimatePresence>

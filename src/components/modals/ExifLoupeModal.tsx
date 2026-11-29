@@ -100,7 +100,7 @@ export function ExifLoupeModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/68 backdrop-blur-md p-4 sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/68 backdrop-blur-md p-2.5 sm:p-6"
           onClick={onClose}
         >
           <motion.div
@@ -109,7 +109,7 @@ export function ExifLoupeModal({
             exit={{ opacity: 0, scale: 0.97, y: 8 }}
             transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
             onClick={(e) => e.stopPropagation()}
-            className={`w-full max-w-[1080px] max-h-[92vh] overflow-hidden rounded-[22px] border shadow-[0_36px_96px_rgba(0,0,0,0.45)] flex flex-col ${
+            className={`w-full max-w-[1080px] max-h-[94dvh] overflow-hidden rounded-[20px] sm:rounded-[22px] border shadow-[0_36px_96px_rgba(0,0,0,0.45)] flex flex-col ${
               darkroomMode
                 ? 'bg-[#170D0E] border-red-500/30 text-[#F8EAE8]'
                 : 'bg-white border-black/[0.12] text-[#141414]'
@@ -188,7 +188,7 @@ export function ExifLoupeModal({
               <div
                 onPointerMove={handlePointerMove}
                 onPointerLeave={() => setLoupePoint(null)}
-                className="lg:col-span-8 bg-[#121315] flex flex-col items-center justify-center p-4 sm:p-6 relative min-h-[300px] select-none overflow-hidden"
+                className="lg:col-span-8 bg-[#121315] flex flex-col items-center justify-center p-3 sm:p-6 relative min-h-[210px] sm:min-h-[300px] select-none overflow-hidden"
               >
                 <AnimatePresence mode="wait">
                   <motion.img

@@ -1,10 +1,28 @@
+import { Suspense, lazy } from 'react';
 import { HeroSection } from '@/features/landing/HeroSection';
-import { IntelligenceSection } from '@/features/landing/IntelligenceSection';
-import { AutoIndexShowcase } from '@/features/landing/AutoIndexShowcase';
-import { NaturalSearchSplit } from '@/features/landing/NaturalSearchSplit';
-import { FaqAndFooter } from '@/features/landing/FaqAndFooter';
 import type { ScenarioId, VisualAsset } from '@/features/showcase/assets';
 import type { PlatformEdition, ReservationRecord } from '@/lib/validation';
+
+const IntelligenceSection = lazy(() =>
+  import('@/features/landing/IntelligenceSection').then((m) => ({
+    default: m.IntelligenceSection,
+  })),
+);
+const AutoIndexShowcase = lazy(() =>
+  import('@/features/landing/AutoIndexShowcase').then((m) => ({
+    default: m.AutoIndexShowcase,
+  })),
+);
+const NaturalSearchSplit = lazy(() =>
+  import('@/features/landing/NaturalSearchSplit').then((m) => ({
+    default: m.NaturalSearchSplit,
+  })),
+);
+const FaqAndFooter = lazy(() =>
+  import('@/features/landing/FaqAndFooter').then((m) => ({
+    default: m.FaqAndFooter,
+  })),
+);
 
 interface HomePageProps {
   assets: VisualAsset[];
@@ -46,42 +64,44 @@ export function HomePage({
         onOpenReserve={() => onNavigate('/reserve')}
       />
 
-      <IntelligenceSection
-        assets={assets}
-        activeScenarioId={activeScenarioId}
-        onScenarioChange={onScenarioChange}
-        onSelectCover={(id, isManualDrag) =>
-          onSelectFrame(
-            id,
-            isManualDrag ? 'Dragged to Cover · 01' : 'Auto-sorted as Cover · 01',
-          )
-        }
-        onOpenLoupe={onOpenLoupe}
-      />
+      <Suspense fallback={null}>
+        <IntelligenceSection
+          assets={assets}
+          activeScenarioId={activeScenarioId}
+          onScenarioChange={onScenarioChange}
+          onSelectCover={(id, isManualDrag) =>
+            onSelectFrame(
+              id,
+              isManualDrag ? 'Dragged to Cover · 01' : 'Auto-sorted as Cover · 01',
+            )
+          }
+          onOpenLoupe={onOpenLoupe}
+        />
 
-      <AutoIndexShowcase
-        assets={assets}
-        selectedAsset={selectedAsset}
-        onSelectFrame={(id) => onSelectFrame(id, 'Scored in Smart Culling')}
-        onOpenLoupe={onOpenLoupe}
-      />
+        <AutoIndexShowcase
+          assets={assets}
+          selectedAsset={selectedAsset}
+          onSelectFrame={(id) => onSelectFrame(id, 'Scored in Smart Culling')}
+          onOpenLoupe={onOpenLoupe}
+        />
 
-      <NaturalSearchSplit
-        assets={assets}
-        selectedAsset={selectedAsset}
-        onSelectFrame={(id, note) => onSelectFrame(id, note)}
-        onOpenLoupe={onOpenLoupe}
-      />
+        <NaturalSearchSplit
+          assets={assets}
+          selectedAsset={selectedAsset}
+          onSelectFrame={(id, note) => onSelectFrame(id, note)}
+          onOpenLoupe={onOpenLoupe}
+        />
 
-      <FaqAndFooter
-        selectedAsset={selectedAsset}
-        journeyNote={journeyNote}
-        activeScenarioId={activeScenarioId}
-        reservation={reservation}
-        darkroomMode={darkroomMode}
-        onReserve={onReserve}
-        onNavigate={onNavigate}
-      />
+        <FaqAndFooter
+          selectedAsset={selectedAsset}
+          journeyNote={journeyNote}
+          activeScenarioId={activeScenarioId}
+          reservation={reservation}
+          darkroomMode={darkroomMode}
+          onReserve={onReserve}
+          onNavigate={onNavigate}
+        />
+      </Suspense>
     </>
   );
 }

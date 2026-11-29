@@ -50,19 +50,19 @@ export function IntelligenceSection({
   return (
     <section
       id="intelligence"
-      className="relative mx-auto max-w-[1440px] px-4 sm:px-6 pt-24 sm:pt-32 pb-16 scroll-mt-20"
+      className="relative mx-auto max-w-[1440px] px-3 sm:px-6 pt-14 sm:pt-32 pb-10 sm:pb-16 scroll-mt-20"
     >
       {/* Foreground Content Layer */}
       <div className="relative z-10 mx-auto max-w-[1220px]">
         {/* Section Header */}
-        <MotionReveal className="mx-auto max-w-[720px] text-center">
+        <MotionReveal className="mx-auto max-w-[720px] text-center px-1 sm:px-0">
           <p className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#666666] darkroom:text-[#C99E9A]">
             01. Auto-Sort
           </p>
           <KineticHeadline
             as="h2"
             lines={['Four hours of culling.', 'Done in three seconds.']}
-            className="mt-2.5 text-[clamp(2.05rem,3.9vw,3.35rem)] font-extrabold tracking-[-0.045em] leading-[1.02] text-[#141414] darkroom:text-[#F8EAE8]"
+            className="mt-2.5 text-[clamp(1.75rem,3.9vw,3.35rem)] font-extrabold tracking-[-0.045em] leading-[1.04] text-[#141414] darkroom:text-[#F8EAE8]"
           />
           <p className="mx-auto mt-3.5 max-w-[540px] text-[15.5px] sm:text-[16.5px] leading-[1.58] text-[#525252] darkroom:text-[#D5B2AE]">
             Pick a camera roll below to see bursts stacked and keepers promoted. Drag any frame into{' '}
