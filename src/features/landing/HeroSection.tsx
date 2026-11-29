@@ -24,6 +24,7 @@ import {
   SPRING_LIQUID,
   SPRING_TACTILE,
 } from '@/components/effects/MotionPrimitives';
+import { ProgressiveImage } from '@/components/effects/ProgressiveImage';
 import { BrandMark } from '@/components/layout/BrandMark';
 
 import {
@@ -71,8 +72,7 @@ export function HeroSection({
     return () => mq.removeEventListener('change', sync);
   }, []);
 
-  // Continuous GPU-composited scroll choreography for the Space Black MacBook Pro stage:
-  // Smoothly zooms in and levels the display right as the user begins their first scroll down.
+  // Lightweight scroll-linked copy fade & desktop-only pointer glass sheen
   const { scrollYProgress } = useScroll({
     target: heroStageRef,
     offset: ['start start', 'end start'],
@@ -84,71 +84,24 @@ export function HeroSection({
     restDelta: 0.0005,
   });
 
-  // Pointer-responsive 3D hardware tilt & specular light across the Space Black MacBook Pro
   const rawPointerX = useMotionValue(0);
   const rawPointerY = useMotionValue(0);
   const smoothPointerX = useSpring(rawPointerX, { stiffness: 120, damping: 24, mass: 0.5 });
   const smoothPointerY = useSpring(rawPointerY, { stiffness: 120, damping: 24, mass: 0.5 });
 
-  const targetPeakScale = prefersReducedMotion ? 1 : isWideViewport ? 1.058 : 1.022;
-  const macScale = useTransform(
-    smoothScrollProgress,
-    [0, 0.3, 0.72, 1],
-    prefersReducedMotion ? [1, 1, 1, 1] : [1, targetPeakScale, targetPeakScale, 1.015],
-  );
-  const scrollRotateX = useTransform(
-    smoothScrollProgress,
-    [0, 0.28],
-    prefersReducedMotion ? [0, 0] : [2.4, 0],
-  );
-  const pointerTiltX = useTransform(
-    smoothPointerY,
-    [-0.5, 0.5],
-    prefersReducedMotion || !isWideViewport ? [0, 0] : [1.6, -1.6],
-  );
-  const macRotateX = useTransform(
-    [scrollRotateX, pointerTiltX],
-    ([sx, px]: number[]) => (sx ?? 0) + (px ?? 0),
-  );
-  const macRotateY = useTransform(
-    smoothPointerX,
-    [-0.5, 0.5],
-    prefersReducedMotion || !isWideViewport ? [0, 0] : [-2.2, 2.2],
-  );
   const glareX = useTransform(smoothPointerX, [-0.5, 0.5], [18, 82]);
   const glareY = useTransform(smoothPointerY, [-0.5, 0.5], [12, 88]);
   const macGlassSheen = useMotionTemplate`radial-gradient(640px circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.14), transparent 62%)`;
 
-  const macY = useTransform(
-    smoothScrollProgress,
-    [0, 0.3, 0.85],
-    prefersReducedMotion ? [0, 0, 0] : [0, -10, -4],
-  );
-  const macGlowOpacity = useTransform(
-    smoothScrollProgress,
-    [0, 0.32],
-    prefersReducedMotion ? [0.3, 0.3] : [0.26, 0.46],
-  );
-  const macLidGlintX = useTransform(smoothScrollProgress, [0, 0.65], ['-20%', '120%']);
   const heroCopyY = useTransform(
     smoothScrollProgress,
     [0, 0.38],
-    prefersReducedMotion ? [0, 0] : [0, -14],
+    prefersReducedMotion || !isWideViewport ? [0, 0] : [0, -14],
   );
   const heroCopyOpacity = useTransform(
     smoothScrollProgress,
     [0, 0.42],
-    prefersReducedMotion ? [1, 1] : [1, 0.72],
-  );
-  const cloudLeftY = useTransform(
-    smoothScrollProgress,
-    [0, 1],
-    prefersReducedMotion ? [0, 0] : [0, -56],
-  );
-  const cloudRightY = useTransform(
-    smoothScrollProgress,
-    [0, 1],
-    prefersReducedMotion ? [0, 0] : [0, -82],
+    prefersReducedMotion || !isWideViewport ? [1, 1] : [1, 0.72],
   );
 
   const handleMacPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -245,30 +198,28 @@ export function HeroSection({
           }`}
         />
 
-        {/* Continuous gently drifting sky cloud depth layers at outer edges */}
+        {/* Continuous gently drifting sky cloud depth layers at outer edges (desktop only to avoid mobile GPU blur lag) */}
         <motion.div
           aria-hidden="true"
-          style={{ y: cloudLeftY }}
           animate={
-            prefersReducedMotion
+            prefersReducedMotion || !isWideViewport
               ? undefined
               : { x: [0, 16, 0], scale: [1, 1.03, 1] }
           }
           transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-          className={`pointer-events-none absolute top-28 -left-32 h-64 w-96 rounded-full blur-3xl transition-colors duration-700 ${
+          className={`hidden md:block pointer-events-none absolute top-28 -left-32 h-64 w-96 rounded-full blur-3xl transition-colors duration-700 ${
             darkroomMode ? 'bg-red-500/10' : 'bg-white/25'
           }`}
         />
         <motion.div
           aria-hidden="true"
-          style={{ y: cloudRightY }}
           animate={
-            prefersReducedMotion
+            prefersReducedMotion || !isWideViewport
               ? undefined
               : { x: [0, -18, 0], scale: [1.02, 0.98, 1.02] }
           }
           transition={{ duration: 19, repeat: Infinity, ease: 'easeInOut' }}
-          className={`pointer-events-none absolute top-36 -right-32 h-72 w-[420px] rounded-full blur-3xl transition-colors duration-700 ${
+          className={`hidden md:block pointer-events-none absolute top-36 -right-32 h-72 w-[420px] rounded-full blur-3xl transition-colors duration-700 ${
             darkroomMode ? 'bg-red-400/10' : 'bg-white/28'
           }`}
         />
@@ -521,11 +472,6 @@ export function HeroSection({
                             rotate: isRawMode ? rawTilt : 0,
                             scale: isRawMode ? 0.965 : isPromoted ? 1.01 : 0.985,
                             opacity: isRawMode ? 0.9 : isPromoted ? 1 : 0.86,
-                            filter: isRawMode
-                              ? 'saturate(0.84)'
-                              : isPromoted
-                                ? 'saturate(1)'
-                                : 'saturate(0.92)',
                           }}
                           transition={SPRING_LIQUID}
                           className={`group relative overflow-hidden rounded-[14px] bg-[#ECECE6] aspect-[4/3] will-change-transform ${
@@ -543,7 +489,7 @@ export function HeroSection({
                             aria-label={`Select ${asset.title}. Double-click for EXIF loupe.`}
                             className="block h-full w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] focus-visible:ring-inset"
                           >
-                            <img
+                            <ProgressiveImage
                               decoding="async"
                               fetchPriority={idx < 4 ? 'high' : 'auto'}
                               src={frameSrc}

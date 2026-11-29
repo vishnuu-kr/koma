@@ -12,6 +12,7 @@ import {
   StaggerItem,
   VIEWPORT_REVEAL,
 } from '@/components/effects/MotionPrimitives';
+import { ProgressiveImage } from '@/components/effects/ProgressiveImage';
 
 interface NaturalSearchSplitProps {
   assets: VisualAsset[];
@@ -277,7 +278,7 @@ export function NaturalSearchSplit({
                             : 'ring-1 ring-black/[0.06] darkroom:ring-red-500/20 hover:ring-black/25 darkroom:hover:ring-red-400/50'
                         }`}
                       >
-                        <img loading="lazy" decoding="async"
+                        <ProgressiveImage loading="lazy" decoding="async"
                           src={asset.src}
                           alt={asset.title}
                           referrerPolicy="no-referrer"
@@ -409,7 +410,7 @@ export function NaturalSearchSplit({
                         className="absolute w-[172px] sm:w-[238px] rounded-[16px] sm:rounded-[18px] bg-white darkroom:bg-[#221315] p-1.5 sm:p-2 text-left shadow-[0_18px_46px_rgba(17,17,17,0.14)] ring-1 ring-black/[0.08] darkroom:ring-red-500/25 cursor-pointer"
                       >
                         <div className="aspect-[4/3] overflow-hidden rounded-[12px] bg-[#ECECE6] darkroom:bg-[#190E10]">
-                          <img loading="lazy" decoding="async"
+                          <ProgressiveImage loading="lazy" decoding="async"
                             src={asset.src}
                             alt={asset.title}
                             referrerPolicy="no-referrer"
@@ -454,7 +455,7 @@ export function NaturalSearchSplit({
                   {/* Visitor's Selected Reference Frame */}
                   <div className="rounded-[20px] bg-[#FAFAF7] darkroom:bg-[#221315] p-2.5 ring-2 ring-[#141414] darkroom:ring-red-400 shadow-[0_16px_38px_rgba(17,17,17,0.12)]">
                     <div className="aspect-[4/3] overflow-hidden rounded-[13px] bg-[#ECECE6] darkroom:bg-[#190E10]">
-                      <img loading="lazy" decoding="async"
+                      <ProgressiveImage loading="lazy" decoding="async"
                         src={visualAnchor.src}
                         alt={visualAnchor.title}
                         referrerPolicy="no-referrer"
@@ -517,7 +518,7 @@ export function NaturalSearchSplit({
                         className="w-full flex items-center gap-3 rounded-[16px] bg-[#FAFAF7] darkroom:bg-[#221315] p-2.5 text-left border border-black/[0.07] darkroom:border-red-500/20 hover:border-black/20 darkroom:hover:border-red-400/50 shadow-[0_8px_22px_rgba(17,17,17,0.06)] transition-colors cursor-pointer"
                       >
                         <div className="h-15 w-20 shrink-0 overflow-hidden rounded-[10px] bg-[#ECECE6] darkroom:bg-[#190E10]">
-                          <img loading="lazy" decoding="async"
+                          <ProgressiveImage loading="lazy" decoding="async"
                             src={asset.src}
                             alt={asset.title}
                             referrerPolicy="no-referrer"
