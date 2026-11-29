@@ -137,17 +137,17 @@ export function LegalPage({ docType, onNavigate }: LegalPageProps) {
     <div className="pb-20">
       <PageHeaderStage>
         <div className="max-w-[760px]">
-          <p className="type-eyebrow text-[#525252] darkroom:text-[#D5B2AE]">
+          <p className="type-eyebrow text-[#525252] dark:text-[#A1A1AA] darkroom:text-[#D5B2AE]">
             {doc.eyebrow} · {doc.effectiveDate}
           </p>
-          <h1 className="mt-2.5 type-page-title text-[#141414] darkroom:text-[#F8EAE8]">
+          <h1 className="mt-2.5 type-page-title text-[#141414] dark:text-[#F4F4F5] darkroom:text-[#F8EAE8]">
             {doc.title}
           </h1>
-          <p className="mt-4 type-lead text-[#404040] darkroom:text-[#DFBEBA]">{doc.summary}</p>
+          <p className="mt-4 type-lead text-[#404040] dark:text-[#A1A1AA] darkroom:text-[#DFBEBA]">{doc.summary}</p>
 
           <nav
             aria-label="Legal documents"
-            className="mt-7 inline-flex flex-wrap items-center gap-1.5 rounded-full bg-white/85 darkroom:bg-[#191011] border border-black/[0.08] darkroom:border-red-500/25 p-1"
+            className="mt-7 inline-flex flex-wrap items-center gap-1.5 rounded-full bg-white/85 dark:bg-[#1C1F26] darkroom:bg-[#191011] border border-black/[0.08] dark:border-white/[0.08] darkroom:border-red-500/25 p-1"
           >
             {siblingLinks.map((link) => {
               const active = link.id === docType;
@@ -159,8 +159,8 @@ export function LegalPage({ docType, onNavigate }: LegalPageProps) {
                   aria-current={active ? 'page' : undefined}
                   className={`relative rounded-full px-4 py-1.5 text-[13px] font-semibold transition-colors duration-200 ${
                     active
-                      ? 'bg-[#141414] darkroom:bg-[#EF4444] text-white'
-                      : 'text-[#525252] darkroom:text-[#D5B2AE] hover:text-[#141414] darkroom:hover:text-white'
+                      ? 'bg-[#141414] dark:bg-[#F4F4F5] darkroom:bg-[#EF4444] text-white dark:text-[#141414]'
+                      : 'text-[#525252] dark:text-[#A1A1AA] darkroom:text-[#D5B2AE] hover:text-[#141414] dark:hover:text-white darkroom:hover:text-white'
                   }`}
                 >
                   <span>{link.label}</span>
@@ -171,18 +171,18 @@ export function LegalPage({ docType, onNavigate }: LegalPageProps) {
         </div>
       </PageHeaderStage>
 
-      <article className="mx-auto max-w-[1160px] px-5 sm:px-8 pt-12 sm:pt-16">
-        <div className="max-w-[68ch] space-y-6">
+      <article className="mx-auto max-w-[1160px] px-5 sm:px-8 pt-10 sm:pt-14">
+        <div className="max-w-[68ch] divide-y divide-black/[0.08] dark:divide-white/[0.08] darkroom:divide-red-500/20">
           {doc.sections.map((section, idx) => (
             <MotionReveal
               key={section.heading}
               delay={idx * 0.04}
-              className="rounded-[22px] bg-white darkroom:bg-[#170F10] border border-black/[0.08] darkroom:border-red-500/20 p-6 sm:p-7"
+              className="py-7 first:pt-2"
             >
-              <h2 className="type-subsection text-[#141414] darkroom:text-[#F8EAE8]">
+              <h2 className="type-subsection text-[#141414] dark:text-[#F4F4F5] darkroom:text-[#F8EAE8]">
                 {section.heading}
               </h2>
-              <div className="mt-3 space-y-3.5 type-body text-[#525252] darkroom:text-[#D5B2AE]">
+              <div className="mt-3 space-y-3.5 type-body text-[#525252] dark:text-[#A1A1AA] darkroom:text-[#D5B2AE]">
                 {section.paragraphs.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
@@ -190,12 +190,12 @@ export function LegalPage({ docType, onNavigate }: LegalPageProps) {
             </MotionReveal>
           ))}
 
-          <MotionReveal className="pt-4 flex flex-wrap items-center justify-between gap-4 type-body-sm text-[#525252] darkroom:text-[#D5B2AE]">
+          <MotionReveal className="pt-7 flex flex-wrap items-center justify-between gap-4 type-body-sm text-[#525252] dark:text-[#A1A1AA] darkroom:text-[#D5B2AE]">
             <p>Questions about this policy?</p>
             <AppLink
               to="/contact"
               onNavigate={onNavigate}
-              className="font-semibold text-[#141414] darkroom:text-[#F8EAE8] underline underline-offset-4"
+              className="font-semibold text-[#141414] dark:text-[#F4F4F5] darkroom:text-[#F8EAE8] underline underline-offset-4"
             >
               Contact Koma Support
             </AppLink>

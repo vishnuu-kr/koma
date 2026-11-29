@@ -4,7 +4,6 @@ import { Layers, MoveHorizontal, ScanEye } from 'lucide-react';
 import { BURST_NEAR_MISS_ASSETS, type VisualAsset } from '@/features/showcase/assets';
 import {
   EASE_EDITORIAL,
-  KineticHeadline,
   MotionReveal,
   SPRING_TACTILE,
   StaggerContainer,
@@ -102,13 +101,7 @@ export function AutoIndexShowcase({
   return (
     <section id="indexing" className="scroll-mt-24 mx-auto max-w-[1380px] px-3 sm:px-5 py-6 sm:py-14">
       <MotionReveal y={24}>
-        <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px] bg-gradient-to-br from-[#FFD6BE] via-[#FFDEC9] to-[#FFD2B8] darkroom:from-[#221112] darkroom:via-[#1B0E0F] darkroom:to-[#150B0C] ring-1 ring-inset ring-white/60 darkroom:ring-red-400/20 shadow-[0_20px_60px_rgba(140,70,30,0.09)] darkroom:shadow-[0_24px_70px_rgba(0,0,0,0.5)] px-4 py-7 sm:px-9 lg:px-11 sm:py-13 transition-colors duration-500">
-          {/* Soft corner halftone accent */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 h-56 w-64 halftone-dots-soft opacity-75 darkroom:opacity-20 [mask-image:radial-gradient(ellipse_at_top_left,black_20%,transparent_72%)]"
-          />
-
+        <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px] bg-[#F3F2EE] dark:bg-[#121317] darkroom:from-[#221112] darkroom:via-[#1B0E0F] darkroom:to-[#150B0C] darkroom:bg-gradient-to-br border border-black/[0.07] dark:border-white/[0.08] darkroom:border-red-400/20 shadow-[0_20px_60px_rgba(17,17,17,0.05)] dark:shadow-[0_24px_70px_rgba(0,0,0,0.55)] darkroom:shadow-[0_24px_70px_rgba(0,0,0,0.5)] px-4 py-7 sm:px-9 lg:px-11 sm:py-13 transition-colors duration-500">
           {/* Top 2-Column Editorial Header */}
           <StaggerContainer
             stagger={0.08}
@@ -116,22 +109,20 @@ export function AutoIndexShowcase({
             className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end"
           >
             <StaggerItem y={18} className="lg:col-span-6 min-w-0">
-              <p className="text-[13px] font-medium tracking-[-0.01em] text-[#6D3F2A] darkroom:text-red-300/80">
-                02. Smart Culling
+              <p className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#666666] dark:text-zinc-400 darkroom:text-red-300/80">
+                02 · Smart Culling
               </p>
-              <KineticHeadline
-                as="h2"
-                lines={['Sharpness and color,', 'scored locally.']}
-                className="mt-2.5 text-[clamp(1.75rem,3.8vw,3.3rem)] font-extrabold tracking-[-0.045em] leading-[1.04] text-balance text-[#141414] darkroom:text-[#F8EAE8]"
-              />
+              <h2 className="mt-2.5 text-[clamp(1.75rem,3.8vw,3.3rem)] font-extrabold tracking-[-0.045em] leading-[1.04] text-balance text-[#141414] dark:text-white darkroom:text-[#F8EAE8]">
+                Sharpness and color, scored locally on calibrated neutral glass.
+              </h2>
             </StaggerItem>
 
             <StaggerItem y={18} className="lg:col-span-6 min-w-0">
-              <p className="text-[15.5px] sm:text-[16px] leading-[1.58] text-[#4A2E20] darkroom:text-[#D9B6B3]">
+              <p className="text-[15.5px] sm:text-[16px] leading-[1.58] text-[#525252] dark:text-zinc-300 darkroom:text-[#D9B6B3]">
                 Drag the divider across{' '}
-                <strong className="font-semibold text-[#141414] darkroom:text-white">{selectedAsset.title}</strong>. Koma checks focus, exposure, and color balance to promote the keeper while stacking near-duplicates underneath.
+                <strong className="font-semibold text-[#141414] dark:text-white darkroom:text-white">{selectedAsset.title}</strong>. Koma checks focus, exposure, and color balance to promote the keeper while stacking near-duplicates underneath.
               </p>
-              <p className="mt-2.5 font-mono text-[12px] text-[#6B412D] darkroom:text-red-300/75 tabular-nums">
+              <p className="mt-2.5 font-mono text-[12px] text-[#666666] dark:text-zinc-400 darkroom:text-red-300/75 tabular-nums">
                 Drag on the photo · {revealedPercent}% scored locally in {selectedAsset.indexedMs} ms
               </p>
             </StaggerItem>
@@ -166,12 +157,11 @@ export function AutoIndexShowcase({
                   style={{ opacity: veilPos < 78 ? 1 : 0 }}
                   className="pointer-events-none absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-10 text-right transition-opacity duration-200"
                 >
-                  <div className="rounded-lg sm:rounded-xl bg-black/68 backdrop-blur-md px-2 py-1 sm:px-3 sm:py-2 text-white border border-white/15">
+                  <div className="rounded-lg sm:rounded-xl bg-black/72 backdrop-blur-md px-2.5 py-1.5 sm:px-3 sm:py-1.5 text-white border border-white/15">
                     <p className="font-mono text-[9px] sm:text-[10px] text-white/70">Before · Raw roll</p>
-                    <p className="mt-0.5 font-mono text-[10.5px] sm:text-[12px] font-semibold">
+                    <p className="text-[10.5px] sm:text-[12px] font-bold leading-tight">
                       {selectedAsset.originalFilename}
                     </p>
-                    <p className="hidden sm:block text-[11px] text-white/75">14 unsorted frames</p>
                   </div>
                 </div>
 
@@ -193,8 +183,8 @@ export function AutoIndexShowcase({
                     style={{ opacity: veilPos > 22 ? 1 : 0 }}
                     className="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 transition-opacity duration-200"
                   >
-                    <div className="rounded-lg sm:rounded-xl bg-white/94 backdrop-blur-md px-2 py-1 sm:px-3 sm:py-1.5 text-[#141414] shadow-[0_8px_22px_rgba(0,0,0,0.16)] ring-1 ring-white/90">
-                      <p className="font-mono text-[9px] sm:text-[10px] text-[#6D3F2A]">After · Koma</p>
+                    <div className="rounded-lg sm:rounded-xl bg-white/94 backdrop-blur-md px-2.5 py-1.5 sm:px-3 sm:py-1.5 text-[#141414] shadow-[0_8px_22px_rgba(0,0,0,0.16)] ring-1 ring-white/90">
+                      <p className="font-mono text-[9px] sm:text-[10px] text-[#525252]">After · Koma</p>
                       <p className="text-[10.5px] sm:text-[12px] font-bold leading-tight">
                         Keep · {selectedAsset.collection}
                       </p>
@@ -202,10 +192,11 @@ export function AutoIndexShowcase({
                   </div>
                 </motion.div>
 
-                {/* Precision Floating Optical Pins — Oriented cleanly away from the divider */}
+                {/* Precision Floating Optical Pins — Oriented cleanly away from the center handle */}
                 <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
                   {selectedAsset.opticalPins.map((pin) => {
                     const anchorRight = pin.x >= 32;
+                    const safeY = pin.y >= 36 && pin.y <= 64 ? (pin.y < 50 ? 28 : 72) : pin.y;
                     const isRevealed = anchorRight
                       ? veilPos >= pin.x + 3
                       : veilPos >= Math.min(88, pin.x + 28);
@@ -219,7 +210,7 @@ export function AutoIndexShowcase({
                           y: isRevealed ? 0 : 6,
                         }}
                         transition={SPRING_TACTILE}
-                        style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
+                        style={{ left: `${pin.x}%`, top: `${safeY}%` }}
                         className={`absolute -translate-y-1/2 ${
                           anchorRight ? '-translate-x-full' : 'translate-x-0'
                         }`}
@@ -289,46 +280,24 @@ export function AutoIndexShowcase({
                   />
                 </div>
 
-                <div className="flex items-center justify-between px-0.5 font-mono text-[11px]">
-                  <button
-                    type="button"
-                    onClick={() => setVeilPos(88)}
-                    className={`rounded-full px-2.5 py-0.5 transition-all active:scale-[0.96] whitespace-nowrap cursor-pointer ${
-                      veilPos >= 59
-                        ? 'bg-[#141414] darkroom:bg-red-500 text-white font-semibold shadow-xs'
-                        : 'text-[#6D3F2A] darkroom:text-red-200/75 hover:text-[#141414] darkroom:hover:text-white'
-                    }`}
-                  >
-                    After (Sorted)
-                  </button>
+                <div className="flex items-center justify-center px-0.5 font-mono text-[11px]">
                   <button
                     type="button"
                     onClick={() => setVeilPos(50)}
-                    className={`rounded-full px-2.5 py-0.5 transition-all active:scale-[0.96] whitespace-nowrap cursor-pointer ${
+                    className={`rounded-full px-3 py-0.5 transition-all active:scale-[0.96] whitespace-nowrap cursor-pointer ${
                       veilPos >= 42 && veilPos <= 58
-                        ? 'bg-[#141414] darkroom:bg-red-500 text-white font-semibold shadow-xs'
-                        : 'text-[#6D3F2A]/80 darkroom:text-red-200/65 hover:text-[#141414] darkroom:hover:text-white'
+                        ? 'bg-[#141414] dark:bg-white darkroom:bg-red-500 text-white dark:text-[#141414] font-semibold shadow-xs'
+                        : 'text-[#6D3F2A]/85 dark:text-zinc-400 darkroom:text-red-200/75 hover:text-[#141414] dark:hover:text-white'
                     }`}
                   >
-                    50 / 50
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setVeilPos(16)}
-                    className={`rounded-full px-2.5 py-0.5 transition-all active:scale-[0.96] whitespace-nowrap cursor-pointer ${
-                      veilPos <= 41
-                        ? 'bg-[#141414] darkroom:bg-red-500 text-white font-semibold shadow-xs'
-                        : 'text-[#6D3F2A] darkroom:text-red-200/75 hover:text-[#141414] darkroom:hover:text-white'
-                    }`}
-                  >
-                    Before (Raw)
+                    {Math.round(veilPos)} / {Math.round(100 - veilPos)}
                   </button>
                 </div>
               </div>
             </div>
 
             {/* Right 5 Cols: Calm Editorial Sorting Decision Card + Integrated Non-Destructive Burst Stack */}
-            <div className="lg:col-span-5 self-start min-w-0 overflow-hidden rounded-[22px] sm:rounded-[24px] bg-white darkroom:bg-[#140A0B] border border-transparent darkroom:border-red-500/20 p-4 sm:p-6 xl:p-7 shadow-[0_16px_42px_rgba(120,58,24,0.1)] darkroom:shadow-[0_16px_42px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-5 sm:gap-6 transition-colors duration-500">
+            <div className="lg:col-span-5 self-start min-w-0 overflow-hidden rounded-[22px] sm:rounded-[24px] bg-white dark:bg-[#121216] darkroom:bg-[#140A0B] border border-transparent dark:border-white/[0.09] darkroom:border-red-500/20 p-4 sm:p-6 xl:p-7 shadow-[0_16px_42px_rgba(120,58,24,0.1)] dark:shadow-[0_16px_42px_rgba(0,0,0,0.5)] darkroom:shadow-[0_16px_42px_rgba(0,0,0,0.45)] flex flex-col justify-between gap-5 sm:gap-6 transition-colors duration-500">
               <motion.div
                 key={selectedAsset.id}
                 initial={{ opacity: 0, y: 8 }}
@@ -342,14 +311,15 @@ export function AutoIndexShowcase({
                     {selectedAsset.originalFilename}
                   </span>
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="font-mono text-[11px] font-semibold text-[#6D3F2A] darkroom:text-red-300 tabular-nums">
-                      Kept · {selectedAsset.indexedMs} ms
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#15803D] dark:text-[#30D158] darkroom:text-red-300 tabular-nums">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A] dark:bg-[#30D158]" aria-hidden="true" />
+                      <span>Kept · {selectedAsset.indexedMs} ms</span>
                     </span>
                     {onOpenLoupe && (
                       <button
                         type="button"
                         onClick={() => onOpenLoupe(selectedAsset.id)}
-                        className="inline-flex items-center gap-1 rounded-lg bg-[#F6F1EC] darkroom:bg-red-500/15 px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[#141414] darkroom:text-red-100 hover:bg-[#EDE4DC] darkroom:hover:bg-red-500/25 transition-colors cursor-pointer whitespace-nowrap"
+                        className="inline-flex items-center gap-1 rounded-lg bg-[#F6F1EC] dark:bg-white/[0.08] darkroom:bg-red-500/15 px-2.5 py-1 font-mono text-[10.5px] font-semibold text-[#141414] dark:text-[#F4F4F5] darkroom:text-red-100 hover:bg-[#EDE4DC] dark:hover:bg-white/[0.14] darkroom:hover:bg-red-500/25 transition-colors cursor-pointer whitespace-nowrap"
                       >
                         <ScanEye className="h-3 w-3" aria-hidden="true" />
                         <span>2× EXIF</span>
@@ -358,61 +328,61 @@ export function AutoIndexShowcase({
                   </div>
                 </div>
 
-                <h3 className="mt-4 text-[22px] xl:text-[24px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#141414] darkroom:text-[#F8EAE8] break-words">
+                <h3 className="mt-4 text-[22px] xl:text-[24px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[#141414] dark:text-white darkroom:text-[#F8EAE8] break-words">
                   {selectedAsset.title}
                 </h3>
 
-                <p className="mt-2 text-[14px] xl:text-[14.5px] leading-[1.58] text-[#525252] darkroom:text-[#D1B2AF]">
+                <p className="mt-2 text-[14px] xl:text-[14.5px] leading-[1.58] text-[#525252] dark:text-zinc-400 darkroom:text-[#D1B2AF]">
                   {selectedAsset.caption}
                 </p>
 
-                {/* Structured Sorting Signals */}
-                <dl className="mt-4 space-y-2 text-[13px] xl:text-[13.5px]">
+                {/* Structured Sorting Signals in Recessed Telemetry Bay */}
+                <dl className="mt-4 rounded-2xl bg-[#F5F4EF] dark:bg-[#060608] darkroom:bg-[#0A0506] border border-black/[0.06] dark:border-white/[0.07] p-3.5 shadow-[inset_0_1px_4px_rgba(0,0,0,0.04)] dark:shadow-[inset_0_2px_8px_rgba(0,0,0,0.5)] space-y-2 text-[12.5px] xl:text-[13px]">
                   <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-3">
-                    <dt className="text-[#8A7D76] darkroom:text-red-200/55 font-medium">Auto-Album</dt>
-                    <dd className="text-[#141414] darkroom:text-[#F8EAE8] font-semibold break-words">
+                    <dt className="text-[#8A7D76] dark:text-zinc-400 darkroom:text-red-200/55 font-medium">Auto-Album</dt>
+                    <dd className="text-[#141414] dark:text-white darkroom:text-[#F8EAE8] font-semibold break-words">
                       {selectedAsset.collection}
                     </dd>
                   </div>
                   <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-3">
-                    <dt className="text-[#8A7D76] darkroom:text-red-200/55 font-medium">Keep Signals</dt>
-                    <dd className="text-[#141414] darkroom:text-[#EAD2CF] font-medium break-words">
+                    <dt className="text-[#8A7D76] dark:text-zinc-400 darkroom:text-red-200/55 font-medium">Keep Signals</dt>
+                    <dd className="text-[#141414] dark:text-zinc-200 darkroom:text-[#EAD2CF] font-medium break-words">
                       {selectedAsset.lighting} · {selectedAsset.objects.slice(0, 3).join(', ')}
                     </dd>
                   </div>
                   <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-3">
-                    <dt className="text-[#8A7D76] darkroom:text-red-200/55 font-medium">Camera</dt>
-                    <dd className="font-mono text-[12px] xl:text-[12.5px] text-[#404040] darkroom:text-red-200/80 break-words">
+                    <dt className="text-[#8A7D76] dark:text-zinc-400 darkroom:text-red-200/55 font-medium">Camera</dt>
+                    <dd className="font-mono text-[12px] xl:text-[12.5px] text-[#404040] dark:text-zinc-300 darkroom:text-red-200/80 break-words">
                       {selectedAsset.camera}
                     </dd>
                   </div>
                   <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-3">
-                    <dt className="text-[#8A7D76] darkroom:text-red-200/55 font-medium">Optics</dt>
-                    <dd className="font-mono text-[12px] xl:text-[12.5px] text-[#404040] darkroom:text-red-200/80 tabular-nums">
+                    <dt className="text-[#8A7D76] dark:text-zinc-400 darkroom:text-red-200/55 font-medium">Optics</dt>
+                    <dd className="font-mono text-[12px] xl:text-[12.5px] text-[#404040] dark:text-zinc-300 darkroom:text-red-200/80 tabular-nums">
                       {selectedAsset.focalLength} · {selectedAsset.aperture} · {selectedAsset.shutterSpeed} · ISO {selectedAsset.iso}
                     </dd>
                   </div>
                   <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-3">
-                    <dt className="text-[#8A7D76] darkroom:text-red-200/55 font-medium">Sharpness</dt>
-                    <dd className="font-mono text-[12px] xl:text-[12.5px] font-semibold text-[#141414] darkroom:text-[#F8EAE8] tabular-nums">
+                    <dt className="text-[#8A7D76] dark:text-zinc-400 darkroom:text-red-200/55 font-medium">Sharpness</dt>
+                    <dd className="font-mono text-[12px] xl:text-[12.5px] font-semibold text-[#141414] dark:text-white darkroom:text-[#F8EAE8] tabular-nums">
                       {selectedAsset.sharpnessScore}% · {selectedAsset.dimensions}
                     </dd>
                   </div>
                 </dl>
 
                 {/* Integrated Non-Destructive 3-Frame Burst Stack Toggle */}
-                <div className="mt-4 pt-4 border-t border-black/[0.06] darkroom:border-red-500/15">
+                <div className="mt-4 pt-4 border-t border-black/[0.06] dark:border-white/[0.08] darkroom:border-red-500/15">
                   <button
                     type="button"
                     onClick={() => setBurstOpen((prev) => !prev)}
                     aria-expanded={burstOpen}
                     className="w-full flex items-center justify-between gap-2 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] rounded-lg py-0.5"
                   >
-                    <span className="inline-flex items-center gap-2 text-[12.5px] font-semibold text-[#141414] darkroom:text-[#F8EAE8]">
-                      <Layers className="h-3.5 w-3.5 text-[#6D3F2A] darkroom:text-red-300" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-2 text-[12.5px] font-semibold text-[#141414] dark:text-white darkroom:text-[#F8EAE8]">
+                      <Layers className="h-3.5 w-3.5 text-[#6D3F2A] dark:text-zinc-400 darkroom:text-red-300" aria-hidden="true" />
                       <span>Non-destructive burst stack · 3 frames</span>
                     </span>
-                    <span className="font-mono text-[11px] font-semibold text-[#6D3F2A] darkroom:text-red-300 group-hover:underline underline-offset-2 whitespace-nowrap">
+                    <span className="font-mono text-[11px] font-semibold text-[#6D3F2A] dark:text-zinc-300 darkroom:text-red-300 group-hover:underline underline-offset-2 whitespace-nowrap">
                       {burstOpen ? 'Fold stack' : 'Fan stack'}
                     </span>
                   </button>
@@ -482,8 +452,8 @@ export function AutoIndexShowcase({
             </div>
           </div>
 
-          {/* Bottom 6-Frame Tactile Contact Filmstrip Grid */}
-          <div className="relative z-10 mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          {/* Bottom 6-Frame Contact Filmstrip Grid */}
+          <div className="relative z-10 mt-6 rounded-2xl bg-[#ECEAE2]/75 dark:bg-[#090A0D] darkroom:bg-[#110709] border border-black/[0.06] dark:border-white/[0.07] p-2 sm:p-2.5 shadow-[inset_0_1px_4px_rgba(0,0,0,0.04)] dark:shadow-[inset_0_2px_8px_rgba(0,0,0,0.5)] grid grid-cols-3 sm:grid-cols-6 gap-2">
             {filmstripAssets.map((asset) => {
               const active = asset.id === selectedAsset.id;
               return (
@@ -496,13 +466,13 @@ export function AutoIndexShowcase({
                   onClick={() => onSelectFrame(asset.id)}
                   aria-pressed={active}
                   aria-label={`Inspect ${asset.title} in optical lens`}
-                  className={`group relative min-w-0 flex items-center gap-2 rounded-2xl p-1.5 pr-2.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] ${
+                  className={`group relative min-w-0 overflow-hidden rounded-2xl p-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] dark:focus-visible:ring-white ${
                     active
-                      ? 'bg-white darkroom:bg-[#241112] shadow-[0_8px_22px_rgba(90,42,16,0.16)] ring-2 ring-[#141414] darkroom:ring-red-400'
-                      : 'bg-white/60 darkroom:bg-white/[0.06] hover:bg-white/90 darkroom:hover:bg-white/[0.11] ring-1 ring-white/75 darkroom:ring-red-500/20'
+                      ? 'bg-white dark:bg-[#1C1F26] darkroom:bg-[#241112] shadow-[0_8px_22px_rgba(17,17,17,0.12)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.5)] ring-2 ring-[#141414] dark:ring-white/80 darkroom:ring-red-400'
+                      : 'bg-white/70 dark:bg-white/[0.04] darkroom:bg-white/[0.06] hover:bg-white dark:hover:bg-white/[0.09] darkroom:hover:bg-white/[0.11] ring-1 ring-black/[0.07] dark:ring-white/[0.08] darkroom:ring-red-500/20'
                   }`}
                 >
-                  <div className="h-9 w-11 overflow-hidden rounded-[10px] bg-[#ECECE6] shrink-0">
+                  <div className="aspect-[3/2] w-full overflow-hidden rounded-[11px] bg-[#ECECE6] dark:bg-[#1F222A]">
                     <ProgressiveImage loading="lazy" decoding="async"
                       src={asset.src}
                       alt=""
@@ -510,14 +480,9 @@ export function AutoIndexShowcase({
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <div className="min-w-0 text-left">
-                    <p className="text-[11.5px] font-bold text-[#141414] darkroom:text-[#F8EAE8] leading-tight truncate">
-                      {asset.title.split(' ').slice(0, 2).join(' ')}
-                    </p>
-                    <p className="font-mono text-[9.5px] text-[#6D3F2A] darkroom:text-red-300/75 truncate">
-                      {asset.originalFilename}
-                    </p>
-                  </div>
+                  <p className="mt-1.5 px-1 pb-0.5 text-[11px] font-semibold text-[#141414] dark:text-[#F4F4F5] darkroom:text-[#F8EAE8] leading-tight truncate text-left">
+                    {asset.title.split(' ').slice(0, 2).join(' ')}
+                  </p>
                 </motion.button>
               );
             })}

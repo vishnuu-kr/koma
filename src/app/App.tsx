@@ -43,6 +43,19 @@ const NotFoundPage = lazy(() =>
 
 const RESERVATION_STORAGE_KEY = 'koma_founding_reservation_v1';
 const DARKROOM_SESSION_KEY = 'koma_safelight_darkroom_v1';
+const APPEARANCE_STORAGE_KEY = 'koma_appearance_v1';
+
+export type AppearanceMode = 'light' | 'dark' | 'system';
+
+function loadSavedAppearance(): AppearanceMode {
+  try {
+    const raw = window.localStorage.getItem(APPEARANCE_STORAGE_KEY);
+    if (raw === 'light' || raw === 'dark' || raw === 'system') return raw;
+  } catch {
+    // Ignore storage errors
+  }
+  return 'light';
+}
 
 function loadSavedReservation(): ReservationRecord | null {
   try {
@@ -91,13 +104,19 @@ export default function App() {
       return false;
     }
   });
+  const [appearance, setAppearance] = useState<AppearanceMode>(() => loadSavedAppearance());
+  const [systemPrefersDark, setSystemPrefersDark] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(prefers-color-scheme: dark)').matches : false,
+  );
   const [loupeAssetId, setLoupeAssetId] = useState<string | null>(null);
+  const [hasLoadedLoupe, setHasLoadedLoupe] = useState<boolean>(false);
   const [shutterSoundOn, setShutterSoundOn] = useState<boolean>(true);
   const [darkroomTapHint, setDarkroomTapHint] = useState<string | null>(null);
 
   const mainRef = useRef<HTMLElement>(null);
   const logoTapCountRef = useRef(0);
   const logoTapTimerRef = useRef<number | null>(null);
+  const scrollCancelRef = useRef<(() => void) | null>(null);
 
   const currentRoute = useMemo(() => resolveRoute(pathname), [pathname]);
 
@@ -106,29 +125,100 @@ export default function App() {
     [selectedFrameId],
   );
 
-  // Sync root data-darkroom attribute for semantic Tailwind v4 darkroom tokens
+  // Sync root data-darkroom & data-theme attributes for Tailwind v4 variants
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = () => setSystemPrefersDark(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const isDarkTheme = !darkroomMode && (appearance === 'dark' || (appearance === 'system' && systemPrefersDark));
+
   useEffect(() => {
     document.documentElement.dataset.darkroom = darkroomMode ? 'true' : 'false';
+    document.documentElement.dataset.theme = isDarkTheme ? 'dark' : 'light';
+    const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute(
+        'content',
+        darkroomMode ? '#0D0909' : isDarkTheme ? '#09090B' : '#FAFAF7',
+      );
+    }
     try {
       window.sessionStorage.setItem(DARKROOM_SESSION_KEY, darkroomMode ? 'true' : 'false');
+      window.localStorage.setItem(APPEARANCE_STORAGE_KEY, appearance);
     } catch {
       // Ignore storage errors gracefully
     }
-  }, [darkroomMode]);
+  }, [darkroomMode, isDarkTheme, appearance]);
 
   // Keep browser title, meta description, canonical, and Open Graph tags synchronized per route
   useEffect(() => {
     applyDocumentMeta(currentRoute);
   }, [currentRoute]);
 
+  const scrollToTargetWithRetry = useCallback((targetId: string) => {
+    if (scrollCancelRef.current) {
+      scrollCancelRef.current();
+      scrollCancelRef.current = null;
+    }
+
+    let cancelled = false;
+    let rafId = 0;
+    let settleTimer = 0;
+    const deadline = performance.now() + 1400;
+
+    const scrollElIntoView = (el: HTMLElement, behavior: ScrollBehavior) => {
+      const top = Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - 88));
+      window.scrollTo({ top, behavior });
+    };
+
+    const attempt = () => {
+      if (cancelled) return;
+      const el = document.getElementById(targetId);
+      if (el) {
+        scrollElIntoView(el, 'smooth');
+        // Verify alignment after entrance animations & layout settle
+        settleTimer = window.setTimeout(() => {
+          if (cancelled) return;
+          const settledEl = document.getElementById(targetId);
+          if (!settledEl) return;
+          const delta = Math.abs(settledEl.getBoundingClientRect().top - 88);
+          if (delta > 64) {
+            scrollElIntoView(settledEl, 'smooth');
+          }
+          scrollCancelRef.current = null;
+        }, 420);
+        return;
+      }
+      if (performance.now() < deadline) {
+        rafId = window.requestAnimationFrame(attempt);
+      } else {
+        scrollCancelRef.current = null;
+      }
+    };
+
+    rafId = window.requestAnimationFrame(attempt);
+    scrollCancelRef.current = () => {
+      cancelled = true;
+      window.cancelAnimationFrame(rafId);
+      if (settleTimer) window.clearTimeout(settleTimer);
+    };
+  }, []);
+
   // Listen to browser Back / Forward navigation
   useEffect(() => {
     const onPopState = () => {
       setPathname(window.location.pathname);
+      if (window.location.hash) {
+        scrollToTargetWithRetry(window.location.hash.slice(1));
+      }
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
-  }, []);
+  }, [scrollToTargetWithRetry]);
 
   const toggleDarkroom = useCallback(() => {
     setDarkroomMode((prev) => !prev);
@@ -139,6 +229,7 @@ export default function App() {
 
   const handleOpenLoupe = useCallback(
     (id: string) => {
+      setHasLoadedLoupe(true);
       setLoupeAssetId(id);
       if (shutterSoundOn) {
         playShutterClick('shutter');
@@ -200,39 +291,41 @@ export default function App() {
   useEffect(() => {
     return () => {
       if (logoTapTimerRef.current) window.clearTimeout(logoTapTimerRef.current);
+      if (scrollCancelRef.current) scrollCancelRef.current();
     };
   }, []);
 
-  const navigate = useCallback((target: string) => {
-    const [rawPath, rawHash] = target.split('#');
-    const nextPath = rawPath || '/';
-    const hash = rawHash ? `#${rawHash}` : '';
-    const fullUrl = `${nextPath}${hash}`;
+  const navigate = useCallback(
+    (target: string) => {
+      const [rawPath, rawHash] = target.split('#');
+      const nextPath = rawPath || '/';
+      const hash = rawHash ? `#${rawHash}` : '';
+      const fullUrl = `${nextPath}${hash}`;
 
-    const isSamePath = window.location.pathname === nextPath;
+      const isSamePath = window.location.pathname === nextPath;
 
-    if (!isSamePath) {
-      window.history.pushState({}, '', fullUrl);
-      setPathname(nextPath);
-    } else if (hash) {
-      window.history.replaceState({}, '', fullUrl);
-    }
+      if (!isSamePath) {
+        window.history.pushState({}, '', fullUrl);
+        setPathname(nextPath);
+      } else if (hash) {
+        window.history.replaceState({}, '', fullUrl);
+      }
 
-    if (hash) {
-      const targetId = hash.slice(1);
-      window.setTimeout(() => {
-        const el = document.getElementById(targetId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (hash) {
+        scrollToTargetWithRetry(hash.slice(1));
+      } else {
+        if (scrollCancelRef.current) {
+          scrollCancelRef.current();
+          scrollCancelRef.current = null;
         }
-      }, isSamePath ? 20 : 120);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      window.setTimeout(() => {
-        mainRef.current?.focus({ preventScroll: true });
-      }, 60);
-    }
-  }, []);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.setTimeout(() => {
+          mainRef.current?.focus({ preventScroll: true });
+        }, 60);
+      }
+    },
+    [scrollToTargetWithRetry],
+  );
 
   const handleSelectFrame = useCallback(
     (id: string, sourceNote: string) => {
@@ -293,12 +386,14 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen flex flex-col bg-[#FAFAF7] darkroom:bg-[#0D0909] text-[#141414] darkroom:text-[#F6E9E7] transition-colors duration-500">
+      <div className="relative min-h-screen flex flex-col bg-[#FAFAF7] dark:bg-[#09090B] darkroom:bg-[#0D0909] text-[#141414] dark:text-[#F4F4F5] darkroom:text-[#F6E9E7] transition-colors duration-500">
         <Navbar
           currentRoute={currentRoute.id}
           accentHex={selectedAsset.colors[0].hex}
           hasReservation={Boolean(reservation)}
           darkroomMode={darkroomMode}
+          isDarkTheme={isDarkTheme}
+          onToggleTheme={() => setAppearance(isDarkTheme ? 'light' : 'dark')}
           darkroomTapHint={darkroomTapHint}
           onBrandLogoTap={handleBrandLogoTap}
           onNavigate={navigate}
@@ -312,13 +407,11 @@ export default function App() {
               </div>
             }
           >
-            <AnimatePresence mode="wait">
             <motion.div
               key={currentRoute.id}
-              initial={{ opacity: 0, y: 10, scale: 0.996 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -6, scale: 0.998 }}
-              transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
               className="will-change-transform"
             >
               {currentRoute.id === 'home' && (
@@ -330,6 +423,7 @@ export default function App() {
                   activeScenarioId={activeScenarioId}
                   reservation={reservation}
                   darkroomMode={darkroomMode}
+                  isDarkTheme={isDarkTheme}
                   onScenarioChange={setActiveScenarioId}
                   onSelectFrame={handleSelectFrame}
                   onOpenLoupe={handleOpenLoupe}
@@ -392,14 +486,18 @@ export default function App() {
                 <NotFoundPage requestedPath={pathname} onNavigate={navigate} />
               )}
             </motion.div>
-          </AnimatePresence>
           </Suspense>
         </main>
 
-        <SiteFooter currentRoute={currentRoute.id} onNavigate={navigate} />
+        <SiteFooter
+          currentRoute={currentRoute.id}
+          appearance={appearance}
+          onChangeAppearance={setAppearance}
+          onNavigate={navigate}
+        />
 
         {/* Interactive Optical EXIF Loupe Lightbox (Double-click any photo or press I) */}
-        {loupeAssetId && (
+        {hasLoadedLoupe && (
           <Suspense fallback={null}>
             <ExifLoupeModal
               assets={INITIAL_ASSETS}
@@ -416,6 +514,15 @@ export default function App() {
             />
           </Suspense>
         )}
+
+        {/* Subtle Bottom Viewport Progressive Blur Feather */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-12 sm:h-14"
+        >
+          <div className="progressive-blur-layer progressive-blur-bottom-1" />
+          <div className="progressive-blur-layer progressive-blur-bottom-2" />
+        </div>
 
         {/* Quiet Floating Safelight Darkroom Indicator Pill (Only visible when secret darkroom is active) */}
         <AnimatePresence>

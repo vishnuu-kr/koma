@@ -1,28 +1,12 @@
-import { Suspense, lazy } from 'react';
 import { HeroSection } from '@/features/landing/HeroSection';
+import { IntelligenceSection } from '@/features/landing/IntelligenceSection';
+import { AutoIndexShowcase } from '@/features/landing/AutoIndexShowcase';
+import { NaturalSearchSplit } from '@/features/landing/NaturalSearchSplit';
+import { FeaturesBento } from '@/features/landing/FeaturesBento';
+import { CompareSection } from '@/features/landing/CompareSection';
+import { FaqAndFooter } from '@/features/landing/FaqAndFooter';
 import type { ScenarioId, VisualAsset } from '@/features/showcase/assets';
 import type { PlatformEdition, ReservationRecord } from '@/lib/validation';
-
-const IntelligenceSection = lazy(() =>
-  import('@/features/landing/IntelligenceSection').then((m) => ({
-    default: m.IntelligenceSection,
-  })),
-);
-const AutoIndexShowcase = lazy(() =>
-  import('@/features/landing/AutoIndexShowcase').then((m) => ({
-    default: m.AutoIndexShowcase,
-  })),
-);
-const NaturalSearchSplit = lazy(() =>
-  import('@/features/landing/NaturalSearchSplit').then((m) => ({
-    default: m.NaturalSearchSplit,
-  })),
-);
-const FaqAndFooter = lazy(() =>
-  import('@/features/landing/FaqAndFooter').then((m) => ({
-    default: m.FaqAndFooter,
-  })),
-);
 
 interface HomePageProps {
   assets: VisualAsset[];
@@ -32,6 +16,7 @@ interface HomePageProps {
   activeScenarioId: ScenarioId;
   reservation: ReservationRecord | null;
   darkroomMode: boolean;
+  isDarkTheme: boolean;
   onScenarioChange: (scenarioId: ScenarioId) => void;
   onSelectFrame: (id: string, sourceNote: string) => void;
   onOpenLoupe: (id: string) => void;
@@ -47,6 +32,7 @@ export function HomePage({
   activeScenarioId,
   reservation,
   darkroomMode,
+  isDarkTheme,
   onScenarioChange,
   onSelectFrame,
   onOpenLoupe,
@@ -64,44 +50,53 @@ export function HomePage({
         onOpenReserve={() => onNavigate('/reserve')}
       />
 
-      <Suspense fallback={null}>
-        <IntelligenceSection
-          assets={assets}
-          activeScenarioId={activeScenarioId}
-          onScenarioChange={onScenarioChange}
-          onSelectCover={(id, isManualDrag) =>
-            onSelectFrame(
-              id,
-              isManualDrag ? 'Dragged to Cover · 01' : 'Auto-sorted as Cover · 01',
-            )
-          }
-          onOpenLoupe={onOpenLoupe}
-        />
+      <IntelligenceSection
+        assets={assets}
+        activeScenarioId={activeScenarioId}
+        onScenarioChange={onScenarioChange}
+        onSelectCover={(id, isManualDrag) =>
+          onSelectFrame(
+            id,
+            isManualDrag ? 'Dragged to Cover · 01' : 'Auto-sorted as Cover · 01',
+          )
+        }
+        onOpenLoupe={onOpenLoupe}
+      />
 
-        <AutoIndexShowcase
-          assets={assets}
-          selectedAsset={selectedAsset}
-          onSelectFrame={(id) => onSelectFrame(id, 'Scored in Smart Culling')}
-          onOpenLoupe={onOpenLoupe}
-        />
+      <AutoIndexShowcase
+        assets={assets}
+        selectedAsset={selectedAsset}
+        onSelectFrame={(id) => onSelectFrame(id, 'Scored in Smart Culling')}
+        onOpenLoupe={onOpenLoupe}
+      />
 
-        <NaturalSearchSplit
-          assets={assets}
-          selectedAsset={selectedAsset}
-          onSelectFrame={(id, note) => onSelectFrame(id, note)}
-          onOpenLoupe={onOpenLoupe}
-        />
+      <NaturalSearchSplit
+        assets={assets}
+        selectedAsset={selectedAsset}
+        onSelectFrame={(id, note) => onSelectFrame(id, note)}
+        onOpenLoupe={onOpenLoupe}
+      />
 
-        <FaqAndFooter
-          selectedAsset={selectedAsset}
-          journeyNote={journeyNote}
-          activeScenarioId={activeScenarioId}
-          reservation={reservation}
-          darkroomMode={darkroomMode}
-          onReserve={onReserve}
-          onNavigate={onNavigate}
-        />
-      </Suspense>
+      <FeaturesBento
+        assets={assets}
+        selectedAsset={selectedAsset}
+        isDarkTheme={isDarkTheme}
+        darkroomMode={darkroomMode}
+        onSelectFrame={onSelectFrame}
+        onOpenLoupe={onOpenLoupe}
+      />
+
+      <CompareSection />
+
+      <FaqAndFooter
+        selectedAsset={selectedAsset}
+        journeyNote={journeyNote}
+        activeScenarioId={activeScenarioId}
+        reservation={reservation}
+        darkroomMode={darkroomMode}
+        onReserve={onReserve}
+        onNavigate={onNavigate}
+      />
     </>
   );
 }

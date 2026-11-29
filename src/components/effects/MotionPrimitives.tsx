@@ -36,8 +36,8 @@ export const EASE_EDITORIAL: [number, number, number, number] = [0.16, 1, 0.3, 1
 
 export const VIEWPORT_REVEAL = {
   once: true,
-  amount: 0.12 as const,
-  margin: '0px 0px -36px 0px',
+  amount: 'some' as const,
+  margin: '100px 0px 100px 0px',
 };
 
 export function createStaggerContainerVariants(
@@ -55,7 +55,7 @@ export function createStaggerContainerVariants(
   };
 }
 
-export function createStaggerItemVariants(y = 14, duration = 0.54): Variants {
+export function createStaggerItemVariants(y = 10, duration = 0.42): Variants {
   return {
     hidden: { opacity: 0, y },
     visible: {
@@ -211,17 +211,17 @@ export function MotionReveal({
   children,
   className = '',
   delay = 0,
-  y = 16,
+  y = 10,
   immediate = false,
 }: MotionRevealProps) {
   return (
     <motion.div
       className={`${className} will-change-transform`.trim()}
-      initial={{ opacity: 0, y }}
-      animate={immediate ? { opacity: 1, y: 0 } : undefined}
-      whileInView={!immediate ? { opacity: 1, y: 0 } : undefined}
+      initial={{ opacity: 0, y, filter: 'blur(4px)' }}
+      animate={immediate ? { opacity: 1, y: 0, filter: 'blur(0px)' } : undefined}
+      whileInView={!immediate ? { opacity: 1, y: 0, filter: 'blur(0px)' } : undefined}
       viewport={!immediate ? VIEWPORT_REVEAL : undefined}
-      transition={{ duration: 0.58, delay, ease: EASE_EDITORIAL }}
+      transition={{ duration: 0.44, delay, ease: EASE_EDITORIAL }}
     >
       {children}
     </motion.div>

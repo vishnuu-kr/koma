@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 @custom-variant darkroom (&:where([data-darkroom="true"], [data-darkroom="true"] *));
 
 @theme {
@@ -24,10 +25,126 @@
   background-size: 12px 12px;
 }
 
+.halftone-dots-mist {
+  background-image: radial-gradient(rgba(59, 84, 114, 0.22) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+html[data-theme="dark"] .halftone-dots-mist {
+  background-image: radial-gradient(rgba(147, 197, 253, 0.14) 1px, transparent 1px);
+}
+
+@keyframes scan-sweep {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(340%);
+    opacity: 0;
+  }
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Multi-stage optical progressive blur (top & bottom viewport feathers + photo scrims) */
+.progressive-blur-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.progressive-blur-top-1 {
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
+  mask-image: linear-gradient(to bottom, black 0%, black 75%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 75%, transparent 100%);
+}
+
+.progressive-blur-top-2 {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  mask-image: linear-gradient(to bottom, black 0%, black 52%, transparent 86%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 52%, transparent 86%);
+}
+
+.progressive-blur-top-3 {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  mask-image: linear-gradient(to bottom, black 0%, black 26%, transparent 64%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 26%, transparent 64%);
+}
+
+.progressive-blur-top-4 {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  mask-image: linear-gradient(to bottom, black 0%, transparent 40%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 40%);
+}
+
+.progressive-blur-bottom-1 {
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  mask-image: linear-gradient(to top, black 0%, black 60%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, black 0%, black 60%, transparent 100%);
+}
+
+.progressive-blur-bottom-2 {
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  mask-image: linear-gradient(to top, black 0%, black 28%, transparent 72%);
+  -webkit-mask-image: linear-gradient(to top, black 0%, black 28%, transparent 72%);
+}
+
+.progressive-scrim-blur {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  mask-image: linear-gradient(to top, black 0%, black 42%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, black 0%, black 42%, transparent 100%);
+}
+
 .specular-edge {
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 0 0 1px rgba(17, 18, 20, 0.05),
     0 20px 54px rgba(17, 18, 20, 0.06);
+}
+
+.premium-bevel {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 0 0 1px rgba(20, 20, 20, 0.06),
+    0 14px 36px rgba(17, 18, 20, 0.06);
+}
+
+/* Deep precision bevel & glow styling inspired by native dark UI */
+.dock-capsule {
+  background: rgba(22, 22, 26, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 
+    0 0 0 1px rgba(0, 0, 0, 0.65),
+    0 16px 36px -4px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+}
+
+html[data-theme="dark"] .specular-edge,
+html[data-theme="dark"] .premium-bevel {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(0, 0, 0, 0.8),
+    0 24px 60px -8px rgba(0, 0, 0, 0.7);
 }
 
 .no-scrollbar {
@@ -112,9 +229,15 @@
     color: #141414;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    scroll-padding-top: 96px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+
+  html[data-theme="dark"] {
+    background-color: #09090B;
+    color: #F4F4F5;
   }
 
   html[data-darkroom="true"] {

@@ -9,6 +9,18 @@
       content="Automatically understand, sort, and search your entire photo archive on-device using natural language, perceptual color, and visual similarity. $49 one-time Founding Edition."
     />
     <meta name="theme-color" content="#FAFAF7" />
+    <script>
+      (function () {
+        try {
+          var mode = window.localStorage.getItem('koma_appearance_v1');
+          var darkroom = window.sessionStorage.getItem('koma_safelight_darkroom_v1') === 'true';
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = !darkroom && (mode === 'dark' || (mode === 'system' && prefersDark));
+          document.documentElement.dataset.darkroom = darkroom ? 'true' : 'false';
+          document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/brand-mark.png" />
     <link rel="apple-touch-icon" href="/brand-mark.png" />
     <meta property="og:site_name" content="Koma" />
@@ -58,7 +70,7 @@
       />
     </noscript>
   </head>
-  <body class="bg-white text-[#111214] antialiased selection:bg-[#0071E3]/15 selection:text-[#111214]">
+  <body class="antialiased">
     <div id="root"></div>
     <script type="module" src="/src/app/main.tsx"></script>
   </body>

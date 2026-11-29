@@ -10,6 +10,7 @@ import {
   useTransform,
 } from 'motion/react';
 import {
+  ArrowRight,
   Check,
   Layers,
   ScanEye,
@@ -184,7 +185,7 @@ export function HeroSection({
         className={`relative mx-auto max-w-[1440px] overflow-hidden rounded-[26px] sm:rounded-[36px] ring-1 ring-inset pt-18 sm:pt-24 px-4 sm:px-10 pb-7 sm:pb-12 transition-colors duration-500 ${
           darkroomMode
             ? 'bg-gradient-to-b from-[#2B1012] via-[#1C0C0D] to-[#120A0A] ring-red-400/20 shadow-[0_24px_80px_rgba(0,0,0,0.55)]'
-            : 'bg-[linear-gradient(180deg,#58AEF0_0%,#7EC1F6_38%,#AED8FA_74%,#D8EDFE_100%)] ring-white/60 shadow-[0_24px_72px_rgba(32,96,156,0.14)]'
+            : 'bg-[linear-gradient(180deg,#58AEF0_0%,#7EC1F6_38%,#AED8FA_74%,#D8EDFE_100%)] dark:bg-none dark:bg-gradient-to-b dark:from-[#16181D] dark:via-[#111318] dark:to-[#0C0D10] ring-white/60 dark:ring-white/[0.08] shadow-[0_24px_72px_rgba(32,96,156,0.14)] dark:shadow-[0_24px_80px_rgba(0,0,0,0.65)]'
         }`}
       >
         {/* Even atmospheric horizon glow (no central circular hotspot behind headline text) */}
@@ -228,18 +229,35 @@ export function HeroSection({
           style={{ y: heroCopyY, opacity: heroCopyOpacity }}
           className="relative z-10 mx-auto max-w-[980px] text-center will-change-transform"
         >
+          <p
+            className={`mb-3 inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-mono text-[11px] font-semibold tracking-[0.04em] border backdrop-blur-md transition-colors ${
+              darkroomMode
+                ? 'bg-red-500/10 text-red-200 border-red-500/25'
+                : 'bg-white/75 dark:bg-white/[0.07] text-[#10283D] dark:text-zinc-200 border-white/85 dark:border-white/[0.12] shadow-[0_2px_10px_rgba(16,40,61,0.06)]'
+            }`}
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A] dark:bg-[#30D158] shadow-[0_0_6px_#30D158]" aria-hidden="true" />
+            <span>Local-First Photo Sorter · macOS, Windows, Linux &amp; Mobile</span>
+          </p>
+
           <h1
-            className={`font-[var(--font-display)] text-[clamp(1.75rem,4.35vw,4.15rem)] font-extrabold tracking-[-0.03em] leading-[1.08] sm:whitespace-nowrap transition-colors duration-500 ${
-              darkroomMode ? 'text-[#F8EAE8]' : 'text-[#0E1318]'
+            className={`font-[var(--font-display)] text-[clamp(1.85rem,4.45vw,4.25rem)] font-extrabold tracking-[-0.034em] leading-[1.06] sm:whitespace-nowrap transition-colors duration-500 ${
+              darkroomMode ? 'text-[#F8EAE8]' : 'text-[#0E1318] dark:text-white'
             }`}
           >
             <span className="block">Stop digging in folders.</span>
-            <span className="block">Koma finds any frame.</span>
+            <span
+              className={`block ${
+                darkroomMode ? 'text-[#D6A6A1]' : 'text-[#0E1318]/72 dark:text-zinc-400'
+              }`}
+            >
+              Koma finds any frame.
+            </span>
           </h1>
 
           <p
             className={`mx-auto mt-3 sm:mt-3.5 max-w-[600px] text-[14.5px] sm:text-[17px] leading-[1.52] font-normal transition-colors duration-500 ${
-              darkroomMode ? 'text-[#E3C6C3]/85' : 'text-[#10283D]/88'
+              darkroomMode ? 'text-[#E3C6C3]/85' : 'text-[#10283D]/88 dark:text-zinc-300'
             }`}
           >
             Point Koma at any folder or SD card. It stacks burst duplicates, promotes your sharpest shots, and indexes everything locally.
@@ -255,14 +273,14 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onOpenReserve}
-                className={`group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full px-6 sm:px-7 py-2.5 sm:py-3 text-[14px] sm:text-[14.5px] font-semibold active:scale-[0.98] transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full px-6 sm:px-7 py-2.5 sm:py-3 text-[14px] sm:text-[14.5px] font-semibold active:scale-[0.98] transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
                   darkroomMode
                     ? 'bg-[#EF4444] text-white shadow-[0_14px_34px_rgba(220,38,38,0.36)] hover:bg-[#DC2626]'
-                    : 'bg-[#111315] text-white shadow-[0_14px_34px_rgba(17,19,21,0.24),inset_0_1px_0_rgba(255,255,255,0.18)] hover:bg-[#1E2124] hover:shadow-[0_18px_40px_rgba(17,19,21,0.3)]'
+                    : 'bg-[#111315] dark:bg-[#F4F4F5] text-white dark:text-[#111315] shadow-[0_14px_34px_rgba(17,19,21,0.24),inset_0_1px_0_rgba(255,255,255,0.18)] hover:bg-[#1E2124] dark:hover:bg-white hover:shadow-[0_18px_40px_rgba(17,19,21,0.3)]'
                 }`}
               >
-                <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Join Early Access</span>
+                <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </button>
             </MagneticWrap>
             <MagneticWrap strength={0.1}>
@@ -271,24 +289,13 @@ export function HeroSection({
                 className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full backdrop-blur-md px-5.5 sm:px-6 py-2.5 sm:py-3 text-[14px] sm:text-[14.5px] font-semibold active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 ${
                   darkroomMode
                     ? 'bg-white/10 text-[#F8EAE8] border border-red-400/25 hover:bg-white/15'
-                    : 'bg-white/95 text-[#111315] border border-white shadow-[0_8px_22px_rgba(17,17,17,0.08)] hover:bg-white hover:shadow-[0_12px_28px_rgba(17,17,17,0.12)]'
+                    : 'bg-white/95 dark:bg-white/[0.08] text-[#111315] dark:text-[#F4F4F5] border border-white dark:border-white/[0.14] shadow-[0_8px_22px_rgba(17,17,17,0.08)] hover:bg-white dark:hover:bg-white/[0.14]'
                 }`}
               >
                 <span>Watch a full roll sort</span>
               </a>
             </MagneticWrap>
           </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.42, delay: 0.56, ease: EASE_EDITORIAL }}
-            className={`mt-3 text-[12.5px] font-medium transition-colors duration-500 ${
-              darkroomMode ? 'text-[#C9A4A0]/80' : 'text-[#122F48]/78'
-            }`}
-          >
-            In active production · macOS, Windows, Linux &amp; Mobile · 100% offline on your device
-          </motion.p>
         </motion.div>
 
         {/* Single Centered Command Centerpiece: Real Hardware Device Frame with scroll-linked zoom & pointer-responsive 3D hardware tilt */}
@@ -308,7 +315,7 @@ export function HeroSection({
             {/* Inner wrapper: rock-solid hardware presentation without cheap scroll-zoom */}
             <div className="relative md:aspect-[1318/797]">
               {/* Live Interactive Koma App Canvas positioned inside Device.webp screen cutout */}
-              <div className="relative z-10 md:absolute md:left-[9.8%] md:right-[9.8%] md:top-[2.8%] md:bottom-[11.0%] overflow-hidden rounded-[16px] md:rounded-[10px] border border-black/10 md:border-0 bg-gradient-to-br from-[#F7EFE8] via-[#F6F6F8] to-[#E6ECFA] shadow-xl md:shadow-none flex flex-col">
+              <div className="relative z-10 md:absolute md:left-[9.8%] md:right-[9.8%] md:top-[2.8%] md:bottom-[11.0%] overflow-hidden rounded-[16px] md:rounded-[10px] border border-black/10 dark:border-white/10 md:border-0 bg-gradient-to-br from-[#F7EFE8] via-[#F6F6F8] to-[#E6ECFA] dark:from-[#12141A] dark:via-[#14161D] dark:to-[#101218] shadow-xl md:shadow-none flex flex-col">
                 {/* Pointer-responsive subtle display glass sheen */}
                 <motion.div
                   aria-hidden="true"
@@ -316,22 +323,22 @@ export function HeroSection({
                   className="pointer-events-none absolute inset-0 z-20"
                 />
                 {/* Solid Crisp macOS Menu Bar with 280ms native progress sweep on sort change */}
-                <div className="relative flex items-center justify-between px-4 py-2.5 md:pt-4 md:pb-2 bg-[#FAF9F7] border-b border-black/[0.06] text-[11.5px] font-medium text-[#303030]">
+                <div className="relative flex items-center justify-between px-4 py-2.5 md:pt-5.5 md:pb-2 bg-[#FAF9F7] dark:bg-[#191C24] border-b border-black/[0.06] dark:border-white/[0.08] text-[11.5px] font-medium text-[#303030] dark:text-zinc-300">
                   <div className="flex items-center gap-3">
                     <div className="flex items-center gap-1.5" aria-hidden="true">
                       <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]" />
                       <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
                       <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F]" />
                     </div>
-                    <span className="inline-flex items-center gap-1.5 font-bold text-[#141414]">
+                    <span className="inline-flex items-center gap-1.5 font-bold text-[#141414] dark:text-[#F4F4F5]">
                       <BrandMark size="xs" />
                       <span>Koma</span>
                     </span>
-                    <span className="hidden sm:inline text-[#666666] truncate max-w-[260px]">
+                    <span className="hidden sm:inline text-[#666666] dark:text-zinc-400 truncate max-w-[260px]">
                       {lockedAsset ? `Selected · ${lockedAsset.title}` : 'Smart Photo Sorter'}
                     </span>
                   </div>
-                  <span className="font-mono text-[10.5px] sm:text-[11px] tabular-nums text-[#525252] truncate max-w-[165px] sm:max-w-none">
+                  <span className="font-mono text-[10.5px] sm:text-[11px] tabular-nums text-[#525252] dark:text-zinc-400 truncate max-w-[165px] sm:max-w-none">
                     {lockedAsset
                       ? `${lockedAsset.collection} · ${lockedAsset.colors[0].hex}`
                       : activeMode.metricText}
@@ -357,14 +364,14 @@ export function HeroSection({
                 {/* Live Sorter Stage */}
                 <div className="p-3 sm:p-5 flex-1 flex flex-col">
                   {/* Floating Sorter Status Bar + Tactile Sort-By Lens Switcher */}
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3 rounded-2xl bg-white/95 backdrop-blur-md border border-black/[0.06] px-3 sm:px-4 py-2 sm:py-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.04)]">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3 rounded-2xl bg-white/95 dark:bg-[#1C1F28]/95 backdrop-blur-md border border-black/[0.06] dark:border-white/[0.08] px-3 sm:px-4 py-2 sm:py-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
                     <div className="flex items-center gap-2.5 min-w-0 flex-1">
                       <span
                         aria-hidden="true"
                         className={`inline-flex h-6 w-6 items-center justify-center rounded-full shrink-0 transition-colors ${
                           isRawMode
-                            ? 'bg-[#F0EFEA] text-[#525252]'
-                            : 'bg-[#141414] text-white'
+                            ? 'bg-[#F0EFEA] dark:bg-white/10 text-[#525252] dark:text-zinc-300'
+                            : 'bg-[#141414] dark:bg-[#F4F4F5] text-white dark:text-[#141414]'
                         }`}
                       >
                         {isRawMode ? (
@@ -383,7 +390,7 @@ export function HeroSection({
                           initial={{ opacity: 0, y: 6 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
-                          className="block truncate text-[13px] sm:text-[13.5px] font-semibold text-[#141414] leading-5"
+                          className="block truncate text-[12.5px] sm:text-[13px] font-semibold text-[#141414] dark:text-[#F4F4F5] leading-5"
                         >
                           {statusLine}
                         </motion.span>
@@ -395,7 +402,7 @@ export function HeroSection({
                       <div
                         role="tablist"
                         aria-label="Live photo sorting modes"
-                        className="flex items-center gap-0.5 sm:gap-1 rounded-full bg-[#F3F3EF] p-0.5 sm:p-1 shrink-0"
+                        className="flex items-center gap-0.5 sm:gap-1 rounded-full bg-[#F3F3EF] dark:bg-[#13151B] p-0.5 sm:p-1 shrink-0"
                       >
                         {SORT_MODES.filter((m) => m.id !== 'raw').map((mode) => {
                           const isActive = mode.id === sortModeId;
@@ -407,14 +414,16 @@ export function HeroSection({
                               type="button"
                               onClick={() => handlePickMode(mode.id)}
                               className={`relative rounded-full px-2 sm:px-3 py-1 text-[10.5px] sm:text-[11.5px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                                isActive ? 'text-white' : 'text-[#525252] hover:text-[#141414]'
+                                isActive
+                                  ? 'text-white dark:text-[#141414]'
+                                  : 'text-[#525252] dark:text-zinc-400 hover:text-[#141414] dark:hover:text-white'
                               }`}
                             >
                               {isActive && (
                                 <motion.span
                                   layoutId="hero-sorter-pill"
                                   transition={SPRING_TACTILE}
-                                  className="absolute inset-0 rounded-full bg-[#141414]"
+                                  className="absolute inset-0 rounded-full bg-[#141414] dark:bg-[#F4F4F5]"
                                 />
                               )}
                               <span className="relative z-10">{mode.label}</span>
@@ -429,8 +438,8 @@ export function HeroSection({
                         onClick={() => handlePickMode(isRawMode ? 'picks' : 'raw')}
                         className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-semibold border transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                           isRawMode
-                            ? 'bg-[#141414] text-white border-[#141414]'
-                            : 'bg-white text-[#525252] border-black/[0.1] hover:border-black/25 hover:text-[#141414]'
+                            ? 'bg-[#141414] dark:bg-[#F4F4F5] text-white dark:text-[#141414] border-[#141414] dark:border-[#F4F4F5]'
+                            : 'bg-white dark:bg-[#232732] text-[#525252] dark:text-zinc-300 border-black/[0.1] dark:border-white/[0.1] hover:border-black/25 dark:hover:border-white/25 hover:text-[#141414] dark:hover:text-white'
                         }`}
                       >
                         <Layers className="h-3.5 w-3.5" aria-hidden="true" />
@@ -448,8 +457,7 @@ export function HeroSection({
                       const isJourneyActive = asset.id === selectedFrameId && Boolean(lockedAsset);
                       const badgeLabel = activeMode.albumLabels[asset.id] ?? asset.collection;
                       const rawTilt = RAW_TILTS[idx % RAW_TILTS.length];
-                      const frameSrc =
-                        isRawMode && asset.burstNearMissSrc ? asset.burstNearMissSrc : asset.src;
+                      const frameSrc = asset.src;
 
                       return (
                         <motion.div
@@ -461,10 +469,10 @@ export function HeroSection({
                             opacity: isRawMode ? 0.9 : isPromoted ? 1 : 0.86,
                           }}
                           transition={SPRING_LIQUID}
-                          className={`group relative overflow-hidden rounded-[14px] bg-[#ECECE6] aspect-[4/3] will-change-transform ${
+                          className={`group relative overflow-hidden rounded-[14px] bg-[#ECECE6] dark:bg-[#1B1E26] aspect-[4/3] will-change-transform ${
                             isPromoted && !isRawMode
-                              ? 'ring-2 ring-[#141414] shadow-[0_14px_30px_rgba(17,17,17,0.15)] z-10'
-                              : 'ring-1 ring-black/[0.1] hover:ring-black/30'
+                              ? 'ring-2 ring-[#141414] dark:ring-white/85 shadow-[0_14px_30px_rgba(17,17,17,0.15)] z-10'
+                              : 'ring-1 ring-black/[0.1] dark:ring-white/[0.1] hover:ring-black/30 dark:hover:ring-white/30'
                           }`}
                         >
                           <button
@@ -521,9 +529,13 @@ export function HeroSection({
                               </span>
                             </div>
 
-                            {/* Bottom Measured Scrim */}
-                            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/82 via-black/38 to-transparent px-2.5 pb-2 pt-7 text-white">
-                              <div className="flex items-center justify-between gap-1.5">
+                            {/* Bottom Measured Scrim with Progressive Optical Blur */}
+                            <div className="pointer-events-none absolute inset-x-0 bottom-0 px-2.5 pb-2 pt-8 text-white">
+                              <div
+                                aria-hidden="true"
+                                className="progressive-blur-layer progressive-scrim-blur bg-gradient-to-t from-black/80 via-black/35 to-transparent"
+                              />
+                              <div className="relative z-10 flex items-center justify-between gap-1.5">
                                 <span
                                   className={`truncate ${
                                     isRawMode
@@ -566,7 +578,7 @@ export function HeroSection({
                   </div>
 
                   {/* Quiet sorter outcome summary below grid */}
-                  <div className="mt-3.5 flex items-center justify-between gap-4 text-[12px] text-[#525252] px-1">
+                  <div className="mt-3.5 flex items-center justify-between gap-4 text-[12px] text-[#525252] dark:text-zinc-400 px-1">
                     <AnimatePresence mode="wait">
                       <motion.span
                         key={footerNote}
@@ -579,7 +591,7 @@ export function HeroSection({
                         {lockedAsset && (
                           <span
                             aria-hidden="true"
-                            className="h-2.5 w-2.5 rounded-full shrink-0 ring-1 ring-black/15"
+                            className="h-2.5 w-2.5 rounded-full shrink-0 ring-1 ring-black/15 dark:ring-white/25"
                             style={{ backgroundColor: lockedAsset.colors[0].hex }}
                           />
                         )}
@@ -589,7 +601,7 @@ export function HeroSection({
                     <button
                       type="button"
                       onClick={() => handlePickMode(isRawMode ? 'picks' : 'raw')}
-                      className="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#141414] hover:opacity-70 transition-opacity shrink-0 cursor-pointer"
+                      className="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#141414] dark:text-[#F4F4F5] hover:opacity-70 transition-opacity shrink-0 cursor-pointer"
                     >
                       {isRawMode ? 'Auto-sort roll →' : 'See raw bursts before Koma'}
                     </button>
@@ -614,7 +626,7 @@ export function HeroSection({
           {/* Quiet Native Format Readiness Strip — Replaces noisy scrolling marquee */}
           <p
             className={`mt-6 text-center font-mono text-[11.5px] tracking-[0.01em] transition-colors duration-500 ${
-              darkroomMode ? 'text-[#D6B0AC]/70' : 'text-[#12324D]/70'
+              darkroomMode ? 'text-[#D6B0AC]/70' : 'text-[#12324D]/70 dark:text-zinc-400'
             }`}
           >
             RAW · HEIC · DNG · ProRAW · Originals stay untouched on your drive

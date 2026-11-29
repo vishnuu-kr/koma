@@ -4,7 +4,6 @@ import { Check, GripVertical, Layers, RotateCcw, Sparkles } from 'lucide-react';
 import type { ScenarioId, VisualAsset } from '@/features/showcase/assets';
 import {
   EASE_EDITORIAL,
-  KineticHeadline,
   SPRING_TACTILE,
   StaggerContainer,
   StaggerItem,
@@ -47,9 +46,9 @@ const SCENARIOS: SortScenario[] = [
   {
     id: 'trip',
     label: 'Trip → Instagram',
-    shortCount: '842 raw',
+    shortCount: '842 RAW',
     previewIds: ['koma-09', 'koma-13'],
-    dumpLabel: 'Field & Street Roll · 842 raw photos',
+    dumpLabel: 'Field & Street Roll · 842 RAW photos',
     dumpSubtext: 'Shaky walking bursts, dark shots, and unorganized camera-roll frames mixed together',
     igHandle: '@koma.journal',
     igCaption: 'Street portraits, steel geometry & meadow light · 4 slides',
@@ -74,8 +73,8 @@ const SCENARIOS: SortScenario[] = [
   },
   {
     id: 'event',
-    label: 'Function → Highlights',
-    shortCount: '1,420 raw',
+    label: 'Wedding → Highlights',
+    shortCount: '1,420 RAW',
     previewIds: ['koma-15', 'koma-10'],
     dumpLabel: 'Tuscan Courtyard Wedding · 1,420 photos',
     dumpSubtext: 'Two cameras, first dance fairy lights, toasts, and 7× shutter bursts',
@@ -174,6 +173,7 @@ export function SortingTheater({
   const [hasStartedOnce, setHasStartedOnce] = useState(false);
   const [isHorizontalAxis, setIsHorizontalAxis] = useState(true);
   const [exportedJustNow, setExportedJustNow] = useState(false);
+  const [cutFormat, setCutFormat] = useState<'4:5' | '1:1' | '3:2'>('4:5');
   const exportTimerRef = useRef<number | null>(null);
   const [carouselOrders, setCarouselOrders] = useState<Record<ScenarioId, string[]>>(() => ({
     trip: SCENARIOS[0].carouselIds,
@@ -197,6 +197,12 @@ export function SortingTheater({
     sync();
     mq.addEventListener('change', sync);
     return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (exportTimerRef.current) window.clearTimeout(exportTimerRef.current);
+    };
   }, []);
 
   const clearTimers = () => {
@@ -290,7 +296,7 @@ export function SortingTheater({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT_REVEAL}
       transition={{ duration: 0.62, ease: EASE_EDITORIAL }}
-      className="scroll-mt-24 relative mt-6 overflow-hidden rounded-[28px] sm:rounded-[36px] bg-gradient-to-br from-[#E6F0FA] via-[#EFF5FC] to-[#E2ECF8] darkroom:from-[#211012] darkroom:via-[#180C0D] darkroom:to-[#130A0B] ring-1 ring-inset ring-white/75 darkroom:ring-red-400/20 shadow-[0_24px_70px_rgba(24,54,96,0.09)] darkroom:shadow-[0_24px_70px_rgba(0,0,0,0.5)] p-4 sm:p-8 transition-colors duration-500"
+      className="scroll-mt-24 relative mt-6 overflow-hidden rounded-[28px] sm:rounded-[36px] bg-gradient-to-br from-[#E6F0FA] via-[#EFF5FC] to-[#E2ECF8] dark:from-[#14161B] dark:via-[#111317] dark:to-[#0E0F13] darkroom:from-[#211012] darkroom:via-[#180C0D] darkroom:to-[#130A0B] ring-1 ring-inset ring-white/75 dark:ring-white/[0.08] darkroom:ring-red-400/20 shadow-[0_24px_70px_rgba(24,54,96,0.09)] dark:shadow-[0_24px_70px_rgba(0,0,0,0.55)] darkroom:shadow-[0_24px_70px_rgba(0,0,0,0.5)] p-4 sm:p-8 transition-colors duration-500"
     >
       {/* Halftone dot edge */}
       <div
@@ -303,17 +309,18 @@ export function SortingTheater({
         <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6">
           <div className="max-w-[520px]">
             <StaggerItem y={14}>
-              <p className="text-[13px] font-medium tracking-[-0.01em] text-[#3B5472] darkroom:text-red-300/80">
+              <p className="text-[13px] font-medium tracking-[-0.01em] text-[#3B5472] dark:text-zinc-400 darkroom:text-red-300/80">
                 Interactive Sorting Theater
               </p>
             </StaggerItem>
-            <KineticHeadline
-              as="h3"
-              lines={['Choose a real shoot.', 'Watch the cut assemble.']}
-              className="mt-2 text-[clamp(1.75rem,3.1vw,2.55rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-balance text-[#141414] darkroom:text-[#F8EAE8]"
-            />
+            <h3 className="mt-2 text-[clamp(1.75rem,3.1vw,2.55rem)] font-extrabold tracking-[-0.04em] leading-[1.06] text-balance text-[#141414] dark:text-white darkroom:text-[#F8EAE8]">
+              <span className="block">Choose a real shoot.</span>
+              <span className="block text-[#5A718C] dark:text-zinc-400 darkroom:text-[#C49692]">
+                Watch the cut assemble.
+              </span>
+            </h3>
             <StaggerItem y={18}>
-              <p className="mt-2 text-[14.5px] leading-[1.58] text-[#2F435C] darkroom:text-[#D9B6B3]">
+              <p className="mt-2 text-[14.5px] leading-[1.58] text-[#2F435C] dark:text-zinc-400 darkroom:text-[#D9B6B3]">
                 Switch between a Kyoto trip, a wedding weekend, or a campaign card—every frame flies straight into its sharpest place.
               </p>
             </StaggerItem>
@@ -324,7 +331,7 @@ export function SortingTheater({
             <div
               role="tablist"
               aria-label="Sorting use-case scenarios"
-              className="flex sm:inline-flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap rounded-[22px] bg-white/88 darkroom:bg-[#1A0D0E]/90 backdrop-blur-md p-1.5 shadow-[0_12px_30px_rgba(24,54,96,0.09)] darkroom:shadow-[0_12px_30px_rgba(0,0,0,0.45)] ring-1 ring-white/90 darkroom:ring-red-500/20 max-w-full"
+              className="flex sm:inline-flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap rounded-[22px] bg-white/88 dark:bg-[#19191E] darkroom:bg-[#1A0D0E]/90 backdrop-blur-md p-1.5 shadow-[0_12px_30px_rgba(24,54,96,0.09)] dark:shadow-[0_12px_30px_rgba(0,0,0,0.45)] darkroom:shadow-[0_12px_30px_rgba(0,0,0,0.45)] ring-1 ring-white/90 dark:ring-white/[0.09] darkroom:ring-red-500/20 max-w-full"
             >
               {SCENARIOS.map((item) => {
                 const active = item.id === scenarioId;
@@ -336,17 +343,17 @@ export function SortingTheater({
                     aria-selected={active}
                     type="button"
                     onClick={() => handleSelectScenario(item.id)}
-                    className={`relative flex items-center gap-2 sm:gap-2.5 rounded-[16px] pl-1.5 pr-3 sm:pr-3.5 py-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] darkroom:focus-visible:ring-red-400 ${
+                    className={`relative flex items-center gap-2 sm:gap-2.5 rounded-[16px] pl-1.5 pr-3 sm:pr-3.5 py-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] dark:focus-visible:ring-white darkroom:focus-visible:ring-red-400 ${
                       active
-                        ? 'text-white'
-                        : 'text-[#3B5472] darkroom:text-red-200/75 hover:text-[#141414] darkroom:hover:text-white'
+                        ? 'text-white dark:text-[#141414]'
+                        : 'text-[#3B5472] dark:text-zinc-300 darkroom:text-red-200/75 hover:text-[#141414] dark:hover:text-white darkroom:hover:text-white'
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="sort-scenario-pill"
                         transition={SPRING_TACTILE}
-                        className="absolute inset-0 rounded-[16px] bg-[#141414] darkroom:bg-red-500 shadow-[0_6px_16px_rgba(20,20,20,0.2)]"
+                        className="absolute inset-0 rounded-[16px] bg-[#141414] dark:bg-white darkroom:bg-red-500 shadow-[0_6px_16px_rgba(20,20,20,0.2)]"
                       />
                     )}
                     {thumb && (
@@ -363,7 +370,7 @@ export function SortingTheater({
                       <span className="block text-[12.5px] font-semibold">{item.label}</span>
                       <span
                         className={`block font-mono text-[10px] tabular-nums ${
-                          active ? 'text-white/75' : 'text-[#5A718C] darkroom:text-red-300/65'
+                          active ? 'text-white/75 dark:text-[#525252]' : 'text-[#5A718C] dark:text-zinc-400 darkroom:text-red-300/65'
                         }`}
                       >
                         {item.shortCount}
@@ -379,12 +386,12 @@ export function SortingTheater({
         {/* Main Animated Choreography Canvas — InView observer anchored directly here */}
         <div
           ref={stageCanvasRef}
-          className="mt-6 rounded-[26px] bg-white/95 darkroom:bg-[#140A0B] backdrop-blur-md p-4 sm:p-6 shadow-[0_18px_48px_rgba(20,46,84,0.09)] darkroom:shadow-[0_18px_48px_rgba(0,0,0,0.5)] ring-1 ring-white/95 darkroom:ring-red-500/20 overflow-hidden transition-colors duration-500"
+          className="mt-6 rounded-[26px] bg-white/95 dark:bg-[#121216] darkroom:bg-[#140A0B] backdrop-blur-md p-4 sm:p-6 shadow-[0_18px_48px_rgba(20,46,84,0.09)] dark:shadow-[0_18px_48px_rgba(0,0,0,0.5)] darkroom:shadow-[0_18px_48px_rgba(0,0,0,0.5)] ring-1 ring-white/95 dark:ring-white/[0.09] darkroom:ring-red-500/20 overflow-hidden transition-colors duration-500"
         >
           {/* Top Interactive Playback & Phase Control Strip */}
-          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-3 pb-4 border-b border-black/[0.06] darkroom:border-red-500/15">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5 sm:gap-3 pb-4 border-b border-black/[0.06] dark:border-white/[0.08] darkroom:border-red-500/15">
             <div
-              className="flex sm:inline-flex items-center gap-1 overflow-x-auto no-scrollbar rounded-full bg-[#EFF3F8] darkroom:bg-[#231214] p-1 max-w-full"
+              className="flex sm:inline-flex items-center gap-1 overflow-x-auto no-scrollbar rounded-full bg-[#EFF3F8] dark:bg-[#19191E] darkroom:bg-[#231214] p-1 max-w-full"
               role="group"
               aria-label="Sorting animation stage"
             >
@@ -404,8 +411,8 @@ export function SortingTheater({
                     onClick={() => handleStageClick(phase.id)}
                     className={`relative inline-flex items-center gap-1 sm:gap-1.5 rounded-full px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-[12px] font-semibold cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-200 ${
                       active
-                        ? 'bg-[#141414] darkroom:bg-red-500 text-white shadow-xs'
-                        : 'text-[#525252] darkroom:text-red-200/75 hover:text-[#141414] darkroom:hover:text-white'
+                        ? 'bg-[#141414] dark:bg-white darkroom:bg-red-500 text-white dark:text-[#141414] shadow-xs'
+                        : 'text-[#525252] dark:text-zinc-400 darkroom:text-red-200/75 hover:text-[#141414] dark:hover:text-white darkroom:hover:text-white'
                     }`}
                   >
                     <span className="relative z-10 font-mono text-[10.5px] opacity-75">
@@ -418,13 +425,13 @@ export function SortingTheater({
             </div>
 
             <div className="flex items-center justify-between sm:justify-end gap-3">
-              <span className="font-mono text-[11px] sm:text-[12px] font-medium text-[#3B5472] darkroom:text-red-300/80 tabular-nums">
+              <span className="font-mono text-[11px] sm:text-[12px] font-medium text-[#3B5472] dark:text-zinc-400 darkroom:text-red-300/80 tabular-nums">
                 {scenario.timeSaved}
               </span>
               <button
                 type="button"
                 onClick={handleReplay}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF3F8] darkroom:bg-[#251315] px-3.5 py-1.5 text-[12px] font-semibold text-[#141414] darkroom:text-[#F8EAE8] hover:bg-[#E2EBF6] darkroom:hover:bg-[#32191C] active:scale-[0.97] transition-all cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#EFF3F8] dark:bg-[#1E1E24] darkroom:bg-[#251315] px-3.5 py-1.5 text-[12px] font-semibold text-[#141414] dark:text-white darkroom:text-[#F8EAE8] hover:bg-[#E2EBF6] dark:hover:bg-[#27272E] darkroom:hover:bg-[#32191C] active:scale-[0.97] transition-all cursor-pointer whitespace-nowrap"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Replay sort</span>
@@ -438,10 +445,10 @@ export function SortingTheater({
               <div className="relative flex flex-col items-center justify-center py-3 min-h-[290px] sm:min-h-[400px]">
                 {/* Context Caption above pile */}
                 <div className="text-center mb-4">
-                  <p className="text-[14.5px] font-bold text-[#141414] darkroom:text-[#F8EAE8]">
+                  <p className="text-[14.5px] font-bold text-[#141414] dark:text-white darkroom:text-[#F8EAE8]">
                     {scenario.dumpLabel}
                   </p>
-                  <p className="text-[12.5px] text-[#5C6673] darkroom:text-[#D1B2AF]">
+                  <p className="text-[12.5px] text-[#5C6673] dark:text-zinc-400 darkroom:text-[#D1B2AF]">
                     {stage === 'scanning'
                       ? 'Scoring sharpness, extracting color palettes, and grouping visual stories…'
                       : scenario.dumpSubtext}
@@ -563,14 +570,14 @@ export function SortingTheater({
               /* ACT 3: Perfectly Sorted Destinations — Scenario-authentic photos glide straight here via layoutId */
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
                 {/* Left 8 Cols: Interactive Reorderable Curated Sequence Filmstrip */}
-                <div className="lg:col-span-8 rounded-[22px] bg-[#F7F9FC] darkroom:bg-[#1C0E10] border border-black/[0.07] darkroom:border-red-500/20 p-4 sm:p-5 flex flex-col justify-between transition-colors">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-black/[0.06] darkroom:border-red-500/15">
+                <div className="lg:col-span-8 rounded-[22px] bg-[#F7F9FC] dark:bg-[#17171C] darkroom:bg-[#1C0E10] border border-black/[0.07] dark:border-white/[0.08] darkroom:border-red-500/20 p-4 sm:p-5 flex flex-col justify-between transition-colors">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-black/[0.06] dark:border-white/[0.08] darkroom:border-red-500/15">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#141414] darkroom:bg-red-500 text-white shrink-0">
+                        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#141414] dark:bg-white darkroom:bg-red-500 text-white dark:text-[#141414] shrink-0">
                           <Check className="h-3 w-3" aria-hidden="true" />
                         </span>
-                        <h4 className="text-[15px] font-bold tracking-[-0.02em] text-[#141414] darkroom:text-[#F8EAE8]">
+                        <h4 className="text-[15px] font-bold tracking-[-0.02em] text-[#141414] dark:text-white darkroom:text-[#F8EAE8]">
                           {scenarioId === 'trip'
                             ? 'Ready for Instagram Carousel'
                             : scenarioId === 'event'
@@ -578,46 +585,69 @@ export function SortingTheater({
                               : 'Client Campaign Selects'}
                         </h4>
                       </div>
-                      <p className="mt-0.5 text-[12px] text-[#5C6673] darkroom:text-[#D1B2AF]">
+                      <p className="mt-0.5 text-[12px] text-[#5C6673] dark:text-zinc-400 darkroom:text-[#D1B2AF]">
                         {scenario.igHandle} · {scenario.igCaption}
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-3 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0">
+                      {/* Live Cut Ratio Switcher */}
+                      <div
+                        role="group"
+                        aria-label="Sequence crop ratio"
+                        className="inline-flex items-center gap-0.5 rounded-full bg-black/[0.05] dark:bg-white/[0.07] p-0.5 font-mono text-[10.5px]"
+                      >
+                        {(['4:5', '1:1', '3:2'] as const).map((ratio) => (
+                          <button
+                            key={ratio}
+                            type="button"
+                            onClick={() => setCutFormat(ratio)}
+                            aria-pressed={cutFormat === ratio}
+                            className={`rounded-full px-2.5 py-0.5 font-semibold transition-colors cursor-pointer ${
+                              cutFormat === ratio
+                                ? 'bg-[#141414] dark:bg-[#F4F4F5] text-white dark:text-[#141414] shadow-xs'
+                                : 'text-[#5C6673] dark:text-zinc-400 hover:text-[#141414] dark:hover:text-white'
+                            }`}
+                          >
+                            {ratio}
+                          </button>
+                        ))}
+                      </div>
                       {isCustomOrder ? (
                         <button
                           type="button"
                           onClick={handleResetOrder}
-                          className="inline-flex items-center gap-1 rounded-full bg-[#141414] darkroom:bg-red-500 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#262626] darkroom:hover:bg-red-400 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-full bg-[#141414] dark:bg-white darkroom:bg-red-500 px-2.5 py-1 text-[11px] font-semibold text-white dark:text-[#141414] hover:bg-[#262626] darkroom:hover:bg-red-400 transition-colors cursor-pointer"
                         >
                           <RotateCcw className="h-3 w-3" aria-hidden="true" />
                           <span>Reset AI order</span>
                         </button>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#3B5472] darkroom:text-red-300/80">
+                        <span className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#3B5472] dark:text-zinc-400 darkroom:text-red-300/80">
                           <GripVertical className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Drag to reorder</span>
                         </span>
                       )}
-                      <span className="font-mono text-[11.5px] font-semibold text-[#141414] darkroom:text-[#F8EAE8] tabular-nums">
+                      <span className="font-mono text-[11.5px] font-semibold text-[#141414] dark:text-white darkroom:text-[#F8EAE8] tabular-nums">
                         98% harmony
                       </span>
                     </div>
                   </div>
 
                   {/* Framer Motion Reorderable 4-Slide Curated Sequence */}
-                  <Reorder.Group
-                    as="ul"
-                    axis={isHorizontalAxis ? 'x' : 'y'}
-                    values={orderedCarouselIds}
-                    onReorder={handleReorderCarousel}
-                    aria-label="Reorderable curated photo sequence"
-                    className={
-                      isHorizontalAxis
-                        ? 'mt-4 flex items-stretch gap-3 list-none p-0 m-0'
-                        : 'mt-4 flex flex-col gap-2.5 list-none p-0 m-0'
-                    }
-                  >
+                  <div className="mt-4 rounded-2xl bg-[#EEF2F7] dark:bg-[#090A0D] darkroom:bg-[#110709] border border-black/[0.06] dark:border-white/[0.07] p-2.5 sm:p-3 shadow-[inset_0_1px_4px_rgba(0,0,0,0.04)] dark:shadow-[inset_0_2px_8px_rgba(0,0,0,0.5)]">
+                    <Reorder.Group
+                      as="ul"
+                      axis={isHorizontalAxis ? 'x' : 'y'}
+                      values={orderedCarouselIds}
+                      onReorder={handleReorderCarousel}
+                      aria-label="Reorderable curated photo sequence"
+                      className={
+                        isHorizontalAxis
+                          ? 'flex items-stretch gap-2.5 sm:gap-3 list-none p-0 m-0'
+                          : 'flex flex-col gap-2.5 list-none p-0 m-0'
+                      }
+                    >
                     {orderedCarouselIds.map((id, idx) => {
                       const asset = assetById.get(id);
                       if (!asset) return null;
@@ -657,7 +687,13 @@ export function SortingTheater({
                               initial={{ opacity: 0, scale: 0.96, y: 8 }}
                               animate={{ opacity: 1, scale: 1, y: 0 }}
                               transition={{ duration: 0.28, delay: idx * 0.04, ease: EASE_EDITORIAL }}
-                              className="relative overflow-hidden rounded-[16px] bg-[#ECECE6] darkroom:bg-[#1A0D0E] aspect-[4/5] shadow-[0_12px_28px_rgba(17,17,17,0.11)] ring-1 ring-black/[0.07] darkroom:ring-red-500/20 group-hover:ring-black/25 darkroom:group-hover:ring-red-400/50 transition-shadow"
+                              className={`relative overflow-hidden rounded-[16px] bg-[#ECECE6] dark:bg-[#19191E] darkroom:bg-[#1A0D0E] shadow-[0_12px_28px_rgba(17,17,17,0.11)] ring-1 ring-black/[0.07] dark:ring-white/[0.09] darkroom:ring-red-500/20 group-hover:ring-black/25 dark:group-hover:ring-white/30 darkroom:group-hover:ring-red-400/50 transition-all ${
+                                cutFormat === '4:5'
+                                  ? 'aspect-[4/5]'
+                                  : cutFormat === '1:1'
+                                    ? 'aspect-square'
+                                    : 'aspect-[3/2]'
+                              }`}
                             >
                               <ProgressiveImage loading="lazy" decoding="async"
                                 src={asset.src}
@@ -687,12 +723,12 @@ export function SortingTheater({
                               </div>
 
                               {/* Editorial Caption + Extracted Palette */}
-                              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-3 pt-10 text-white">
-                                <p className="text-[12px] font-semibold leading-snug truncate">
+                              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/88 via-black/45 to-transparent p-3 pt-10 text-white">
+                                <p className="text-[11.5px] font-semibold leading-snug line-clamp-2">
                                   {asset.title}
                                 </p>
-                                <div className="mt-1.5 flex items-center justify-between gap-2">
-                                  <span className="text-[10.5px] text-white/75 truncate">
+                                <div className="mt-1 flex items-center justify-between gap-2">
+                                  <span className="text-[10px] text-white/75 truncate">
                                     {asset.lighting}
                                   </span>
                                   <span className="flex items-center gap-1 shrink-0" aria-hidden="true">
@@ -743,7 +779,8 @@ export function SortingTheater({
                         </Reorder.Item>
                       );
                     })}
-                  </Reorder.Group>
+                    </Reorder.Group>
+                  </div>
 
                   {/* Subtle Sequence Status Footer + One-Click Tactile Export Feedback */}
                   <div className="mt-4 pt-3 border-t border-black/[0.06] darkroom:border-red-500/15 flex flex-wrap items-center justify-between gap-2.5 text-[11.5px] text-[#5C6673] darkroom:text-[#D1B2AF]">
@@ -795,10 +832,10 @@ export function SortingTheater({
                         {exportedJustNow ? (
                           <>
                             <Check className="h-3 w-3" aria-hidden="true" />
-                            <span>4:5 cut ready to share</span>
+                            <span>{cutFormat} cut ready to share</span>
                           </>
                         ) : (
-                          <span>Preview 4:5 export</span>
+                          <span>Preview {cutFormat} export</span>
                         )}
                       </button>
                     </div>
@@ -808,26 +845,26 @@ export function SortingTheater({
                 {/* Right 4 Cols: Smart Albums + Auto-Culled Duplicates */}
                 <div className="lg:col-span-4 flex flex-col justify-between gap-3.5">
                   {/* Auto-Organized Smart Albums */}
-                  <div className="rounded-[22px] bg-[#F7F9FC] darkroom:bg-[#1C0E10] border border-black/[0.07] darkroom:border-red-500/20 p-4 flex-1 transition-colors">
-                    <p className="text-[12px] font-semibold tracking-[-0.01em] text-[#5C6673] darkroom:text-red-300/75">
+                  <div className="rounded-[22px] bg-[#F7F9FC] dark:bg-[#17171C] darkroom:bg-[#1C0E10] border border-black/[0.07] dark:border-white/[0.08] darkroom:border-red-500/20 p-4 flex-1 transition-colors">
+                    <p className="text-[12px] font-semibold tracking-[-0.01em] text-[#5C6673] dark:text-zinc-400 darkroom:text-red-300/75">
                       Auto-Sorted Albums
                     </p>
                     <div className="mt-2.5 space-y-2.5">
                       {scenario.albumGroups.map((group) => (
                         <div
                           key={group.name}
-                          className="rounded-[15px] bg-white darkroom:bg-[#241315] p-3 border border-black/[0.06] darkroom:border-red-500/20 shadow-[0_6px_18px_rgba(17,17,17,0.04)]"
+                          className="rounded-[15px] bg-white dark:bg-[#1F1F26] darkroom:bg-[#241315] p-3 border border-black/[0.06] dark:border-white/[0.08] darkroom:border-red-500/20 shadow-[0_6px_18px_rgba(17,17,17,0.04)]"
                         >
                           <div className="flex items-baseline justify-between gap-2 mb-2">
                             <div>
-                              <p className="text-[13.5px] font-bold text-[#141414] darkroom:text-[#F8EAE8]">
+                              <p className="text-[13.5px] font-bold text-[#141414] dark:text-white darkroom:text-[#F8EAE8]">
                                 {group.name}
                               </p>
-                              <p className="text-[11px] text-[#5C6673] darkroom:text-[#D1B2AF]">
+                              <p className="text-[11px] text-[#5C6673] dark:text-zinc-400 darkroom:text-[#D1B2AF]">
                                 {group.detail}
                               </p>
                             </div>
-                            <span className="font-mono text-[11px] text-[#525252] darkroom:text-red-200/75 tabular-nums shrink-0">
+                            <span className="font-mono text-[11px] text-[#525252] dark:text-zinc-400 darkroom:text-red-200/75 tabular-nums shrink-0">
                               {group.count}
                             </span>
                           </div>
@@ -860,31 +897,6 @@ export function SortingTheater({
                       ))}
                     </div>
                   </div>
-
-                  {/* Compact Auto-Culled Clutter Card */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.35, delay: 0.12, ease: EASE_EDITORIAL }}
-                    className="rounded-[18px] bg-[#EAF2FB] darkroom:bg-[#241113] border border-[#CFE0F4] darkroom:border-red-500/25 px-4 py-3 flex items-center justify-between gap-3 transition-colors"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span
-                        aria-hidden="true"
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white darkroom:bg-[#140A0B] text-[#2F4A6D] darkroom:text-red-300 shadow-xs"
-                      >
-                        <Layers className="h-4 w-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-[13px] font-bold text-[#141414] darkroom:text-[#F8EAE8] leading-snug">
-                          {scenario.culledSummary}
-                        </p>
-                        <p className="text-[11.5px] text-[#3B5472] darkroom:text-red-300/75 leading-snug">
-                          Non-destructive stacks · Zero photos deleted
-                        </p>
-                      </div>
-                    </div>
-                  </motion.div>
                 </div>
               </div>
             )}

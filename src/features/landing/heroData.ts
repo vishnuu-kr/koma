@@ -26,7 +26,7 @@ export const SORT_MODES: HeroSortMode[] = [
   {
     id: 'picks',
     label: 'Best Picks',
-    statusHeadline: '4 sharpest keepers promoted · 314 burst duplicates folded neatly',
+    statusHeadline: '4 keepers promoted · 314 bursts stacked',
     footerSummary:
       'Ranked by eye-level sharpness, light & balance — double-click any frame for 2× EXIF loupe',
     metricText: '4 keepers · 3.2 s',
@@ -84,7 +84,7 @@ export const SORT_MODES: HeroSortMode[] = [
   {
     id: 'raw',
     label: 'Raw Roll',
-    statusHeadline: '842 unsorted shots mixed across SD cards, ProRAW & camera rolls',
+    statusHeadline: '842 unsorted shots across SD cards & RAW rolls',
     footerSummary: 'Motion-blurred bursts, alternate takes & raw filenames before Koma steps in',
     metricText: '842 unsorted files',
     order: ['koma-14', 'koma-04', 'koma-15', 'koma-09', 'koma-10', 'koma-11', 'koma-01', 'koma-13'],
