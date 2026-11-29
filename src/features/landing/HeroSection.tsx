@@ -124,7 +124,7 @@ export function HeroSection({
     const timer = window.setTimeout(() => {
       setSortModeId('picks');
       setSweepKey((k) => k + 1);
-    }, 2050);
+    }, 3400);
     return () => window.clearTimeout(timer);
   }, [userControlled]);
 
