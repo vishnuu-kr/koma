@@ -22,6 +22,25 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
 
   componentDidCatch(error: Error): void {
     console.error('Koma UI error boundary caught:', error);
+
+    const msg = error?.message ?? '';
+    const isStaleChunkError =
+      msg.includes('Failed to fetch dynamically imported module') ||
+      msg.includes('Importing a module script failed') ||
+      msg.includes('error loading dynamically imported module') ||
+      msg.includes('Loading chunk');
+
+    if (isStaleChunkError) {
+      try {
+        const key = 'koma_chunk_reload_attempted';
+        if (!window.sessionStorage.getItem(key)) {
+          window.sessionStorage.setItem(key, '1');
+          window.location.reload();
+        }
+      } catch {
+        // Ignore sessionStorage errors
+      }
+    }
   }
 
   render() {
