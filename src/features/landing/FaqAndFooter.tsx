@@ -112,7 +112,7 @@ export function FaqAndFooter({
       return;
     }
     setError(null);
-    onReserve(email.trim(), reservation?.platform ?? 'mac-ios');
+    onReserve(email.trim(), reservation?.platform ?? 'desktop-mobile');
   };
 
   return (
@@ -318,7 +318,7 @@ export function FaqAndFooter({
               />
 
               <p className="text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#B8B4AE] max-w-[54ch]">
-                No cloud lock-in and no monthly storage fees. Join Batch 01 today for $0 and own Koma v1 for macOS &amp; iOS when it ships.
+                No cloud lock-in and no monthly storage fees. Join Batch 01 today for $0 and own Koma v1 for macOS, Windows, Linux &amp; Mobile when it ships.
               </p>
 
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-1 pb-2 border-b border-white/[0.08]">
@@ -329,7 +329,7 @@ export function FaqAndFooter({
                   one-time at launch · $0 today
                 </span>
                 <span className="text-[12.5px] text-[#9E9A94]">
-                  macOS Apple Silicon &amp; iOS · Local-first · Free v1 updates
+                  macOS, Windows, Linux &amp; Mobile · Local-first · Free v1 updates
                 </span>
               </div>
 

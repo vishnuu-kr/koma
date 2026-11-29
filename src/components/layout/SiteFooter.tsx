@@ -27,7 +27,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
               sequences.
             </p>
             <p className="font-mono text-[11.5px] text-[#666666] darkroom:text-[#C99E9A]">
-              macOS Apple Silicon · Free 14-day local trial
+              macOS, Windows, Linux &amp; Mobile · Free 14-day local trial
             </p>
           </div>
 
@@ -70,7 +70,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
                     onNavigate={onNavigate}
                     className="hover:text-[#141414] darkroom:hover:text-white transition-colors"
                   >
-                    Download for Mac
+                    Download Koma
                   </AppLink>
                 </li>
               </ul>

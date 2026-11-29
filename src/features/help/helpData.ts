@@ -36,7 +36,7 @@ export const GETTING_STARTED_STEPS = [
     step: '02',
     title: 'Let on-device indexing run once',
     detail:
-      'Apple Silicon neural engines decode subjects, lighting, scene descriptions, text OCR, and perceptual color channels silently in the background.',
+      'On-device neural engines and GPUs decode subjects, lighting, scene descriptions, text OCR, and perceptual color channels silently in the background.',
   },
   {
     step: '03',
@@ -68,11 +68,11 @@ export const HELP_ARTICLES: HelpArticle[] = [
   {
     id: 'system-requirements',
     category: 'Getting Started',
-    question: 'Which macOS and iOS devices are supported at launch?',
-    summary: 'macOS 14+ on Apple Silicon (M1 or newer) and iOS 17+ on iPhone & iPad.',
+    question: 'Which desktop and mobile devices are supported at launch?',
+    summary: 'macOS 14+, Windows 10/11, Linux, iOS 17+, and Android 14+.',
     answer: [
-      'Koma v1 is built natively for Apple Silicon Macs (M1, M2, M3, M4 series running macOS 14 Sonoma or newer) and iOS 17+ devices (iPhone and iPad with A14 Bionic or newer).',
-      'Focusing on Apple Neural Engine hardware allows Koma to run semantic vision, perceptual color extraction, and text OCR completely offline without draining battery or requiring a cloud GPU subscription.',
+      'Koma v1 runs natively across macOS 14+ (Apple Silicon & Intel), Windows 10/11 (64-bit with DirectML/NPU acceleration), Linux (AppImage/Flatpak), iOS 17+ (iPhone & iPad), and Android 14+.',
+      'Using on-device neural engines and GPU acceleration allows Koma to run semantic vision, perceptual color extraction, and text OCR completely offline without draining battery or requiring a cloud GPU subscription.',
     ],
     keywords: ['macos', 'ios', 'apple silicon', 'm1', 'm2', 'm3', 'm4', 'iphone', 'ipad', 'windows', 'requirements'],
     relatedRoute: { label: 'View full system specs', to: '/product' },
@@ -165,7 +165,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
     summary: 'Start with a free 14-day local trial, then own Koma v1 outright with zero monthly subscriptions.',
     answer: [
       'You own it outright—no recurring subscriptions ever. Every download includes a full-featured 14-day local trial on your real folders and SD cards with zero credit card required.',
-      'If Koma earns its place in your workflow, unlock perpetual v1 ownership once across macOS and iOS, including every v1.x feature and maintenance update. Because indexing runs on your own Apple Silicon hardware rather than rented cloud GPUs, we don’t charge a monthly toll to search your own memories.',
+      'If Koma earns its place in your workflow, unlock perpetual v1 ownership once across your desktop and mobile devices, including every v1.x feature and maintenance update. Because indexing runs on your own hardware rather than rented cloud GPUs, we don’t charge a monthly toll to search your own memories.',
     ],
     keywords: ['price', 'pricing', 'cost', 'subscription', 'one-time', 'trial', 'license', 'own'],
     relatedRoute: { label: 'Download Koma for Mac', to: '/reserve' },
@@ -174,9 +174,9 @@ export const HELP_ARTICLES: HelpArticle[] = [
     id: 'how-reservation-works',
     category: 'Trial & Ownership',
     question: 'Do I need a credit card or account to start the 14-day trial?',
-    summary: 'No card and no account required—request your macOS download link and sort locally right away.',
+    summary: 'No card and no account required—request your download link and sort locally right away.',
     answer: [
-      'No payment, credit card, or cloud account is required to try Koma. Enter your email to receive your private Apple Silicon download link and invite code.',
+      'No payment, credit card, or cloud account is required to try Koma. Enter your email to receive your private desktop or mobile download link and invite code.',
       'Test Koma on your toughest trips, wedding shoots, or RAW archives completely offline for 14 days. You only ever unlock a perpetual license if and when you choose to keep using it.',
     ],
     keywords: ['charged', 'payment', 'card', 'trial', 'download', 'account', 'free'],
@@ -200,7 +200,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
     question: 'My library has 50,000+ RAW files—how long will initial indexing take?',
     summary: 'Initial indexing runs quietly in the background and makes newly indexed frames searchable immediately.',
     answer: [
-      'Koma streams results as it indexes, so you can begin searching within the first minute even on huge archives. On Apple Silicon Macs, indexing typically processes 20–45 frames per second depending on RAW resolution and drive speed.',
+      'Koma streams results as it indexes, so you can begin searching within the first minute even on huge archives. On modern desktop hardware, indexing typically processes 20–45 frames per second depending on RAW resolution and drive speed.',
       'If your Mac is on battery power, Koma automatically throttles background indexing to preserve battery life and resumes full speed when plugged in.',
     ],
     keywords: ['slow', 'indexing', 'battery', '50000', 'performance', 'speed', 'large library'],
@@ -211,7 +211,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
     question: 'What if my camera’s newest RAW format isn’t decoding yet?',
     summary: 'Koma leverages Apple RAW decoding plus our own fallback previews—and you can request any camera model directly.',
     answer: [
-      'Koma supports every camera body decoded natively by macOS/iOS RAW plus embedded high-resolution JPEG previews inside newer RAW containers, so even newly released bodies remain immediately indexable.',
+      'Koma supports every major camera body’s native RAW format plus embedded high-resolution JPEG previews inside newer RAW containers, so even newly released bodies remain immediately indexable.',
       'If you shoot on a specialized medium-format or newly released body and want confirmed native decoding in Koma v1, send us your camera model via the Contact form.',
     ],
     keywords: ['camera', 'missing raw', 'decode', 'medium format', 'support', 'new camera'],

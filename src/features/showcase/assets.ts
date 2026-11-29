@@ -2614,7 +2614,7 @@ export const FAQ_ITEMS = [
   {
     question: 'Does Koma upload my photos or train AI on my archive?',
     answer:
-      'Never. Every vision index, sharpness check, duplicate stack, and search embedding runs locally on your Mac using Apple Silicon. Your original RAW, HEIC, and JPEG files stay untouched in your own folders.',
+      'Never. Every vision index, sharpness check, duplicate stack, and search embedding runs locally on your own hardware. Your original RAW, HEIC, and JPEG files stay untouched in your own folders.',
   },
   {
     question: 'What happens to my existing folders and filenames?',
@@ -2634,6 +2634,6 @@ export const FAQ_ITEMS = [
   {
     question: 'What is included when Early Access opens?',
     answer:
-      'Waitlist members receive first access to the Apple Silicon macOS build with a 14-day free local trial (no card required), followed by an optional $49 one-time Founding Edition v1 license.',
+      'Waitlist members receive first access to the desktop build (macOS, Windows & Linux) with a 14-day free local trial (no card required), followed by an optional $49 one-time Founding Edition v1 license.',
   },
 ] as const;

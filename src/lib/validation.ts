@@ -1,4 +1,4 @@
-export type PlatformEdition = 'mac-ios' | 'mac-only';
+export type PlatformEdition = 'desktop-mobile' | 'desktop-only';
 
 export interface ReservationRecord {
   email: string;

@@ -276,7 +276,7 @@ export function Navbar({
                         : 'bg-[#141414] hover:bg-[#262626]'
                     }`}
                   >
-                    {hasReservation ? 'Open Mac Download' : 'Download for Mac'}
+                    {hasReservation ? 'Open Download' : 'Download Koma'}
                   </AppLink>
                 </div>
               </motion.div>

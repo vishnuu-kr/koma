@@ -26,7 +26,7 @@ const PRINCIPLES = [
   {
     title: 'Fast enough to disappear',
     detail:
-      'Opening a folder from last weekend should feel instant. Building natively for macOS and Apple Silicon lets Koma stay light on memory and responsive on large RAW libraries.',
+      'Opening a folder from last weekend should feel instant. Building natively across macOS, Windows, Linux, and mobile lets Koma stay light on memory and responsive on large RAW libraries.',
   },
   {
     title: 'Quiet software',
@@ -153,7 +153,7 @@ export function AboutPage({
               Ready to try Koma?
             </h2>
             <p className="mt-1 type-body-sm text-[#525252] darkroom:text-[#D5B2AE]">
-              Free for 14 days on Apple Silicon Macs—no account required.
+              Free for 14 days on macOS, Windows &amp; Linux—no account required.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-4">
@@ -163,7 +163,7 @@ export function AboutPage({
                 onNavigate={onNavigate}
                 className="inline-flex items-center justify-center rounded-full bg-[#141414] darkroom:bg-[#EF4444] px-6 py-2.5 type-body-sm font-semibold text-white hover:bg-[#272A30] transition-colors"
               >
-                Download for Mac
+                Download Koma
               </AppLink>
             </MagneticWrap>
             <AppLink

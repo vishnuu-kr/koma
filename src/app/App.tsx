@@ -52,11 +52,16 @@ function loadSavedReservation(): ReservationRecord | null {
     if (
       typeof parsed.email === 'string' &&
       typeof parsed.passCode === 'string' &&
-      (parsed.platform === 'mac-ios' || parsed.platform === 'mac-only')
+      typeof parsed.platform === 'string'
     ) {
+      const rawPlatform = String(parsed.platform);
+      const normalizedPlatform: PlatformEdition =
+        rawPlatform === 'desktop-only' || rawPlatform === 'mac-only'
+          ? 'desktop-only'
+          : 'desktop-mobile';
       return {
         email: parsed.email,
-        platform: parsed.platform,
+        platform: normalizedPlatform,
         passCode: parsed.passCode,
         reservedAt: parsed.reservedAt ?? new Date().toISOString(),
         coverAssetId: parsed.coverAssetId ?? INITIAL_ASSETS[0].id,

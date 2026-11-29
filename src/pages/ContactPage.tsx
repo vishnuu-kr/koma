@@ -22,7 +22,7 @@ interface ContactPageProps {
 
 const TOPICS = [
   'Camera RAW or format question',
-  'macOS / iOS compatibility',
+  'Desktop / Mobile compatibility',
   'Trial or license support',
   'Bug report or feedback',
   'Press or general inquiry',
@@ -239,7 +239,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                         setMessage(e.target.value);
                         if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
                       }}
-                      placeholder="Share your camera model, macOS version, or question…"
+                      placeholder="Share your camera model, OS version, or question…"
                       aria-invalid={Boolean(errors.message)}
                       className="mt-1.5 w-full rounded-xl bg-[#FAF9F6] darkroom:bg-[#211214] border border-black/[0.12] darkroom:border-red-500/30 px-3.5 py-2.5 text-[14.5px] text-[#141414] darkroom:text-[#F8EAE8] placeholder:text-[#767676] focus:outline-none focus:ring-2 focus:ring-[#141414] darkroom:focus:ring-red-400"
                     />

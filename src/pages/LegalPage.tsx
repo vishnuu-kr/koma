@@ -29,26 +29,26 @@ const LEGAL_DOCS: Record<LegalDocType, LegalDocument> = {
     title: 'Your photographs stay on your drive. Your data stays minimal.',
     effectiveDate: 'Effective November 2026',
     summary:
-      'Koma is built local-first: your image archives are indexed on your own Apple Silicon Mac or iOS device with zero forced cloud uploads and zero AI model training.',
+      'Koma is built local-first: your image archives are indexed on your own desktop or mobile device with zero forced cloud uploads and zero AI model training.',
     sections: [
       {
         heading: '1. On-device Koma software architecture',
         paragraphs: [
-          'The Koma macOS and iOS application performs image analysis, natural-language semantic indexing, perceptual color extraction, burst grouping, and text recognition locally on your hardware.',
+          'The Koma desktop and mobile application performs image analysis, natural-language semantic indexing, perceptual color extraction, burst grouping, and text recognition locally on your hardware.',
           'We never upload your personal or client photographs to remote servers to index them, and we never train machine-learning models on your files or metadata.',
         ],
       },
       {
         heading: '2. Information collected on this website',
         paragraphs: [
-          'When you request a macOS trial download or submit a support inquiry on this website, we only collect the information you explicitly enter—such as your email address, chosen platform preference, or support message.',
+          'When you request a trial download or submit a support inquiry on this website, we only collect the information you explicitly enter—such as your email address, chosen platform preference, or support message.',
           'This website stores your download request state locally in your browser (localStorage) so your preference persists across refreshes. We do not embed third-party ad networks or cross-site tracking scripts.',
         ],
       },
       {
         heading: '3. How we use your email address',
         paragraphs: [
-          'Emails submitted for macOS trial downloads are used strictly to deliver your Apple Silicon installer link and optional license details. Support inquiries are used solely to answer your question.',
+          'Emails submitted for trial downloads are used strictly to deliver your installer link and optional license details. Support inquiries are used solely to answer your question.',
           'You may request deletion of your email or support record at any time via our Contact page.',
         ],
       },
@@ -70,13 +70,13 @@ const LEGAL_DOCS: Record<LegalDocType, LegalDocument> = {
       {
         heading: '1. Free 14-day local trial',
         paragraphs: [
-          'Downloading Koma for macOS gives you 14 days of unrestricted local indexing, burst stacking, and visual search with no payment method required. When the trial concludes, you may choose to unlock v1 permanently or remove the app with your original photo folders completely untouched.',
+          'Downloading Koma gives you 14 days of unrestricted local indexing, burst stacking, and visual search with no payment method required. When the trial concludes, you may choose to unlock v1 permanently or remove the app with your original photo folders completely untouched.',
         ],
       },
       {
         heading: '2. Perpetual v1 license scope',
         paragraphs: [
-          'If you choose to purchase a Koma v1 license, Koma grants you a personal, non-exclusive, perpetual license to install and run Koma v1 on your personal macOS and iOS devices (according to your chosen edition), including all v1.x maintenance and feature updates with zero recurring subscription fees.',
+          'If you choose to purchase a Koma v1 license, Koma grants you a personal, non-exclusive, perpetual license to install and run Koma v1 on your personal desktop and mobile devices (according to your chosen edition), including all v1.x maintenance and feature updates with zero recurring subscription fees.',
           'Future major versions (such as a hypothetical v2.0 released years later) will always remain optional—your v1 license never expires or locks you out of your library.',
         ],
       },

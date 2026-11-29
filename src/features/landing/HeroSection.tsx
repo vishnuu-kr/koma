@@ -261,14 +261,7 @@ export function HeroSection({
                     : 'bg-[#111315] text-white shadow-[0_14px_34px_rgba(17,19,21,0.24),inset_0_1px_0_rgba(255,255,255,0.18)] hover:bg-[#1E2124] hover:shadow-[0_18px_40px_rgba(17,19,21,0.3)]'
                 }`}
               >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 17 20"
-                  fill="currentColor"
-                  className="h-4 w-4 -mt-0.5 shrink-0"
-                >
-                  <path d="M13.53 10.58c-.02-2.1 1.72-3.12 1.8-3.17-1-1.45-2.54-1.64-3.08-1.66-1.3-.14-2.56.77-3.22.77-.67 0-1.69-.75-2.79-.73-1.43.02-2.75.84-3.49 2.12-1.5 2.6-.38 6.44 1.07 8.54.71 1.03 1.56 2.18 2.67 2.14 1.08-.04 1.49-.69 2.79-.69 1.3 0 1.67.69 2.8.67 1.16-.02 1.89-1.04 2.59-2.08.82-1.19 1.16-2.35 1.18-2.41-.03-.01-2.29-.88-2.32-3.5ZM11.4 4.35c.59-.72.99-1.71.88-2.71-.85.04-1.89.57-2.5 1.28-.54.63-1.02 1.65-.89 2.62.95.07 1.92-.48 2.51-1.19Z" />
-                </svg>
+                <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Join Early Access</span>
               </button>
             </MagneticWrap>
@@ -294,7 +287,7 @@ export function HeroSection({
               darkroomMode ? 'text-[#C9A4A0]/80' : 'text-[#122F48]/78'
             }`}
           >
-            In active production · macOS Apple Silicon · 100% offline on your Mac
+            In active production · macOS, Windows, Linux &amp; Mobile · 100% offline on your device
           </motion.p>
         </motion.div>
 

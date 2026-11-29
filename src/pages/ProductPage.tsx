@@ -32,7 +32,7 @@ const CAPABILITIES = [
   {
     title: 'Visual & color search',
     detail:
-      'Describe a scene in plain words, pick a dominant color tone, or search visible text inside screenshots—computed locally on Apple Silicon.',
+      'Describe a scene in plain words, pick a dominant color tone, or search visible text inside screenshots—computed locally on your hardware.',
   },
   {
     title: 'Offline external SSD previews',
@@ -52,7 +52,7 @@ const FORMAT_GROUPS = [
   },
   {
     group: 'Design & Screenshots',
-    formats: ['SVG previews', 'Figma PNG exports', 'macOS screenshots with text search'],
+    formats: ['SVG previews', 'Figma PNG exports', 'Screenshots with text search'],
   },
 ] as const;
 
@@ -103,7 +103,7 @@ export function ProductPage({
             Product & Specifications
           </p>
           <h1 className="mt-2.5 type-page-title text-[#141414] darkroom:text-[#F8EAE8]">
-            Built natively for Apple Silicon and real photo folders.
+            Built natively for desktop, mobile, and real photo folders.
           </h1>
           <p className="mt-4 type-lead text-[#404040] darkroom:text-[#DFBEBA]">
             Koma keeps your library fast, local, and calm—whether you are sorting 800 frames from a
@@ -117,7 +117,7 @@ export function ProductPage({
                 onNavigate={onNavigate}
                 className="inline-flex items-center justify-center rounded-full bg-[#141414] darkroom:bg-[#EF4444] px-6 py-2.5 type-body-sm font-semibold text-white hover:bg-[#272A30] transition-colors shadow-sm"
               >
-                Download for Mac
+                Download Koma
               </AppLink>
             </MagneticWrap>
             <AppLink
@@ -289,27 +289,27 @@ export function ProductPage({
               Formats & system requirements.
             </h2>
             <p className="mt-3 type-body text-[#525252] darkroom:text-[#D5B2AE]">
-              Koma decodes standard image formats alongside native macOS camera RAW files directly
+              Koma decodes standard image formats alongside native camera RAW files directly
               from your memory cards and external drives.
             </p>
 
             <dl className="mt-6 space-y-3 pt-5 border-t border-black/[0.08] darkroom:border-red-500/20 type-body-sm">
               <div className="flex justify-between gap-4">
-                <dt className="text-[#666666] darkroom:text-[#C99E9A]">macOS</dt>
-                <dd className="font-semibold text-[#141414] darkroom:text-[#F8EAE8]">
-                  macOS 14 Sonoma or later
+                <dt className="text-[#666666] darkroom:text-[#C99E9A]">Desktop</dt>
+                <dd className="font-semibold text-[#141414] darkroom:text-[#F8EAE8] text-right">
+                  macOS 14+, Windows 10/11, Linux
                 </dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-[#666666] darkroom:text-[#C99E9A]">Processor</dt>
-                <dd className="font-semibold text-[#141414] darkroom:text-[#F8EAE8]">
-                  Apple Silicon (M1, M2, M3, M4)
+                <dt className="text-[#666666] darkroom:text-[#C99E9A]">Acceleration</dt>
+                <dd className="font-semibold text-[#141414] darkroom:text-[#F8EAE8] text-right">
+                  Apple Silicon, DirectML / NPU, CUDA, CPU
                 </dd>
               </div>
               <div className="flex justify-between gap-4">
-                <dt className="text-[#666666] darkroom:text-[#C99E9A]">Companion</dt>
-                <dd className="font-semibold text-[#141414] darkroom:text-[#F8EAE8]">
-                  iOS 17+ (iPhone & iPad)
+                <dt className="text-[#666666] darkroom:text-[#C99E9A]">Mobile</dt>
+                <dd className="font-semibold text-[#141414] darkroom:text-[#F8EAE8] text-right">
+                  iOS 17+ &amp; Android 14+
                 </dd>
               </div>
               <div className="flex justify-between gap-4">

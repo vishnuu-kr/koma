@@ -42,15 +42,15 @@ const EDITIONS: Array<{
   detail: string;
 }> = [
   {
-    id: 'mac-ios',
-    title: 'macOS + iOS Bundle',
-    subtitle: 'Mac desktop app + iPhone & iPad companion',
+    id: 'desktop-mobile',
+    title: 'Desktop + Mobile Bundle',
+    subtitle: 'macOS, Windows & Linux + iOS & Android companion',
     detail: '14-day free local trial · Optional $69 one-time v1 bundle',
   },
   {
-    id: 'mac-only',
-    title: 'macOS Only',
-    subtitle: 'Native desktop app for Apple Silicon Macs',
+    id: 'desktop-only',
+    title: 'Desktop Only',
+    subtitle: 'Native desktop app for macOS, Windows & Linux',
     detail: '14-day free local trial · Optional $49 one-time Founding Edition',
   },
 ];
@@ -67,7 +67,7 @@ export function ReservePage({
   onNavigate,
 }: ReservePageProps) {
   const [email, setEmail] = useState(reservation?.email ?? '');
-  const [platform, setPlatform] = useState<PlatformEdition>(reservation?.platform ?? 'mac-ios');
+  const [platform, setPlatform] = useState<PlatformEdition>(reservation?.platform ?? 'desktop-mobile');
   const [error, setError] = useState<string | null>(null);
 
   const scenarioInfo = SCENARIO_META[activeScenarioId] ?? SCENARIO_META.trip;
@@ -89,14 +89,14 @@ export function ReservePage({
       <PageHeaderStage>
         <div className="max-w-[700px]">
           <p className="type-eyebrow text-[#525252] darkroom:text-[#D5B2AE]">
-            Download for Mac
+            Download Koma
           </p>
           <h1 className="mt-2.5 type-page-title text-[#141414] darkroom:text-[#F8EAE8]">
             Try Koma free for 14 days on your own library.
           </h1>
           <p className="mt-4 type-lead text-[#404040] darkroom:text-[#DFBEBA]">
             No credit card and no cloud account required. Point Koma at any photo folder or external
-            SSD and sort locally on Apple Silicon.
+            SSD and sort locally on macOS, Windows, or Linux.
           </p>
         </div>
       </PageHeaderStage>
@@ -121,7 +121,7 @@ export function ReservePage({
                     </span>
                     <div>
                       <h2 className="type-subsection text-[#141414] darkroom:text-[#F8EAE8]">
-                        Your macOS trial link is ready
+                        Your Koma trial link is ready
                       </h2>
                       <p className="mt-1 type-body-sm text-[#525252] darkroom:text-[#D5B2AE]">
                         Prepared for{' '}
@@ -136,7 +136,7 @@ export function ReservePage({
                     <div>
                       <dt className="text-[#666666] darkroom:text-[#C99E9A]">Installer build</dt>
                       <dd className="mt-0.5 font-semibold text-[#141414] darkroom:text-[#F8EAE8]">
-                        {reservation.platform === 'mac-ios' ? 'macOS + iOS Bundle' : 'macOS Only'} (Apple Silicon)
+                        {reservation.platform === 'desktop-mobile' ? 'Desktop + Mobile Bundle' : 'Desktop Only'} (macOS / Win / Linux)
                       </dd>
                     </div>
                     <div>
@@ -195,7 +195,7 @@ export function ReservePage({
                       Email address
                     </label>
                     <p className="mt-0.5 text-[13px] text-[#666666] darkroom:text-[#C99E9A]">
-                      We’ll notify you as soon as Batch 01 opens for Apple Silicon macOS.
+                      We’ll notify you as soon as Batch 01 opens for your platform.
                     </p>
                     <input
                       id="reserve-email"
@@ -296,7 +296,7 @@ export function ReservePage({
                         type="submit"
                         className="w-full sm:w-auto rounded-full bg-[#141414] darkroom:bg-[#EF4444] px-7 py-3 text-[15px] font-semibold text-white shadow-[0_12px_28px_rgba(20,20,20,0.2)] hover:bg-[#272A30] active:scale-[0.98] transition-all cursor-pointer"
                       >
-                        Get macOS Download Link
+                        Get Download Link
                       </button>
                     </MagneticWrap>
                   </div>
@@ -311,7 +311,7 @@ export function ReservePage({
               <div className="flex items-center justify-between gap-2 pb-3">
                 <span className="inline-flex items-center gap-2 text-[13px] font-bold text-[#141414] darkroom:text-[#F8EAE8]">
                   <BrandMark size="xs" />
-                  <span>Koma for macOS</span>
+                  <span>Koma Desktop &amp; Mobile</span>
                 </span>
                 <span className="font-mono text-[11px] text-[#666666] darkroom:text-[#C99E9A]">
                   {scenarioInfo.timeSaved}

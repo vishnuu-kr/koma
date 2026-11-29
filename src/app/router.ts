@@ -22,30 +22,30 @@ export const ROUTES: Record<Exclude<RouteId, 'not-found'>, RouteMeta> = {
   home: {
     id: 'home',
     path: '/',
-    title: 'Koma — Local-First AI Photo Sorter for macOS & iOS',
+    title: 'Koma — Local-First AI Photo Sorter for Desktop & Mobile',
     description:
-      'Drop messy camera rolls, trips, and shoots into Koma to auto-sort albums, stack blurry bursts, and curate your sharpest photos locally on Apple Silicon.',
+      'Drop messy camera rolls, trips, and shoots into Koma to auto-sort albums, stack blurry bursts, and curate your sharpest photos locally on your device.',
   },
   product: {
     id: 'product',
     path: '/product',
     title: 'Product & Technical Specs — Koma Visual Asset Manager',
     description:
-      'Explore how Koma indexes RAW photography, design exports, and camera rolls locally on Apple Silicon and iOS with zero cloud lock-in.',
+      'Explore how Koma indexes RAW photography, design exports, and camera rolls locally across macOS, Windows, Linux, iOS, and Android with zero cloud lock-in.',
   },
   reserve: {
     id: 'reserve',
     path: '/reserve',
-    title: 'Download Koma for Mac — 14-Day Free Local Trial',
+    title: 'Download Koma — 14-Day Free Local Trial',
     description:
-      'Download Koma for Apple Silicon macOS with a free 14-day local trial, zero credit card required, and untouched original RAW and HEIC files.',
+      'Download Koma for macOS, Windows, or Linux with a free 14-day local trial, zero credit card required, and untouched original RAW and HEIC files.',
   },
   help: {
     id: 'help',
     path: '/help',
     title: 'Help Center & FAQ — Koma Support',
     description:
-      'Search answers on local-first indexing, supported RAW formats, free macOS trial details, privacy, getting started, and drive troubleshooting.',
+      'Search answers on local-first indexing, supported RAW formats, free trial details, privacy, getting started, and drive troubleshooting.',
   },
   about: {
     id: 'about',
@@ -59,7 +59,7 @@ export const ROUTES: Record<Exclude<RouteId, 'not-found'>, RouteMeta> = {
     path: '/contact',
     title: 'Contact & Support — Koma Studio',
     description:
-      'Reach the Koma team for macOS trial questions, camera RAW format requests, studio licensing, or website feedback.',
+      'Reach the Koma team for desktop or mobile trial questions, camera RAW format requests, studio licensing, or website feedback.',
   },
   privacy: {
     id: 'privacy',
